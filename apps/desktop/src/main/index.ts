@@ -160,7 +160,7 @@ function refreshTray(): void {
   if (!tray) return;
   const recording = isLive(capture.getSnapshot().value);
   tray.setImage(trayIcon(recording));
-  tray.setToolTip(recording ? mainI18n.t('desktop.trayRecording') : 'Mimik');
+  tray.setToolTip(recording ? mainI18n.t('desktop.trayRecording') : 'kikimo');
 }
 
 function showWindow(): void {
@@ -358,7 +358,7 @@ function refreshTrayMenu(): void {
 
 function createTray(): void {
   tray = new Tray(trayIcon(false));
-  tray.setToolTip('Mimik');
+  tray.setToolTip('kikimo');
   tray.on('click', () => {
     if (isLive(capture.getSnapshot().value)) overlay?.run('stop');
     else showWindow();

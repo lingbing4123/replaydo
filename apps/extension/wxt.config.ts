@@ -102,7 +102,7 @@ export default defineConfig({
             },
             browser_specific_settings: {
               gecko: {
-                id: "mimik@westpoint.io",
+                id: "kikimo@lingbing4123.github.io",
                 strict_min_version: "128.0",
                 data_collection_permissions: {
                   required: ["websiteActivity"],

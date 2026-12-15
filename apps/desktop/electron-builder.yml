@@ -1,9 +1,9 @@
-appId: io.westpoint.mimik
-productName: Mimik
-executableName: Mimik
+appId: io.github.lingbing4123.kikimo
+productName: kikimo
+executableName: kikimo
 extraMetadata:
-  name: mimik
-  productName: Mimik
+  name: kikimo
+  productName: kikimo
   homepage: https://github.com/lingbing4123/mimikplus
 npmRebuild: false
 beforePack: scripts/stage-addon.cjs
@@ -34,8 +34,8 @@ extraResources:
     to: LICENSE.txt
 fileAssociations:
   - ext: mimik
-    name: Mimik guide
-    description: Mimik guide
+    name: kikimo guide
+    description: kikimo guide
     role: Editor
     mimeType: application/x-mimik
 publish:
@@ -51,7 +51,7 @@ mac:
   entitlements: resources/entitlements.mac.plist
   entitlementsInherit: resources/entitlements.mac.plist
   extendInfo:
-    NSMicrophoneUsageDescription: Mimik listens while you narrate a recording, when you turn narration on.
+    NSMicrophoneUsageDescription: kikimo listens while you narrate a recording, when you turn narration on.
     LSMinimumSystemVersion: "11.0"
 win:
   target:
@@ -65,7 +65,7 @@ nsis:
   createStartMenuShortcut: true
   runAfterFinish: true
 linux:
-  executableName: mimik
+  executableName: kikimo
   category: Utility
   synopsis: Step-by-step guides from your clicks
   artifactName: ${productName}-${version}-${arch}.${ext}
