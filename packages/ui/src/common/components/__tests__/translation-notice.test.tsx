@@ -25,7 +25,7 @@ describe('TranslationNotice', () => {
     const create = vi.spyOn(tabs, 'create').mockResolvedValue(undefined as never);
     render(<TranslationNotice />);
     fireEvent.click(screen.getByRole('button', { name: 'settings.fixTranslation' }));
-    expect(create).toHaveBeenCalledWith('https://github.com/lingbing4123/mimikplus/edit/dev/packages/locales/ja.yml');
+    expect(create).toHaveBeenCalledWith('https://github.com/lingbing4123/kikimo/edit/dev/packages/locales/ja.yml');
   });
 
   it.each(['en', 'es', 'pt-BR', 'de', 'fr', 'ru', 'zh-CN'])(

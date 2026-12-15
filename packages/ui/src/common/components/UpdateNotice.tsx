@@ -1,7 +1,7 @@
 import { i18n } from '@mimik/core/env';
 import { Sparkles, X } from 'lucide-react';
 
-const RELEASES_URL = 'https://github.com/lingbing4123/mimikplus/releases';
+const RELEASES_URL = 'https://github.com/lingbing4123/kikimo/releases';
 
 interface UpdateNoticeProps {
   version: string | undefined;

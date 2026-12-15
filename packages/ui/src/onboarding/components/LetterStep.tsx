@@ -7,8 +7,8 @@ import { Button } from '../../components/ui/button';
 import { tabs } from '../../env';
 import { StepNav } from './StepNav';
 
-const REPO_URL = 'https://github.com/lingbing4123/mimikplus';
-const DOWNLOAD_URL = 'https://github.com/lingbing4123/mimikplus/releases';
+const REPO_URL = 'https://github.com/lingbing4123/kikimo';
+const DOWNLOAD_URL = 'https://github.com/lingbing4123/kikimo/releases';
 const SLOT = '[[slot]]';
 const PARAGRAPH = 'text-[13.5px] leading-relaxed text-foreground/80';
 const LINK = 'font-semibold text-foreground underline underline-offset-[3px]';

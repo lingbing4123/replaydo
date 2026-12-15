@@ -3,7 +3,7 @@ import { extractDomain, extractOrigin, getMostCommonDomain, getMostCommonOrigin 
 
 describe('extractDomain', () => {
   it('extracts hostname from a full URL', () => {
-    expect(extractDomain('https://github.com/lingbing4123/mimikplus')).toBe('github.com');
+    expect(extractDomain('https://github.com/lingbing4123/kikimo')).toBe('github.com');
   });
 
   it('strips www prefix', () => {

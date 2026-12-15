@@ -75,7 +75,7 @@ Disponible en anglais, espagnol, portugais brésilien, français, allemand et ch
 >
 > **⭐️ Mets une étoile au repo** si kikimo te fait gagner du temps. Ça aide les autres à le découvrir.
 
-<a href="https://github.com/lingbing4123/mimikplus">
+<a href="https://github.com/lingbing4123/kikimo">
   <img width="100%" alt="Mets une étoile à kikimo sur GitHub" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
 </a>
 
@@ -288,16 +288,16 @@ MIT © [Westpoint](https://github.com/westpoint-io), fork © [lingbing4123](http
 [no-account-shield]: https://img.shields.io/badge/account-not%20required-4F46E5?style=flat-square&labelColor=1E1B4B
 [no-account-link]: #-stockage-100-local
 
-[star-shield]: https://img.shields.io/github/stars/lingbing4123/mimikplus?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
-[star-link]: https://github.com/lingbing4123/mimikplus/stargazers
+[star-shield]: https://img.shields.io/github/stars/lingbing4123/kikimo?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
+[star-link]: https://github.com/lingbing4123/kikimo/stargazers
 
-[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/mimikplus?style=flat-square&labelColor=1E1B4B
-[contributors-link]: https://github.com/lingbing4123/mimikplus/graphs/contributors
+[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/kikimo?style=flat-square&labelColor=1E1B4B
+[contributors-link]: https://github.com/lingbing4123/kikimo/graphs/contributors
 
-[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/mimikplus?style=flat-square&label=commit&labelColor=1E1B4B
+[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/kikimo?style=flat-square&label=commit&labelColor=1E1B4B
 
-[issues-shield]: https://img.shields.io/github/issues/lingbing4123/mimikplus?style=flat-square&labelColor=1E1B4B
-[issues-link]: https://github.com/lingbing4123/mimikplus/issues
+[issues-shield]: https://img.shields.io/github/issues/lingbing4123/kikimo?style=flat-square&labelColor=1E1B4B
+[issues-link]: https://github.com/lingbing4123/kikimo/issues
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

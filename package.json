@@ -6,11 +6,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingbing4123/mimikplus.git"
+    "url": "git+https://github.com/lingbing4123/kikimo.git"
   },
-  "homepage": "https://github.com/lingbing4123/mimikplus",
+  "homepage": "https://github.com/lingbing4123/kikimo",
   "bugs": {
-    "url": "https://github.com/lingbing4123/mimikplus/issues"
+    "url": "https://github.com/lingbing4123/kikimo/issues"
   },
   "scripts": {
     "dev": "pnpm --filter kikimo dev",

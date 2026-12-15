@@ -77,7 +77,7 @@ Available in English, Spanish, Brazilian Portuguese, French, German, and Simplif
 >
 > **⭐️ Star the repo** if kikimo saves you time. It helps other people discover it!
 
-<a href="https://github.com/lingbing4123/mimikplus">
+<a href="https://github.com/lingbing4123/kikimo">
   <img width="100%" alt="Star kikimo on GitHub" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
 </a>
 
@@ -298,11 +298,11 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, project layout, 
 
 ## ⭐ Star History
 
-<a href="https://www.star-history.com/#lingbing4123/mimikplus&Timeline">
+<a href="https://www.star-history.com/#lingbing4123/kikimo&Timeline">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=lingbing4123/mimikplus&type=Timeline&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=lingbing4123/mimikplus&type=Timeline" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=lingbing4123/mimikplus&type=Timeline" width="800" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=lingbing4123/kikimo&type=Timeline&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=lingbing4123/kikimo&type=Timeline" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=lingbing4123/kikimo&type=Timeline" width="800" />
   </picture>
 </a>
 
@@ -343,16 +343,16 @@ MIT © [Westpoint](https://github.com/westpoint-io), fork © [lingbing4123](http
 [no-account-shield]: https://img.shields.io/badge/account-not%20required-4F46E5?style=flat-square&labelColor=1E1B4B
 [no-account-link]: #-100-local-storage
 
-[star-shield]: https://img.shields.io/github/stars/lingbing4123/mimikplus?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
-[star-link]: https://github.com/lingbing4123/mimikplus/stargazers
+[star-shield]: https://img.shields.io/github/stars/lingbing4123/kikimo?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
+[star-link]: https://github.com/lingbing4123/kikimo/stargazers
 
-[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/mimikplus?style=flat-square&labelColor=1E1B4B
-[contributors-link]: https://github.com/lingbing4123/mimikplus/graphs/contributors
+[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/kikimo?style=flat-square&labelColor=1E1B4B
+[contributors-link]: https://github.com/lingbing4123/kikimo/graphs/contributors
 
-[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/mimikplus?style=flat-square&label=commit&labelColor=1E1B4B
+[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/kikimo?style=flat-square&label=commit&labelColor=1E1B4B
 
-[issues-shield]: https://img.shields.io/github/issues/lingbing4123/mimikplus?style=flat-square&labelColor=1E1B4B
-[issues-link]: https://github.com/lingbing4123/mimikplus/issues
+[issues-shield]: https://img.shields.io/github/issues/lingbing4123/kikimo?style=flat-square&labelColor=1E1B4B
+[issues-link]: https://github.com/lingbing4123/kikimo/issues
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

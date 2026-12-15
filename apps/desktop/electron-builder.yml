@@ -4,7 +4,7 @@ executableName: kikimo
 extraMetadata:
   name: kikimo
   productName: kikimo
-  homepage: https://github.com/lingbing4123/mimikplus
+  homepage: https://github.com/lingbing4123/kikimo
 npmRebuild: false
 beforePack: scripts/stage-addon.cjs
 afterPack: scripts/after-pack.cjs

@@ -4,7 +4,7 @@ import { Button } from '../../components/ui/button';
 import { tabs } from '../../env';
 import { MascotIcon } from './MascotIcon';
 
-const REPO_URL = 'https://github.com/lingbing4123/mimikplus';
+const REPO_URL = 'https://github.com/lingbing4123/kikimo';
 
 export function GitHubCard() {
   return (
