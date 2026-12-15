@@ -18,7 +18,7 @@ export interface StepWrite {
   action: StepAction;
   elementMeta: ElementMeta;
   screenshotId?: string;
-  place: Pick<Step, 'url'> & Partial<Pick<Step, 'app' | 'window'>>;
+  place: Pick<Step, 'url'> & Partial<Pick<Step, 'app' | 'window' | 'frame'>>;
   inputValue?: string;
   describable: boolean;
   describe: Describe;

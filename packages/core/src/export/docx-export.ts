@@ -28,6 +28,8 @@ import type { Guide, Screenshot, Step } from '@/core/guides/types';
 import { logger } from '@/core/logger';
 import { resolveViewport } from '@/core/screenshot/geometry';
 import { renderScreenshot } from '@/core/screenshot/render';
+import type { ImageQuality } from './options';
+import { EXPORT_PICTURES } from './picture';
 
 const DOCX_MAX_IMAGE_WIDTH = 520;
 const DOCX_MAX_IMAGE_HEIGHT = 640; // px @ 96dpi, fits one page after margins
@@ -223,9 +225,16 @@ async function buildImageParagraph(
   screenshot: Screenshot,
   stepIndex: number,
   scale: number,
+  imageQuality: ImageQuality,
 ): Promise<Paragraph | null> {
   try {
-    const arrayBuffer = await blobToArrayBuffer(await renderScreenshot(screenshot, { format: 'image/png' }));
+    const limit = EXPORT_PICTURES[imageQuality].docx;
+    const rendered = await renderScreenshot(screenshot, {
+      format: 'image/jpeg',
+      quality: limit.quality,
+      maxWidth: limit.maxWidth,
+    });
+    const arrayBuffer = await blobToArrayBuffer(rendered);
     const viewport = resolveViewport(screenshot);
     const fitted = fitDocxImageSize(viewport.width, viewport.height, DOCX_STEP_INDENT / 2);
     const width = Math.max(1, Math.round(fitted.width * scale));
@@ -233,7 +242,7 @@ async function buildImageParagraph(
 
     return new Paragraph({
       alignment: AlignmentType.LEFT,
-      children: [new ImageRun({ type: 'png', data: new Uint8Array(arrayBuffer), transformation: { width, height } })],
+      children: [new ImageRun({ type: 'jpg', data: new Uint8Array(arrayBuffer), transformation: { width, height } })],
     });
   } catch (err) {
     logger.warn('DOCX: failed to render screenshot for step', stepIndex, err);
@@ -248,6 +257,62 @@ function buildHeadingParagraph(step: Step): Paragraph {
       new TextRun({ text: step.description, bold: true, color: INK, size: HEADING_SIZE, font: DOCX_FONT_FAMILY }),
     ],
   });
+}
+
+async function buildStepFlow(
+  step: Step,
+  number: number,
+  screenshot: Screenshot | undefined,
+  brand: Branding,
+  opts: ExportOptions,
+): Promise<Paragraph[]> {
+  const accent = bare(brand.accent);
+  const stepNumber = String(number).padStart(2, '0');
+  const stepCtx = opts.stepUrls ? stepContext(step, 64) : null;
+  const children: Paragraph[] = [
+    new Paragraph({
+      spacing: { after: 120 },
+      children: [
+        new TextRun({
+          text: `${i18n.t('export.stepLabel', [stepNumber])}: ${step.description}`,
+          bold: true,
+          color: INK,
+          size: 24,
+          font: DOCX_FONT_FAMILY,
+        }),
+        ...(stepCtx
+          ? [
+              new TextRun({ text: '   ·   ', color: MUTED, size: 18, font: DOCX_FONT_FAMILY }),
+              stepCtx.href
+                ? new ExternalHyperlink({
+                    link: stepCtx.href,
+                    children: [
+                      new TextRun({
+                        text: stepCtx.label,
+                        color: accent,
+                        underline: { type: UnderlineType.SINGLE, color: accent },
+                        size: 18,
+                        font: DOCX_FONT_FAMILY,
+                      }),
+                    ],
+                  })
+                : new TextRun({ text: stepCtx.label, color: accent, size: 18, font: DOCX_FONT_FAMILY }),
+            ]
+          : []),
+      ],
+    }),
+  ];
+
+  if (screenshot) {
+    const imageParagraph = await buildImageParagraph(
+      screenshot,
+      step.index,
+      IMAGE_SCALE_FACTORS[opts.imageScale],
+      opts.imageQuality,
+    );
+    if (imageParagraph) children.push(imageParagraph);
+  }
+  return children;
 }
 
 function buildCalloutTable(step: Step): Table {
@@ -328,7 +393,12 @@ async function buildStepTable(
   ];
 
   if (screenshot) {
-    const imageParagraph = await buildImageParagraph(screenshot, step.index, IMAGE_SCALE_FACTORS[opts.imageScale]);
+    const imageParagraph = await buildImageParagraph(
+      screenshot,
+      step.index,
+      IMAGE_SCALE_FACTORS[opts.imageScale],
+      opts.imageQuality,
+    );
     if (imageParagraph) textChildren.push(imageParagraph);
   }
 
@@ -450,6 +520,19 @@ function buildHeader(guide: Guide, brand: Branding, withLogo: boolean): Header {
   });
 }
 
+async function buildStepBlock(
+  step: Step,
+  number: number,
+  screenshot: Screenshot | undefined,
+  brand: Branding,
+  opts: ExportOptions,
+): Promise<Array<Paragraph | Table>> {
+  if (opts.stepLayout === 'simple') {
+    return buildStepFlow(step, number, screenshot, brand, opts);
+  }
+  return [await buildStepTable(step, number, screenshot, brand, opts)];
+}
+
 export async function exportGuideAsDOCX(
   guide: Guide,
   steps: Step[],
@@ -482,13 +565,13 @@ export async function exportGuideAsDOCX(
       continue;
     }
     children.push(
-      await buildStepTable(
+      ...(await buildStepBlock(
         step,
         numbers.get(step.id) ?? 0,
         opts.screenshots ? screenshots.get(step.id) : undefined,
         brand,
         opts,
-      ),
+      )),
     );
     children.push(new Paragraph({ spacing: { after: 300 }, children: [] }));
   }

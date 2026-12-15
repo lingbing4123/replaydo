@@ -2,8 +2,8 @@ meta:
   locale: ru
 
 app:
-  name: Mimik
-  store_title: "Mimik: пошаговые гайды и инструкции"
+  name: mimikplus
+  store_title: "mimikplus: пошаговые гайды и инструкции"
   description: "Записывайте любой сценарий в браузере как пошаговый гайд. Правка, озвучка, экспорт в видео, PDF или DOCX. Локально, открытый код."
 
 common:
@@ -25,6 +25,7 @@ common:
 
 sidepanel:
   connected: Подключено
+  settings: "Настройки"
   connecting: Подключение...
   heroTitle: Что хотите записать?
   heroSubtitle: Автоматически записывайте любой сценарий
@@ -54,6 +55,13 @@ library:
   starred: Избранное
   trash: Корзина
   searchPlaceholder: Поиск гайдов...
+  recent: "Недавние"
+  sortLabel: "Сортировка руководств"
+  emptyTrash: "Очистить корзину"
+  emptyTrashHeading: "Очистить корзину?"
+  emptyTrashMessage: "Все руководства в корзине ($1) будут удалены навсегда. Это нельзя отменить."
+  moveToTrashHeading: "Переместить в корзину?"
+  moveToTrashMessage: "«$1» будет перемещено в корзину. Оттуда его можно восстановить."
 
 guideme:
   live: Live
@@ -69,6 +77,9 @@ guideme:
   stay: Остаться
   exit: Выйти
   guideNotFound: Гайд не найден
+  skipped: "Пропущено: $1 (вход)"
+  needsYou: "Ждём ваших действий"
+  cannotStart: "Эту инструкцию нельзя воспроизвести"
 
 guidemeCompletion:
   title: "Всё выполнено!"
@@ -109,6 +120,9 @@ settings:
   recordKeysHint: "Ctrl+S, Enter и подобные становятся шагами."
   recordTyping: Записывать ввод текста
   recordTypingHint: "Всё, что вы вводите в одно поле, становится одним шагом."
+  screenshots: "Скриншоты"
+  fullWindowCapture: "Режим полного окна"
+  fullWindowCaptureHint: "Для каждого шага снимается всё окно браузера, а не только выбранный элемент."
   microphoneAccess: Доступ к микрофону
   microphoneAccessAsk: "Браузер один раз спросит разрешение, прежде чем Mimik сможет вас слышать."
   microphoneAccessAllow: Разрешить
@@ -450,6 +464,7 @@ editor:
   rewriteErrorFailed: Не удалось переписать выделенный текст. Попробуйте ещё раз.
   rewriteErrorStale: Текст изменился. Выделите его снова.
   restoreSpoken: Вернуть сказанное
+  skipOnReplay: "Пропускать при воспроизведении"
 
 capture:
   recordSteps: Записать шаги
@@ -593,6 +608,10 @@ annotationEditor:
   done: Готово
 
 exportPreview:
+  stepLayout: "Макет шагов"
+  stepLayoutHint: "Простой выводит каждый шаг как «Шаг 01: описание» над изображением. Пронумерованный сохраняет исходный дизайн с крупными номерами."
+  layout_simple: "Простой"
+  layout_numbered: "Нумерованный"
   voiceover: Закадровый голос
   voiceoverHint: "Каждый шаг зачитывается вслух. Шаг остаётся на экране, пока голос не закончит."
   audio: Звук
@@ -650,6 +669,11 @@ exportPreview:
   bundleRedactionNote: "Заштрихованные области удаляются из изображений до того, как они покинут ваш браузер."
   bundleTypedWarning: "На $1 скриншоте всё ещё виден введённый вами текст. Заштрихуйте его перед отправкой, если это важно."
   bundleTypedWarningPlural: "На $1 скриншотах всё ещё виден введённый вами текст. Заштрихуйте их перед отправкой, если это важно."
+  imageQuality: "Качество изображений"
+  imageQualityHint: "Определяет размер и сжатие изображений в экспорте PDF, DOCX, HTML и Markdown."
+  quality_high: "Высокое"
+  quality_medium: "Среднее"
+  quality_low: "Низкое"
 videoPlayer:
   stepCount: $1 шагов
   previousStep: Предыдущий шаг
@@ -780,6 +804,13 @@ steps:
   textField: текстовое поле
   navigate: Перейти на страницу
   defaultAction: "$1: $2"
+  dialogAlert: "Диалог с предупреждением: $1"
+  dialogConfirm: "Диалог подтверждения: $1"
+  dialogPrompt: "Диалог ввода: $1"
+  dialogAnswer: "Диалог «$1» — введено «$2»"
+  dialogOk: "ОК"
+  dialogOkClicked: "Диалог «$1» — нажато OK"
+  dialogCancelClicked: "Диалог «$1» — нажато Отмена"
 
 export:
   guideLabel: ГАЙД
@@ -875,6 +906,9 @@ import:
   errorVersion: Этот файл создан в более новой версии Mimik. Обновите Mimik и попробуйте снова.
   errorEmpty: В этом файле нет шагов.
   errorFailed: Не удалось сохранить гайд в вашу библиотеку. Попробуйте импортировать его снова.
+  noteAllReplayable: "Все шаги ($1) можно воспроизвести здесь."
+  noteSomeReplayable: "Можно воспроизвести $1 из $2 шагов. У остальных нет сведений об элементе, их придётся сделать вручную."
+  noteInputsReplay: "Автовоспроизведение остановится на этих $1 шагах ввода, чтобы вы ввели текст сами."
 transcript:
   title: Расшифровка
   empty: В этой записи ничего не было сказано.
@@ -909,3 +943,45 @@ outline:
   dropped: "$1 отпущен"
   cancelled: "Перемещение $1 отменено"
   selected: Выбран
+
+replay:
+  auto: "Автовоспроизведение"
+  mode: "Режим воспроизведения"
+  running: "Воспроизводится"
+  paused: "На паузе"
+  play: "Воспроизвести"
+  pause: "Пауза"
+  step: "Один шаг"
+  stepDelay: "Задержка перед шагом"
+  seconds: "$1 с"
+  lessDelay: "Уменьшить задержку"
+  moreDelay: "Увеличить задержку"
+  stop: "Остановить"
+  breakpoint: "Пауза перед этим шагом"
+  breakpointOff: "Без паузы перед этим шагом"
+  failed: "Шаги, которые требуют вас"
+  redo: "Перейти к шагу"
+  reasonFrameNotFound: "Встроенный фрейм отсутствует на странице"
+  reasonWrongPage: "Это не та страница, на которой был записан шаг"
+  reasonLocatorMiss: "Элемент не найден на странице"
+  reasonNotVisible: "Элемент есть, но скрыт"
+  reasonSecretField: "Пароли и одноразовые коды вводите сами"
+  reasonNotAField: "Не удалось ввести текст в этот элемент"
+  reasonDisabled: "Элемент управления отключён"
+  reasonUnsupportedAction: "Такой шаг нельзя воспроизвести автоматически"
+  reasonUnsupportedKey: "Это нажатие клавиши нельзя воспроизвести"
+  reasonTypedTextMissing: "Введённый на этом шаге текст отсутствует в файле"
+  paramsTitle: "Значения воспроизведения"
+  paramsHint: "Используются только для этого воспроизведения. В руководство ничего не сохраняется."
+  paramsSummary: "$1 шагов ввода используют записанные значения."
+  paramsExpandAll: "Показать все"
+  paramsCollapseAll: "Скрыть все"
+  paramsUnchanged: "Записанное значение"
+  paramsChanged: "Изменено"
+  paramsMissing: "Нужно значение"
+  paramsEdit: "Изменить"
+  paramsFill: "Ввести"
+  paramsClear: "Очистить"
+  paramsRestore: "Вернуть"
+  paramsStart: "Начать воспроизведение"
+  reasonNoValueProvided: "Для этого шага значение не задано"

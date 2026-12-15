@@ -1,6 +1,7 @@
 import { getCssSelector } from 'css-selector-generator';
 import type { ElementMeta } from '@/core/guides/types';
 import { getFieldLabel, isRedactedField, isSensitiveField } from './element-utils';
+import { nthChildPath } from './nth-child-path';
 
 const SKIP_TEXT = 'script, style, [hidden], [aria-hidden="true"]';
 
@@ -83,6 +84,10 @@ export function extractElementMeta(el: HTMLElement, atEvent?: FrozenRect): Eleme
     href: el instanceof HTMLAnchorElement ? el.href : null,
     inputType: el instanceof HTMLInputElement ? el.type : null,
     dataTestId: el.getAttribute('data-testid') || el.getAttribute('data-test-id') || el.getAttribute('data-qa') || null,
+    id: el.id || null,
+    autocomplete: el.getAttribute('autocomplete'),
+    formAction: el.closest('form')?.getAttribute('action') ?? null,
+    nthChild: nthChildPath(el),
     rect,
     devicePixelRatio: window.devicePixelRatio,
   };

@@ -4,6 +4,7 @@ import type { NarrationTranscript } from '@/core/capture/voice/types';
 import { client, i18n } from '@/core/env';
 import type { ScreenshotEdits } from '@/core/screenshot/types';
 import type { ParsedBundle } from '@/core/transfer/parse';
+import { inputWasRedacted } from '@/core/transfer/redacted-input';
 import { db } from './db';
 import { extractOrigin, getMostCommonDomain } from './domain';
 import { hashPayload } from './snapshot-hash';
@@ -18,6 +19,7 @@ import type {
   Screenshot,
   Snapshot,
   Step,
+  StepSkipRule,
   StoredScreenshot,
 } from './types';
 
@@ -148,7 +150,7 @@ async function restoreGuide(id: string): Promise<void> {
   notifyGuidesChanged({ type: 'mutated' });
 }
 
-async function permanentlyDeleteGuide(id: string): Promise<void> {
+async function deleteGuideRows(id: string): Promise<void> {
   const steps = await db.steps.where('guideId').equals(id).toArray();
   const snapshots = await db.snapshots.where('guideId').equals(id).toArray();
   const stepIds = new Set(steps.map((s) => s.id));
@@ -165,7 +167,18 @@ async function permanentlyDeleteGuide(id: string): Promise<void> {
   await db.guideMerges.delete(id);
   await db.guideMerges.where('targetGuideId').equals(id).delete();
   await db.guides.delete(id);
+}
+
+async function permanentlyDeleteGuide(id: string): Promise<void> {
+  await deleteGuideRows(id);
   notifyGuidesChanged({ type: 'mutated' });
+}
+
+async function emptyTrash(): Promise<number> {
+  const trashed = await db.guides.filter((guide) => guide.deletedAt != null).toArray();
+  for (const guide of trashed) await deleteGuideRows(guide.id);
+  if (trashed.length > 0) notifyGuidesChanged({ type: 'mutated' });
+  return trashed.length;
 }
 
 async function importGuide(bundle: ParsedBundle): Promise<string> {
@@ -199,6 +212,7 @@ async function importGuide(bundle: ParsedBundle): Promise<string> {
       index,
       aiPending: undefined,
       ...(screenshotId ? { screenshotId } : {}),
+      ...(inputWasRedacted(incoming, manifest.redacted.inputValues) ? { inputRedacted: true } : {}),
     });
   });
 
@@ -689,6 +703,11 @@ async function markReplayUnconfirmed(stepId: string): Promise<void> {
   if (updated) notifyGuidesChanged({ type: 'mutated' });
 }
 
+async function setStepSkipRule(stepId: string, rule: StepSkipRule | undefined): Promise<void> {
+  const updated = await db.steps.update(stepId, { skipRule: rule });
+  if (updated) notifyGuidesChanged({ type: 'mutated' });
+}
+
 async function updateStepCapture(
   stepId: string,
   elementMeta: ElementMeta,
@@ -931,6 +950,7 @@ export const dexieStore = {
   softDeleteGuide,
   restoreGuide,
   permanentlyDeleteGuide,
+  emptyTrash,
   reorderSteps,
   createStep,
   mergeGuideInto,
@@ -943,6 +963,7 @@ export const dexieStore = {
   getStep,
   updateStepInputValue,
   markReplayUnconfirmed,
+  setStepSkipRule,
   updateStepCapture,
   getStepsForGuide,
   findExistingStepIds,

@@ -3,6 +3,8 @@ import type { StateCreator } from 'zustand';
 import type { GuidePlace, LibraryDisplay, SortKey } from '../types';
 
 const DISPLAY_KEY = 'mimik-display';
+const SORT_KEY = 'mimik-library-sort';
+const SORTS: SortKey[] = ['recent', 'oldest', 'alpha', 'steps'];
 
 export interface LibrarySlice {
   guides: Guide[];
@@ -35,8 +37,13 @@ export const createLibrarySlice: StateCreator<LibrarySlice, [], [], LibrarySlice
   setThumbnails: (thumbnails) => set({ thumbnails }),
   places: new Map(),
   setPlaces: (places) => set({ places }),
-  sort: 'recent',
-  setSort: (sort) => set({ sort }),
+  sort: SORTS.includes(localStorage.getItem(SORT_KEY) as SortKey)
+    ? (localStorage.getItem(SORT_KEY) as SortKey)
+    : 'recent',
+  setSort: (sort) => {
+    localStorage.setItem(SORT_KEY, sort);
+    set({ sort });
+  },
   display: localStorage.getItem(DISPLAY_KEY) === 'list' ? 'list' : 'grid',
   setDisplay: (display) => {
     localStorage.setItem(DISPLAY_KEY, display);

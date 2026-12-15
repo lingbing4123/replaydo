@@ -1,7 +1,7 @@
 import { isLive } from '@mimik/core/capture/is-live';
 import { logger } from '@mimik/core/logger';
-import { Button, Input, TooltipProvider, UpdateNotice, VoiceNotice } from '@mimik/ui';
-import { Globe, Search, Settings, Video } from 'lucide-react';
+import { Button, ImportGuideModal, Input, Segmented, TooltipProvider, UpdateNotice, VoiceNotice } from '@mimik/ui';
+import { ArrowDownWideNarrow, Globe, LayoutDashboard, Search, Settings, Video } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { browser, i18n } from '#imports';
 import { isRecordableUrl } from '@/capture/recordable-tabs';
@@ -24,7 +24,9 @@ import { SettingsView } from '@/ui/shared/SettingsView';
 import { GuideEditor } from './GuideEditor';
 import { GuideMeCompletion } from './GuideMeCompletion';
 import { GuideMeView } from './GuideMeView';
+import { ImportGuideButton } from './ImportGuideButton';
 import { LibraryView } from './LibraryView';
+import { openDashboard } from './lib/open-dashboard';
 import { MascotIcon } from './MascotIcon';
 import { RecordingView } from './RecordingView';
 
@@ -42,6 +44,8 @@ export function App() {
   const letterNotice = useLetterNotice();
   const [view, setView] = useState<View>({ name: 'library' });
   const [search, setSearch] = useState('');
+  const [librarySort, setLibrarySort] = useState<'recent' | 'alpha'>('recent');
+  const [importFile, setImportFile] = useState<File | null>(null);
   const [activeUrl, setActiveUrl] = useState<string>();
   const [voice, setVoice] = useState<PanelVoiceUpdate>({ type: 'VOICE_UPDATE', phase: 'idle' });
   const [aiFailure, setAiFailure] = useState<PanelAiUpdate | null>(null);
@@ -200,10 +204,7 @@ export function App() {
         <GuideMeCompletion
           guideId={view.guideId}
           onDone={() => setView({ name: 'library' })}
-          onRunAgain={async (id) => {
-            await sendMessage('startGuideMe', { guideId: id });
-            setView({ name: 'guideme', guideId: id });
-          }}
+          onRunAgain={(id) => void sendMessage('startGuideMe', { guideId: id }).catch(() => {})}
         />
       );
     }
@@ -236,7 +237,18 @@ export function App() {
                 {isAlive ? i18n.t('sidepanel.connected') : i18n.t('sidepanel.connecting')}
               </span>
               <button
+                type="button"
+                onClick={() => void openDashboard()}
+                aria-label={i18n.t('library.openDashboard')}
+                title={i18n.t('library.openDashboard')}
+                className="w-7 h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-accent hover:bg-secondary transition-colors"
+              >
+                <LayoutDashboard size={15} />
+              </button>
+              <button
+                type="button"
                 onClick={() => setView({ name: 'settings' })}
+                aria-label={i18n.t('sidepanel.settings')}
                 className="w-7 h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-accent hover:bg-secondary transition-colors"
               >
                 <Settings size={15} />
@@ -284,15 +296,46 @@ export function App() {
             />
           </div>
 
-          <p className="text-[11px] font-semibold uppercase tracking-wider mb-2.5 text-muted-foreground">
-            {i18n.t('sidepanel.recentLabel')}
-          </p>
+          <div className="flex items-center gap-2 mb-2.5">
+            <p className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              {i18n.t('sidepanel.recentLabel')}
+            </p>
+            <Segmented
+              label={i18n.t('library.sortLabel')}
+              value={librarySort}
+              options={[
+                { value: 'recent', label: i18n.t('sort.recentFirst'), Icon: ArrowDownWideNarrow },
+                { value: 'alpha', label: i18n.t('sort.alphaAZ'), Icon: ArrowDownWideNarrow },
+              ]}
+              onChange={setLibrarySort}
+            />
+            <div className="ml-auto shrink-0">
+              <ImportGuideButton onFile={setImportFile} />
+            </div>
+          </div>
 
           <LibraryView
             onOpen={(guideId) => setView({ name: 'editor', guideId })}
             isAlive={isAlive}
             searchQuery={search}
+            sort={librarySort}
+            onAutoReplay={(guideId, overrides) => {
+              void sendMessage('startReplay', { guideId, ...(overrides ? { overrides } : {}) }).then((result) => {
+                if (result.started) setView({ name: 'guideme', guideId });
+              });
+            }}
           />
+
+          {importFile && (
+            <ImportGuideModal
+              file={importFile}
+              onClose={() => setImportFile(null)}
+              onImported={(guideId) => {
+                setImportFile(null);
+                setView({ name: 'editor', guideId });
+              }}
+            />
+          )}
         </div>
       </div>
     );

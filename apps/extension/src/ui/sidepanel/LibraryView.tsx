@@ -1,5 +1,5 @@
-import { FaviconImg, formatRelativeTime, Tooltip, TooltipContent, TooltipTrigger } from '@mimik/ui';
-import { LayoutDashboard, Star, Trash2 } from 'lucide-react';
+import { ConfirmDialog, FaviconImg, formatRelativeTime, Tooltip, TooltipContent, TooltipTrigger } from '@mimik/ui';
+import { LayoutDashboard, Play, Star, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { i18n } from '#imports';
 import {
@@ -12,21 +12,26 @@ import {
 } from '@/core/guides/service';
 import type { Guide } from '@/core/guides/types';
 import { openDashboard } from './lib/open-dashboard';
+import { ReplayParametersDialog } from './ReplayParametersDialog';
 
 interface LibraryViewProps {
   onOpen: (guideId: string) => void;
   onStartRecording?: () => void;
   isAlive?: boolean;
   searchQuery?: string;
+  sort?: 'recent' | 'alpha';
+  onAutoReplay?: (guideId: string, overrides?: Record<string, string>) => void;
 }
 
 interface GuideWithMeta extends Guide {
   domain: string;
 }
 
-export function LibraryView({ onOpen, searchQuery = '' }: LibraryViewProps) {
+export function LibraryView({ onOpen, searchQuery = '', sort = 'recent', onAutoReplay }: LibraryViewProps) {
   const [guides, setGuides] = useState<GuideWithMeta[]>([]);
   const [loading, setLoading] = useState(true);
+  const [confirmTrashId, setConfirmTrashId] = useState<string | null>(null);
+  const [replayGuideId, setReplayGuideId] = useState<string | null>(null);
 
   const loadGuides = useCallback(async () => {
     setLoading(true);
@@ -69,18 +74,17 @@ export function LibraryView({ onOpen, searchQuery = '' }: LibraryViewProps) {
     await toggleStar(guideId);
   }, []);
 
-  const handleDelete = useCallback(
-    async (e: React.MouseEvent, guideId: string) => {
-      e.stopPropagation();
-      await softDeleteGuide(guideId);
-      await loadGuides();
-    },
-    [loadGuides],
-  );
+  const confirmTrash = useCallback(async () => {
+    if (!confirmTrashId) return;
+    const guideId = confirmTrashId;
+    setConfirmTrashId(null);
+    await softDeleteGuide(guideId);
+    await loadGuides();
+  }, [confirmTrashId, loadGuides]);
 
-  const filtered = searchQuery
-    ? guides.filter((g) => g.title.toLowerCase().includes(searchQuery.toLowerCase()))
-    : guides;
+  const filtered = (
+    searchQuery ? guides.filter((g) => g.title.toLowerCase().includes(searchQuery.toLowerCase())) : guides
+  ).sort((a, b) => (sort === 'alpha' ? a.title.localeCompare(b.title) : b.updatedAt - a.updatedAt));
 
   if (loading) {
     return <p className="text-sm py-4 text-purple">{i18n.t('common.loading')}</p>;
@@ -184,6 +188,23 @@ export function LibraryView({ onOpen, searchQuery = '' }: LibraryViewProps) {
             </div>
 
             <div className="flex items-center gap-0.5 shrink-0">
+              {onAutoReplay && !isEmpty && (
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setReplayGuideId(guide.id);
+                      }}
+                      aria-label={i18n.t('replay.auto')}
+                      className="p-1.5 rounded-lg transition-all text-border hover:text-accent"
+                    >
+                      <Play size={13} />
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent>{i18n.t('replay.auto')}</TooltipContent>
+                </Tooltip>
+              )}
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button
@@ -198,7 +219,11 @@ export function LibraryView({ onOpen, searchQuery = '' }: LibraryViewProps) {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button
-                    onClick={(e) => handleDelete(e, guide.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setConfirmTrashId(guide.id);
+                    }}
+                    aria-label={i18n.t('library.moveToTrash')}
                     className="p-1.5 rounded-lg transition-all text-border hover:text-destructive"
                   >
                     <Trash2 size={13} />
@@ -210,6 +235,26 @@ export function LibraryView({ onOpen, searchQuery = '' }: LibraryViewProps) {
           </div>
         );
       })}
+      {replayGuideId && (
+        <ReplayParametersDialog
+          guideId={replayGuideId}
+          onCancel={() => setReplayGuideId(null)}
+          onStart={(overrides) => {
+            const guideId = replayGuideId;
+            setReplayGuideId(null);
+            onAutoReplay?.(guideId, overrides);
+          }}
+        />
+      )}
+      <ConfirmDialog
+        open={confirmTrashId !== null}
+        heading={i18n.t('library.moveToTrashHeading')}
+        description={i18n.t('library.moveToTrashMessage', [guides.find((g) => g.id === confirmTrashId)?.title ?? ''])}
+        confirmLabel={i18n.t('library.moveToTrash')}
+        destructive
+        onConfirm={() => void confirmTrash()}
+        onCancel={() => setConfirmTrashId(null)}
+      />
     </div>
   );
 }

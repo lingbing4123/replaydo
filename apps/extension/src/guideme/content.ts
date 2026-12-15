@@ -1,6 +1,7 @@
 import { logger } from '@mimik/core/logger';
 import { browser } from '#imports';
 import { findElement } from '@/core/guideme/finder';
+import { replayHolds } from '@/core/guideme/replay-holds';
 import type { GuideMeSession } from '@/core/guideme/session';
 import { BLOCKED_KEY, MANUAL_KEY, SESSION_KEY, STEP_KEY } from '@/core/guideme/session';
 import type { Step } from '@/core/guides/types';
@@ -17,17 +18,18 @@ export class GuideMeController {
   private actionEvent: 'click' | 'change' | 'focusout' = 'click';
   private currentTarget: HTMLElement | null = null;
   private currentStepIndex = -1;
+  private shown: string | null = null;
   private watchTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor() {
     if (window.self !== window.top) return;
     this.storageListener = (changes) => {
       if (changes[SESSION_KEY] || changes[STEP_KEY]) {
-        this.onStorageChange();
+        this.sync();
       }
     };
     browser.storage.local.onChanged.addListener(this.storageListener);
-    this.checkForActiveSession();
+    this.sync();
   }
 
   dispose() {
@@ -38,37 +40,39 @@ export class GuideMeController {
     this.stopWatching();
     this.removeActionDetection();
     this.destroyOverlay();
+    this.shown = null;
   }
 
-  private async checkForActiveSession() {
-    const data = await browser.storage.local.get([SESSION_KEY, STEP_KEY, MANUAL_KEY]);
-    const session = data[SESSION_KEY] as GuideMeSession | null;
-    const step = data[STEP_KEY] as Step | null;
-    if (session?.active && step) {
-      this.showStep(step, session.activeStepIndex, data[MANUAL_KEY] === true);
-    }
-  }
-
-  private async onStorageChange() {
+  private async sync() {
     const data = await browser.storage.local.get([SESSION_KEY, STEP_KEY, MANUAL_KEY]);
     const session = data[SESSION_KEY] as GuideMeSession | null;
     const step = data[STEP_KEY] as Step | null;
 
     if (!session?.active || !step) {
+      this.shown = null;
       this.stopWatching();
       this.removeActionDetection();
       this.destroyOverlay();
       return;
     }
 
-    this.showStep(step, session.activeStepIndex, data[MANUAL_KEY] === true);
+    const auto = !replayHolds(session.replay, session.activeStepIndex);
+    const signature = `${step.id}:${auto}`;
+    if (signature === this.shown) return;
+    this.shown = signature;
+    this.showStep(step, session.activeStepIndex, data[MANUAL_KEY] === true, auto);
   }
 
-  private showStep(step: Step, stepIndex: number, requiresManual: boolean) {
+  private showStep(step: Step, stepIndex: number, requiresManual: boolean, auto: boolean) {
     this.removeActionDetection();
     this.destroyOverlay();
     this.stopWatching();
     this.currentStepIndex = stepIndex;
+
+    if (auto) {
+      this.setBlocked(null);
+      return;
+    }
 
     const meta = step.elementMeta;
     if (!meta || requiresManual) {

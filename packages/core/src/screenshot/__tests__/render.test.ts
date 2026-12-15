@@ -96,6 +96,20 @@ describe('renderScreenshot', () => {
     expect(canvases[0]!.height).toBe(900);
   });
 
+  it('shrinks the output to the width an embedder allows, keeping the aspect ratio', async () => {
+    await renderScreenshot(makeScreenshot(), { maxWidth: 600 });
+
+    expect(canvases[0]!.width).toBe(600);
+    expect(canvases[0]!.height).toBe(450);
+  });
+
+  it('never enlarges an image that already fits the width', async () => {
+    await renderScreenshot(makeScreenshot(), { maxWidth: 4000 });
+
+    expect(canvases[0]!.width).toBe(1200);
+    expect(canvases[0]!.height).toBe(900);
+  });
+
   it('rounds a fractional viewport to whole pixels', async () => {
     const s = makeScreenshot({ edits: { viewport: { x: 10, y: 20, width: 640.6, height: 480.2 } } });
     await renderScreenshot(s);
@@ -118,6 +132,13 @@ describe('renderScreenshot', () => {
     await renderScreenshot(s);
 
     expect(calls.find((c) => c.m === 'translate')?.a).toEqual([-100, -50]);
+  });
+
+  it('shifts the origin in bitmap pixels when the image is shrunk', async () => {
+    const s = makeScreenshot({ edits: { viewport: { x: 100, y: 50, width: 1200, height: 800 } } });
+    await renderScreenshot(s, { maxWidth: 600 });
+
+    expect(calls.find((c) => c.m === 'translate')?.a).toEqual([-50, -25]);
   });
 
   it('releases the bitmap after drawing it', async () => {
@@ -190,6 +211,18 @@ describe('renderScreenshot click target', () => {
 
     expect(drawAnnotation).not.toHaveBeenCalled();
   });
+
+  it('scales the target with the image so it stays on a shrunk picture', async () => {
+    const s = makeScreenshot({
+      edits: {
+        viewport: { x: 0, y: 0, width: 1200, height: 900 },
+        target: { x: 400, y: 200, width: 200, height: 100, border: 'solid', color: '#F43F5E' },
+      },
+    });
+    await renderScreenshot(s, { maxWidth: 600 });
+
+    expect(drawAnnotation.mock.calls[0]![1]).toMatchObject({ x: 200, y: 100, w: 100, h: 50 });
+  });
 });
 
 describe('renderScreenshot annotations', () => {
@@ -197,6 +230,15 @@ describe('renderScreenshot annotations', () => {
     { id: 'a1', type: 'box', x: 1, y: 2, w: 3, h: 4, color: '#000' },
     { id: 'a2', type: 'redact', x: 5, y: 6, w: 7, h: 8, style: 'blur' },
   ];
+
+  it('scales drawn annotations so redactions keep covering the same pixels', async () => {
+    const s = makeScreenshot({ edits: { annotations, target: null } });
+    await renderScreenshot(s, { maxWidth: 600 });
+
+    const drawn = drawAnnotation.mock.calls.map((c) => c[1] as Annotation);
+    expect(drawn[0]).toMatchObject({ x: 0.5, y: 1, w: 1.5, h: 2 });
+    expect(drawn[1]).toMatchObject({ x: 2.5, y: 3, w: 3.5, h: 4 });
+  });
 
   it('draws every annotation in order after the target', async () => {
     const s = makeScreenshot({

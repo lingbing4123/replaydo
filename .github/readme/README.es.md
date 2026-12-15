@@ -75,7 +75,7 @@ Disponible en inglés, español, portugués brasileño, francés, alemán y chin
 >
 > **⭐️ Dale una estrella al repo** si Mimik te ahorra tiempo. Ayuda a que otras personas lo descubran.
 
-<a href="https://github.com/westpoint-io/mimik">
+<a href="https://github.com/lingbing4123/mimikplus">
   <img width="100%" alt="Dale una estrella a Mimik en GitHub" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
 </a>
 
@@ -143,6 +143,12 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 ### ▶️ Reproducción con Guíame
 
 Reproduce cualquier guía en vivo sobre una página real. Mimik resalta el siguiente elemento, marca tu progreso paso a paso, y avanza solo conforme vas interactuando. Ideal para formar a un compañero o para guiarte a ti mismo.
+
+**Deja fuera los pasos que no necesites.** Una reproducción recorre la guía en orden y asume que ya iniciaste sesión, así que por defecto cada paso se reproduce tal cual se grabó. Los pasos que no quieras en una reproducción (por ejemplo los de inicio de sesión) se pueden excluir: activa **Omitir al reproducir** en ellos en el editor de guías, y la reproducción conservará sus capturas pero nunca abrirá sus páginas.
+
+**La Reproducción automática** hace los pasos por ti. Actívala en el panel lateral y hará clic, escribirá y pulsará teclas por ti, también dentro de iframes. Un paso que no pueda hacer te lo devuelve resaltado, y la reproducción sigue sola cuando lo terminas. Reproducir, pausar, avanzar de a un paso, los puntos de interrupción y detener están en el panel lateral, y las contraseñas y los códigos de un solo uso nunca se escriben por ti.
+
+**La Pausa por paso** es cuánto espera la reproducción automática antes de cada paso, un segundo por defecto. Cámbiala con − y + en el panel lateral; se recuerda para la próxima vez.
 
 https://github.com/user-attachments/assets/8df5662f-e5e1-4a79-9c84-6f38becc4d03
 
@@ -231,7 +237,7 @@ Tus guías, pasos y capturas viven en tu dispositivo. No hay backend, no hay cue
 
 Si estás enmascarando datos personales antes de compartir una guía, lee primero [lo que Desenfoque inteligente no cubre](#-desenfoque-inteligente): no alcanza iframes, shadow DOM ni texto dibujado dentro de imágenes.
 
-Dos cosas sí salen del navegador, ambas documentadas en la [política de privacidad](https://mimik.westpoint.io/privacy/): los iconos de los sitios se piden al servicio de favicons de Google, lo que envía el dominio de ese sitio, y las funciones opcionales de IA, narración por voz y voz en off mandan texto o audio al proveedor que configuraste: la voz en off envía el texto de cada paso al exportar, y solo si la activas.
+Dos cosas sí salen del navegador, ambas documentadas en la [política de privacidad](#-privacidad-y-almacenamiento): los iconos de los sitios se piden al servicio de favicons de Google, lo que envía el dominio de ese sitio, y las funciones opcionales de IA, narración por voz y voz en off mandan texto o audio al proveedor que configuraste: la voz en off envía el texto de cada paso al exportar, y solo si la activas.
 
 <div align="right">
 
@@ -253,7 +259,7 @@ Mira [CONTRIBUTING.md](../../CONTRIBUTING.md) para el setup de desarrollo, la es
 
 ## 📜 Licencia
 
-MIT © [Westpoint](https://github.com/westpoint-io). Mira [LICENSE](../../LICENSE) para los detalles.
+MIT © [Westpoint](https://github.com/westpoint-io), fork © [lingbing4123](https://github.com/lingbing4123). Mira [LICENSE](../../LICENSE) para los detalles.
 
 <div align="right">
 
@@ -277,16 +283,16 @@ MIT © [Westpoint](https://github.com/westpoint-io). Mira [LICENSE](../../LICENS
 [no-account-shield]: https://img.shields.io/badge/account-not%20required-4F46E5?style=flat-square&labelColor=1E1B4B
 [no-account-link]: #-almacenamiento-100-local
 
-[star-shield]: https://img.shields.io/github/stars/westpoint-io/mimik?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
-[star-link]: https://github.com/westpoint-io/mimik/stargazers
+[star-shield]: https://img.shields.io/github/stars/lingbing4123/mimikplus?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
+[star-link]: https://github.com/lingbing4123/mimikplus/stargazers
 
-[contributors-shield]: https://img.shields.io/github/contributors/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
-[contributors-link]: https://github.com/westpoint-io/mimik/graphs/contributors
+[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/mimikplus?style=flat-square&labelColor=1E1B4B
+[contributors-link]: https://github.com/lingbing4123/mimikplus/graphs/contributors
 
-[last-commit-shield]: https://img.shields.io/github/last-commit/westpoint-io/mimik?style=flat-square&label=commit&labelColor=1E1B4B
+[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/mimikplus?style=flat-square&label=commit&labelColor=1E1B4B
 
-[issues-shield]: https://img.shields.io/github/issues/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
-[issues-link]: https://github.com/westpoint-io/mimik/issues
+[issues-shield]: https://img.shields.io/github/issues/lingbing4123/mimikplus?style=flat-square&labelColor=1E1B4B
+[issues-link]: https://github.com/lingbing4123/mimikplus/issues
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

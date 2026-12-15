@@ -49,15 +49,14 @@ export function registerNavigationListeners() {
       getActor().send({ type: 'URL_CHANGED', url: tab.url });
     }
 
+    if (!tab || !isInjectableTab(tab)) return;
     try {
       await sendMessageToTab(activeInfo.tabId, { type: TabMessage.PING });
       logger.debug('Tab switched → content script alive on tab', activeInfo.tabId);
     } catch {
       logger.debug('Tab switched → injecting content script on tab', activeInfo.tabId);
       try {
-        if (tab && isInjectableTab(tab)) {
-          await injectContentScript(activeInfo.tabId);
-        }
+        await injectContentScript(activeInfo.tabId);
       } catch {}
     }
   });

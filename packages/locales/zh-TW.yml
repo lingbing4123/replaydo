@@ -2,8 +2,8 @@ meta:
   locale: zh-TW
 
 app:
-  name: Mimik
-  store_title: "Mimik：逐步操作指南與教學"
+  name: mimikplus
+  store_title: "mimikplus：逐步操作指南與教學"
   description: "將任何瀏覽器工作流程錄製成逐步指南。可編輯、加上語音旁白，匯出為影片、PDF 或 DOCX。本機優先、開放原始碼。"
 
 common:
@@ -25,6 +25,7 @@ common:
 
 sidepanel:
   connected: "已連線"
+  settings: "設定"
   connecting: "連線中…"
   heroTitle: "你想擷取什麼？"
   heroSubtitle: "自動錄製任何工作流程"
@@ -54,6 +55,13 @@ library:
   starred: "已加星號"
   trash: "垃圾桶"
   searchPlaceholder: "搜尋指南…"
+  recent: "最近使用"
+  sortLabel: "排序"
+  emptyTrash: "清空回收站"
+  emptyTrashHeading: "清空回收站？"
+  emptyTrashMessage: "回收站裡的 $1 個指南將被永久刪除，無法復原。"
+  moveToTrashHeading: "移至回收站？"
+  moveToTrashMessage: "「$1」將移至回收站，之後可以從那裡還原。"
 
 guideme:
   live: "即時"
@@ -69,6 +77,9 @@ guideme:
   stay: "留下"
   exit: "離開"
   guideNotFound: "找不到指南"
+  skipped: "已略過 $1 步（登入）"
+  needsYou: "等你手動完成"
+  cannotStart: "此指南無法重播"
 
 guidemeCompletion:
   title: "大功告成，太厲害了！"
@@ -113,6 +124,9 @@ settings:
   recordingInPanel: "側邊面板"
   recordingInCard: "頁面上的卡片"
   recordTypingHint: "在一個欄位中輸入的所有內容會成為一個步驟。"
+  screenshots: "截圖"
+  fullWindowCapture: "全視窗模式"
+  fullWindowCaptureHint: "每步擷取整個瀏覽器視窗，而不是裁剪到點擊的元素。"
   microphoneAccess: "麥克風存取權"
   microphoneAccessAsk: "Mimik 聽到你的聲音之前，瀏覽器會先詢問一次。"
   microphoneAccessAllow: "允許"
@@ -450,6 +464,7 @@ editor:
   rewriteErrorFailed: "無法改寫選取的文字。請再試一次。"
   rewriteErrorStale: "文字已變更。請重新選取。"
   restoreSpoken: "還原你說的話"
+  skipOnReplay: "重播時略過"
 
 capture:
   recordSteps: "錄製步驟"
@@ -593,6 +608,10 @@ annotationEditor:
   done: "完成"
 
 exportPreview:
+  stepLayout: "步驟版式"
+  stepLayoutHint: "簡潔模式把每步匯出為「步驟 01：描述」加圖片。編號模式保留原本的大號步驟編號設計。"
+  layout_simple: "簡潔"
+  layout_numbered: "編號"
   voiceover: "配音"
   voiceoverHint: "朗讀每個步驟。步驟畫面會停留到語音結束。"
   audio: "音訊"
@@ -650,6 +669,11 @@ exportPreview:
   bundleRedactionNote: "匯出圖片時，模糊區域會被清除。"
   bundleTypedWarning: "有 $1 張螢幕截圖顯示你輸入的文字。分享前請先模糊處理。"
   bundleTypedWarningPlural: "有 $1 張螢幕截圖顯示你輸入的文字。分享前請先模糊處理。"
+  imageQuality: "圖片品質"
+  imageQualityHint: "決定 PDF、DOCX、HTML 和 Markdown 匯出中圖片的尺寸與壓縮率。"
+  quality_high: "高"
+  quality_medium: "中"
+  quality_low: "低"
 videoPlayer:
   stepCount: "$1 個步驟"
   previousStep: "上一步"
@@ -780,6 +804,13 @@ steps:
   textField: "文字欄位"
   navigate: "前往頁面"
   defaultAction: "$1 $2"
+  dialogAlert: "警告彈窗：$1"
+  dialogConfirm: "確認彈窗：$1"
+  dialogPrompt: "輸入彈窗：$1"
+  dialogAnswer: "彈窗「$1」——輸入了「$2」"
+  dialogOk: "確定"
+  dialogOkClicked: "彈窗「$1」——點擊了「確定」"
+  dialogCancelClicked: "彈窗「$1」——點擊了「取消」"
 
 export:
   guideLabel: "指南"
@@ -875,6 +906,9 @@ import:
   errorVersion: "這個檔案是以較新版本的 Mimik 製作的。請更新 Mimik 後再試一次。"
   errorEmpty: "這個檔案中沒有任何步驟。"
   errorFailed: "無法將指南儲存到你的指南庫。請再試著匯入一次。"
+  noteAllReplayable: "全部 $1 步都可以在這裡重播。"
+  noteSomeReplayable: "$2 步中有 $1 步可以重播。其餘步驟沒有元素資訊，需要你手動完成。"
+  noteInputsReplay: "自動重播會在那 $1 個輸入步驟停下，等你手動輸入。"
 transcript:
   title: "逐字稿"
   empty: "這次錄製中沒有任何旁白。"
@@ -909,3 +943,45 @@ outline:
   dropped: "已放下 $1"
   cancelled: "已取消移動 $1"
   selected: "已選取"
+
+replay:
+  auto: "自動重播"
+  mode: "重播模式"
+  running: "自動重播中"
+  paused: "已暫停"
+  play: "播放"
+  pause: "暫停"
+  step: "單步"
+  stepDelay: "每步延遲"
+  seconds: "$1 秒"
+  lessDelay: "縮短延遲"
+  moreDelay: "延長延遲"
+  stop: "停止"
+  breakpoint: "執行此步前暫停"
+  breakpointOff: "執行此步前不暫停"
+  failed: "需要你處理的步驟"
+  redo: "前往此步"
+  reasonFrameNotFound: "頁面上沒有該內嵌框架"
+  reasonWrongPage: "目前頁面不是錄製此步時的頁面"
+  reasonLocatorMiss: "在頁面上找不到該元素"
+  reasonNotVisible: "元素存在，但不可見"
+  reasonSecretField: "密碼與一次性驗證碼需要你親自輸入"
+  reasonNotAField: "無法在該元素輸入內容"
+  reasonDisabled: "該控制項已停用"
+  reasonUnsupportedAction: "這類步驟無法自動重播"
+  reasonUnsupportedKey: "該按鍵操作無法重播"
+  reasonTypedTextMissing: "這一步鍵入的文字未包含在檔案中"
+  paramsTitle: "重播參數"
+  paramsHint: "這些值只用在本次重播，不會儲存進指南。"
+  paramsSummary: "$1 個輸入步驟將使用錄製時的原值。"
+  paramsExpandAll: "展開全部"
+  paramsCollapseAll: "收起全部"
+  paramsUnchanged: "已用原值"
+  paramsChanged: "已修改"
+  paramsMissing: "待輸入"
+  paramsEdit: "修改"
+  paramsFill: "填寫"
+  paramsClear: "清空"
+  paramsRestore: "恢復原值"
+  paramsStart: "開始重播"
+  reasonNoValueProvided: "這一步沒有提供要輸入的內容"

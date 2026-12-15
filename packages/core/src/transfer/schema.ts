@@ -6,6 +6,8 @@ import type {
   ElementMeta,
   ScreenshotBounds,
   Step,
+  StepFrame,
+  StepSkipRule,
 } from '@/core/guides/types';
 import { fitRect, isOffImage, keepInside, resolveTarget } from '@/core/screenshot/geometry';
 import type { Annotation, ScreenshotEdits } from '@/core/screenshot/types';
@@ -122,6 +124,9 @@ function point(value: unknown): { x: number; y: number } | undefined {
 const DESCRIPTION_SOURCES: DescriptionSource[] = ['narration', 'ai', 'heuristic', 'manual'];
 const BLOCK_TYPES: BlockType[] = ['heading', 'callout'];
 const CALLOUT_VARIANTS: CalloutVariant[] = ['info', 'warning', 'error', 'success', 'custom'];
+const SKIP_MODES: StepSkipRule['mode'][] = ['manual', 'auto-detect'];
+const MAX_REASON_LENGTH = 80;
+const MAX_ACTION_LENGTH = 2000;
 
 const oneOf = <T extends string>(value: unknown, allowed: T[]): T | undefined =>
   typeof value === 'string' && (allowed as string[]).includes(value) ? (value as T) : undefined;
@@ -211,10 +216,37 @@ function parseStep(value: unknown, index: number, stripInputValues: boolean): Bu
   if (color) step.calloutColor = color;
   const inputValue = str(value.inputValue);
   if (inputValue !== undefined && !stripInputValues) step.inputValue = inputValue;
+  if (value.inputRedacted === true) step.inputRedacted = true;
+
+  const skipRule = parseSkipRule(value.skipRule);
+  if (skipRule) step.skipRule = skipRule;
+  const frame = parseFrame(value.frame);
+  if (frame) step.frame = frame;
+
   const meta = parseElementMeta(value.elementMeta);
   if (meta) step.elementMeta = meta;
 
   return step;
+}
+
+function parseSkipRule(value: unknown): StepSkipRule | undefined {
+  if (!isObject(value)) return undefined;
+  const mode = oneOf(value.mode, SKIP_MODES);
+  if (!mode) return undefined;
+  const reason = str(value.reason);
+  return {
+    mode,
+    ...(value.skip === false ? { skip: false } : {}),
+    ...(reason !== undefined && reason.length <= MAX_REASON_LENGTH ? { reason } : {}),
+  };
+}
+
+function parseFrame(value: unknown): StepFrame | undefined {
+  if (!isObject(value)) return undefined;
+  const id = num(value.id);
+  const url = safeUrl(value.url);
+  if (id === undefined || !Number.isInteger(id) || id <= 0 || !url) return undefined;
+  return { id, url };
 }
 
 function parseElementMeta(value: unknown): ElementMeta | null {
@@ -224,6 +256,10 @@ function parseElementMeta(value: unknown): ElementMeta | null {
   if (!tag || !cssSelector) return null;
 
   const nullableStr = (v: unknown): string | null => str(v) ?? null;
+  const id = nullableStr(value.id);
+  const autocomplete = nullableStr(value.autocomplete);
+  const formAction = str(value.formAction)?.slice(0, MAX_ACTION_LENGTH);
+  const nthChild = str(value.nthChild)?.slice(0, MAX_ACTION_LENGTH);
 
   return {
     tag,
@@ -238,6 +274,10 @@ function parseElementMeta(value: unknown): ElementMeta | null {
     href: safeUrl(value.href) || null,
     inputType: nullableStr(value.inputType),
     dataTestId: nullableStr(value.dataTestId),
+    ...(id !== null ? { id } : {}),
+    ...(autocomplete !== null ? { autocomplete } : {}),
+    ...(formAction !== undefined ? { formAction } : {}),
+    ...(nthChild !== undefined ? { nthChild } : {}),
     rect: bounds(value.rect) ?? { x: 0, y: 0, width: 0, height: 0 },
     devicePixelRatio: positive(value.devicePixelRatio) ?? 1,
     ...(point(value.clickPoint) ? { clickPoint: point(value.clickPoint) } : {}),

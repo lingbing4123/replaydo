@@ -18,7 +18,7 @@ import {
   useApiKeys,
   VoiceoverSettings,
 } from '@mimik/ui';
-import { ArrowLeft, EyeOff, Keyboard, PanelRight, SquareStack } from 'lucide-react';
+import { ArrowLeft, Camera, EyeOff, Keyboard, PanelRight, SquareStack } from 'lucide-react';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import { localStorage } from '@/lib/browser-api/local-storage';
 import { sendMessage } from '@/lib/messaging';
@@ -43,6 +43,7 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
   const [recordKeys, setRecordKeys] = useState(false);
   const [recordTyping, setRecordTyping] = useState(true);
   const [recordingCard, setRecordingCard] = useState(false);
+  const [fullWindowCapture, setFullWindowCapture] = useState(true);
   const [blurPresets, setBlurPresets] = useState<Record<PresetKey, boolean>>({
     email: true,
     phone: true,
@@ -53,16 +54,19 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
   });
 
   useEffect(() => {
-    localStorage.get(['blurPresets', 'recordKeys', 'recordTyping', 'recordingCard']).then((result) => {
-      if (result.blurPresets) setBlurPresets(result.blurPresets as Record<PresetKey, boolean>);
-      setRecordKeys(result.recordKeys === true);
-      setRecordTyping(result.recordTyping !== false);
-      setRecordingCard(result.recordingCard === true);
-      setLoaded(true);
-    });
+    localStorage
+      .get(['blurPresets', 'recordKeys', 'recordTyping', 'recordingCard', 'fullWindowCapture'])
+      .then((result) => {
+        if (result.blurPresets) setBlurPresets(result.blurPresets as Record<PresetKey, boolean>);
+        setRecordKeys(result.recordKeys === true);
+        setRecordTyping(result.recordTyping !== false);
+        setRecordingCard(result.recordingCard === true);
+        setFullWindowCapture(result.fullWindowCapture !== false);
+        setLoaded(true);
+      });
   }, []);
 
-  const { saved, queue } = useSettingsAutosave({ blurPresets, recordKeys, recordTyping }, loaded);
+  const { saved, queue } = useSettingsAutosave({ blurPresets, recordKeys, recordTyping, fullWindowCapture }, loaded);
   const keys = useApiKeys({ onChange: queue });
 
   const showSection = useCallback((next: SettingsSection) => {
@@ -210,6 +214,22 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
             </Select>
           }
         />
+        <SettingsCard icon={Camera} title={i18n.t('settings.screenshots')}>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold text-foreground">{i18n.t('settings.fullWindowCapture')}</p>
+              <p className="text-[11px] text-muted-foreground">{i18n.t('settings.fullWindowCaptureHint')}</p>
+            </div>
+            <Switch
+              checked={fullWindowCapture}
+              label={i18n.t('settings.fullWindowCapture')}
+              onChange={(on) => {
+                setFullWindowCapture(on);
+                localStorage.set({ fullWindowCapture: on });
+              }}
+            />
+          </div>
+        </SettingsCard>
       </>
     ),
     about: <SettingsFooter />,

@@ -2,8 +2,8 @@ meta:
   locale: de
 
 app:
-  name: Mimik
-  store_title: "Mimik: Schritt-für-Schritt-Anleitungen"
+  name: mimikplus
+  store_title: "mimikplus: Schritt-für-Schritt-Anleitungen"
   description: "Nimm jeden Browser-Workflow als Schritt-für-Schritt-Anleitung auf. Bearbeiten, vertonen, als Video, PDF oder DOCX exportieren."
 
 common:
@@ -25,6 +25,7 @@ common:
 
 sidepanel:
   connected: Verbunden
+  settings: "Einstellungen"
   connecting: Wird verbunden…
   heroTitle: Was möchtest du aufnehmen?
   heroSubtitle: Nimm jeden Workflow automatisch auf
@@ -54,6 +55,13 @@ library:
   starred: Favoriten
   trash: Papierkorb
   searchPlaceholder: Anleitungen durchsuchen…
+  recent: "Zuletzt verwendet"
+  sortLabel: "Guides sortieren"
+  emptyTrash: "Papierkorb leeren"
+  emptyTrashHeading: "Papierkorb leeren?"
+  emptyTrashMessage: "Alle $1 Anleitungen im Papierkorb werden endgültig gelöscht. Das lässt sich nicht rückgängig machen."
+  moveToTrashHeading: "In den Papierkorb verschieben?"
+  moveToTrashMessage: "„$1\" wird in den Papierkorb verschoben. Du kannst es dort wiederherstellen."
 
 guideme:
   manualStep: "Bearbeitete Schritte werden nicht erkannt. Klicke auf Weiter, wenn du fertig bist."
@@ -69,6 +77,9 @@ guideme:
   stay: Bleiben
   exit: Beenden
   guideNotFound: Anleitung nicht gefunden
+  skipped: "$1 übersprungen (Anmeldung)"
+  needsYou: "Wartet auf dich"
+  cannotStart: "Diese Anleitung kann nicht abgespielt werden"
 
 guidemeCompletion:
   title: "Alles erledigt, super!"
@@ -109,6 +120,9 @@ settings:
   recordKeysHint: "Strg+S, Enter und Ähnliches werden zu Schritten."
   recordTyping: "Eingaben aufzeichnen"
   recordTypingHint: "Alles, was du in ein Feld tippst, wird ein Schritt."
+  screenshots: "Screenshots"
+  fullWindowCapture: "Vollfenster-Modus"
+  fullWindowCaptureHint: "Nimmt für jeden Schritt das ganze Browserfenster auf, statt auf das angeklickte Element zuzuschneiden."
   microphoneAccess: "Mikrofonzugriff"
   microphoneAccessAsk: "Dein Browser fragt einmal, bevor Mimik dich hören kann."
   microphoneAccessAllow: "Erlauben"
@@ -450,6 +464,7 @@ editor:
   writingStepDescription: "Beschreibung wird geschrieben…"
   transcribingStepDescription: "Deine Worte werden transkribiert…"
   restoreSpoken: Gesprochenen Text wiederherstellen
+  skipOnReplay: "Beim Abspielen überspringen"
 
 capture:
   recordSteps: "Schritte aufnehmen"
@@ -523,6 +538,10 @@ blurPanel:
   resetAll: Alles zurücksetzen
 
 exportPreview:
+  stepLayout: "Schritt-Layout"
+  stepLayoutHint: "Einfach listet jeden Schritt als „Schritt 01: Beschreibung\" über dem Bild auf. Nummeriert behält das ursprüngliche Design mit den großen Nummern."
+  layout_simple: "Einfach"
+  layout_numbered: "Nummeriert"
   voiceover: "Voiceover"
   voiceoverHint: "Liest jeden Schritt vor. Ein Schritt bleibt stehen, bis die Stimme endet."
   audio: "Audio"
@@ -580,6 +599,11 @@ exportPreview:
   bundleRedactionNote: "Unkenntlich gemachte Bereiche werden aus den exportierten Bildern gelöscht."
   bundleTypedWarning: "$1 Screenshot zeigt eingegebenen Text. Mach ihn vor dem Teilen unkenntlich."
   bundleTypedWarningPlural: "$1 Screenshots zeigen eingegebenen Text. Mach sie vor dem Teilen unkenntlich."
+  imageQuality: "Bildqualität"
+  imageQualityHint: "Bestimmt Größe und Kompression der Bilder in PDF-, DOCX-, HTML- und Markdown-Exporten."
+  quality_high: "Hoch"
+  quality_medium: "Mittel"
+  quality_low: "Niedrig"
 videoPlayer:
   stepCount: "$1 Schritte"
   previousStep: "Vorheriger Schritt"
@@ -710,6 +734,13 @@ steps:
   textField: "Textfeld"
   navigate: Zur Seite navigieren
   defaultAction: "$1 $2"
+  dialogAlert: "Alarm-Dialog: $1"
+  dialogConfirm: "Bestätigungsdialog: $1"
+  dialogPrompt: "Eingabe-Dialog: $1"
+  dialogAnswer: "Dialog „$1\" — „$2\" eingegeben"
+  dialogOk: "OK"
+  dialogOkClicked: "Dialog „$1\" — OK geklickt"
+  dialogCancelClicked: "Dialog „$1\" — Abbrechen geklickt"
 
 export:
   guideLabel: "ANLEITUNG"
@@ -875,6 +906,9 @@ import:
   errorVersion: "Diese Datei stammt aus einer neueren Mimik-Version. Aktualisiere Mimik und versuche es erneut."
   errorEmpty: "Diese Datei enthält keine Schritte."
   errorFailed: "Die Anleitung konnte nicht in deiner Bibliothek gespeichert werden. Versuche den Import erneut."
+  noteAllReplayable: "Alle $1 Schritte lassen sich hier abspielen."
+  noteSomeReplayable: "$1 von $2 Schritten lassen sich abspielen. Die übrigen enthalten keine Elementinformationen, die machst du von Hand."
+  noteInputsReplay: "Automatisches Abspielen hält bei diesen $1 Tipp-Schritten an, damit du sie selbst eintippst."
 transcript:
   title: Transkript
   empty: In dieser Aufnahme wurde nichts gesprochen.
@@ -909,3 +943,45 @@ outline:
   dropped: "$1 abgelegt"
   cancelled: "Verschieben von $1 abgebrochen"
   selected: Ausgewählt
+
+replay:
+  auto: "Automatisch abspielen"
+  mode: "Wiedergabemodus"
+  running: "Spielt ab"
+  paused: "Pausiert"
+  play: "Abspielen"
+  pause: "Pause"
+  step: "Einzelner Schritt"
+  stepDelay: "Pause pro Schritt"
+  seconds: "$1 s"
+  lessDelay: "Kürzere Pause"
+  moreDelay: "Längere Pause"
+  stop: "Stopp"
+  breakpoint: "Vor diesem Schritt anhalten"
+  breakpointOff: "Vor diesem Schritt nicht anhalten"
+  failed: "Schritte, die dich brauchen"
+  redo: "Zu diesem Schritt"
+  reasonFrameNotFound: "Der eingebettete Rahmen ist nicht auf der Seite"
+  reasonWrongPage: "Das ist nicht die Seite, auf der dieser Schritt aufgezeichnet wurde"
+  reasonLocatorMiss: "Das Element wurde auf der Seite nicht gefunden"
+  reasonNotVisible: "Das Element ist da, aber ausgeblendet"
+  reasonSecretField: "Passwörter und Einmalcodes tippst du selbst"
+  reasonNotAField: "In dieses Element ließ sich nichts eingeben"
+  reasonDisabled: "Das Bedienelement ist deaktiviert"
+  reasonUnsupportedAction: "Diese Art Schritt lässt sich nicht automatisch abspielen"
+  reasonUnsupportedKey: "Dieser Tastendruck lässt sich nicht abspielen"
+  reasonTypedTextMissing: "Der in diesem Schritt getippte Text fehlt in der Datei"
+  paramsTitle: "Wiedergabewerte"
+  paramsHint: "Gilt nur für diese Wiedergabe. Nichts wird in der Anleitung gespeichert."
+  paramsSummary: "$1 Eingabeschritte verwenden ihre aufgezeichneten Werte."
+  paramsExpandAll: "Alle anzeigen"
+  paramsCollapseAll: "Alle ausblenden"
+  paramsUnchanged: "Aufgezeichneter Wert"
+  paramsChanged: "Geändert"
+  paramsMissing: "Wert nötig"
+  paramsEdit: "Bearbeiten"
+  paramsFill: "Eingeben"
+  paramsClear: "Leeren"
+  paramsRestore: "Zurücksetzen"
+  paramsStart: "Wiedergabe starten"
+  reasonNoValueProvided: "Für diesen Schritt wurde kein Wert angegeben"

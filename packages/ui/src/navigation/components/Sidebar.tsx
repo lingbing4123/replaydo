@@ -1,5 +1,15 @@
 import { i18n } from '@mimik/core/env';
-import { ExternalLink, FileText, PanelLeftClose, PanelLeftOpen, Settings, Star, Trash2, Video } from 'lucide-react';
+import {
+  Clock,
+  ExternalLink,
+  FileText,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings,
+  Star,
+  Trash2,
+  Video,
+} from 'lucide-react';
 import { MascotIcon } from '../../common/components/MascotIcon';
 import { useFullview } from '../../stores/use-fullview';
 import { navigate } from '../lib/navigate';
@@ -17,6 +27,7 @@ interface SidebarProps {
 
 const navItems = [
   { key: 'all' as const, labelKey: 'library.allGuides' as const, icon: FileText },
+  { key: 'recent' as const, labelKey: 'library.recent' as const, icon: Clock },
   { key: 'starred' as const, labelKey: 'library.starred' as const, icon: Star },
   { key: 'trash' as const, labelKey: 'library.trash' as const, icon: Trash2 },
 ];
@@ -77,7 +88,7 @@ export function Sidebar({
       {navItems.map((item) => {
         const active = route.page === 'library' ? route.category === item.key : item.key === 'all';
         const label = i18n.t(item.labelKey);
-        const count = counts[item.key];
+        const count = item.key === 'recent' ? 0 : counts[item.key];
         return (
           <button
             key={item.key}

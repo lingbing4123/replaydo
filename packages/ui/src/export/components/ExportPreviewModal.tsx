@@ -21,6 +21,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../componen
 import { type ExportFormat, useGuideExport } from '../hooks/use-guide-export';
 import { useVideoPreview } from '../hooks/use-video-preview';
 import { useVoiceoverReady } from '../hooks/use-voiceover-ready';
+import { ImageQualitySection } from './ImageQualitySection';
+import { StepLayoutSection } from './StepLayoutSection';
 import { VideoLoader } from './VideoLoader';
 
 const VideoStepPlayer = lazy(() => import('./VideoStepPlayer').then((m) => ({ default: m.VideoStepPlayer })));
@@ -125,6 +127,10 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
                 </div>
               ))}
             </div>
+
+            <StepLayoutSection value={options.stepLayout} onChange={(stepLayout) => update({ stepLayout })} />
+
+            <ImageQualitySection value={options.imageQuality} onChange={(imageQuality) => update({ imageQuality })} />
 
             <div className={`pt-3 border-t border-border ${options.screenshots ? '' : 'opacity-45'}`}>
               <div className="text-[12px] font-semibold text-foreground mb-2">{i18n.t('exportPreview.imageScale')}</div>

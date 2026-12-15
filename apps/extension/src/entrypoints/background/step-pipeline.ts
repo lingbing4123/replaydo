@@ -12,8 +12,9 @@ import {
   updateStepDescription,
   updateStepInputValue,
 } from '@/core/guides/service';
-import type { ElementMeta } from '@/core/guides/types';
+import type { ElementMeta, StepFrame } from '@/core/guides/types';
 import { screenshotForElement } from '@/core/screenshot/record';
+import type { Annotation } from '@/core/screenshot/types';
 import { captureVisibleTab } from '@/lib/browser-api/capture-visible-tab';
 import { localStorage } from '@/lib/browser-api/local-storage';
 import type { CaptureStepData, CaptureStepResponse } from '@/lib/messaging';
@@ -29,15 +30,22 @@ interface Shot {
   src: string;
 }
 
-async function takeScreenshot(stepId: string, meta: ElementMeta, tabId?: number): Promise<Shot> {
+async function takeScreenshot(
+  stepId: string,
+  meta: ElementMeta,
+  tabId?: number,
+  zoom?: 'none',
+  dialogAnnotations?: Annotation[],
+): Promise<Shot> {
   try {
-    const { targetColor } = await localStorage.get(['targetColor']);
+    const { targetColor, fullWindowCapture } = await localStorage.get(['targetColor', 'fullWindowCapture']);
     cardFeed.setBusy(true);
     cardFeed.setProgress(90, 250);
     const dataUrl = await withCardHidden(tabId, () => captureVisibleTab('jpeg', 90));
     const blob = await fetch(dataUrl).then((r) => r.blob());
     const img = await createImageBitmap(blob);
     cardFeed.setPrint({ src: dataUrl, aim: aimFor(meta, img) });
+    const mode = zoom ?? (fullWindowCapture === false ? undefined : 'none');
     const screenshot = screenshotForElement(
       {
         id: crypto.randomUUID(),
@@ -47,9 +55,16 @@ async function takeScreenshot(stepId: string, meta: ElementMeta, tabId?: number)
         width: img.width,
         height: img.height,
         targetColor: targetColor as string,
+        zoom: mode,
       },
       meta,
     );
+    if (dialogAnnotations?.length) {
+      screenshot.edits = {
+        ...screenshot.edits,
+        annotations: [...(screenshot.edits?.annotations ?? []), ...dialogAnnotations],
+      };
+    }
     img.close();
     await saveScreenshot(screenshot);
     return { id: screenshot.id, src: dataUrl };
@@ -74,6 +89,7 @@ export async function handleCaptureStep(
   data: CaptureStepData,
   tabId?: number,
   tabUrl?: string,
+  frame?: StepFrame,
 ): Promise<CaptureStepResponse> {
   const snap = getActor().getSnapshot();
   if (snap.value !== CaptureState.RECORDING) return { ignored: true };
@@ -82,7 +98,14 @@ export async function handleCaptureStep(
 
   const stepUrl = tabUrl || snap.context.currentUrl;
   const stepId = crypto.randomUUID();
-  const shot = await takeScreenshot(stepId, data.elementMeta, tabId);
+  const isDialog = data.action.startsWith('dialog:');
+  const shot = await takeScreenshot(
+    stepId,
+    data.elementMeta,
+    tabId,
+    isDialog ? 'none' : undefined,
+    data.dialogAnnotations,
+  );
   const domContext = data.domContext;
 
   try {
@@ -92,7 +115,7 @@ export async function handleCaptureStep(
       action: data.action,
       elementMeta: data.elementMeta,
       screenshotId: shot.id,
-      place: { url: stepUrl },
+      place: { url: stepUrl, ...(frame ? { frame } : {}) },
       describable: data.action !== 'input' && domContext !== undefined,
       describe: () => (domContext ? describeDomStep(stepId, domContext) : Promise.resolve()),
       narration: getVoiceUpdate().phase === 'recording' ? narration : null,

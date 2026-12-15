@@ -1,5 +1,7 @@
+import type { LibraryCategory } from '../library/types';
+
 export type Route =
-  | { page: 'library'; category: 'all' | 'starred' | 'trash' }
+  | { page: 'library'; category: LibraryCategory }
   | {
       page: 'guide';
       guideId: string;

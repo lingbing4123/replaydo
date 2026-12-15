@@ -10,6 +10,7 @@ vi.hoisted(() => {
   } as unknown as typeof BroadcastChannel;
 });
 
+import { isReplayable } from '@/core/guideme/session';
 import type { ParsedBundle } from '@/core/transfer/parse';
 import { BUNDLE_VERSION } from '@/core/transfer/schema';
 import { db } from '../db';
@@ -148,5 +149,151 @@ describe('importGuide', () => {
     const loaded = await getGuide(await importGuide(makeBundle()));
     const screenshot = loaded?.screenshots.get(loaded.steps[0]!.id) as unknown as Record<string, unknown>;
     expect(screenshot.file).toBeUndefined();
+  });
+});
+
+describe('what an imported guide keeps for a replay', () => {
+  const element = (tag: string, selector: string, inputType: string | null = null) => ({
+    tag,
+    cssSelector: selector,
+    textContent: null,
+    ariaLabel: null,
+    placeholder: null,
+    altText: null,
+    name: null,
+    role: tag,
+    inputType,
+    rect: { x: 0, y: 0, width: 120, height: 30 },
+    devicePixelRatio: 1,
+  });
+  const password = {
+    id: 'password',
+    index: 0,
+    description: 'Type your password',
+    action: 'input',
+    url: 'https://app.test/login',
+    timestamp: 0,
+  };
+  const continueButton = {
+    id: 'continue',
+    index: 1,
+    description: 'Click Continue',
+    action: 'click',
+    url: 'https://app.test/login/verify',
+    timestamp: 1,
+    elementMeta: element('button', '#continue'),
+  };
+  const reports = {
+    id: 'reports',
+    index: 2,
+    description: 'Open reports',
+    action: 'navigate',
+    url: 'https://app.test/reports',
+    timestamp: 2,
+    elementMeta: element('a', '#reports'),
+    skipRule: { mode: 'manual' as const },
+  };
+  const title = {
+    id: 'title',
+    index: 3,
+    description: 'Quarterly',
+    action: 'heading',
+    url: '',
+    timestamp: 3,
+    blockType: 'heading' as const,
+  };
+  const caution = {
+    id: 'caution',
+    index: 4,
+    description: 'Check the totals',
+    action: 'callout',
+    url: '',
+    timestamp: 4,
+    blockType: 'callout' as const,
+    calloutVariant: 'warning' as const,
+  };
+  const email = {
+    id: 'email',
+    index: 5,
+    description: 'Type "ada@example.com" in Email',
+    action: 'input',
+    url: 'https://app.test/reports',
+    timestamp: 5,
+    inputValue: 'ada@example.com',
+    elementMeta: element('input', '#email', 'text'),
+  };
+  const enter = {
+    id: 'enter',
+    index: 6,
+    description: 'Press Enter in Email',
+    action: 'keydown:Enter',
+    url: 'https://app.test/reports',
+    timestamp: 6,
+    elementMeta: element('input', '#email', 'text'),
+  };
+  const confirm = {
+    id: 'confirm',
+    index: 7,
+    description: 'Click Confirm',
+    action: 'click',
+    url: 'https://app.test/export',
+    timestamp: 7,
+    elementMeta: element('button', '#confirm'),
+    frame: { id: 7, url: 'https://embed.test/picker' },
+  };
+  const operations = () => [password, continueButton, reports, title, caution, email, enter, confirm];
+  const nothingRemoved = { screenshots: false, inputValues: false, urls: 'full' as const };
+
+  it('brings over every operation, in order, with what a replay needs', async () => {
+    const loaded = await getGuide(await importGuide(makeBundle({ redacted: nothingRemoved, steps: operations() })));
+
+    expect(loaded?.steps.map((step) => [step.action, step.description])).toEqual(
+      operations().map((step) => [step.action, step.description]),
+    );
+    expect(loaded?.steps[1]?.elementMeta).toMatchObject({ tag: 'button', cssSelector: '#continue' });
+    expect(loaded?.steps[2]).toMatchObject({ action: 'navigate', skipRule: { mode: 'manual' } });
+    expect(loaded?.steps[3]).toMatchObject({ blockType: 'heading' });
+    expect(loaded?.steps[4]).toMatchObject({ blockType: 'callout', calloutVariant: 'warning' });
+    expect(loaded?.steps[5]).toMatchObject({ action: 'input', inputValue: 'ada@example.com' });
+    expect(loaded?.steps[6]).toMatchObject({ action: 'keydown:Enter' });
+    expect(loaded?.steps[7]).toMatchObject({ frame: { id: 7, url: 'https://embed.test/picker' } });
+    expect(loaded?.steps.filter((step) => step.elementMeta).every(isReplayable)).toBe(true);
+    expect(loaded?.steps.some((step) => step.inputRedacted)).toBe(false);
+  });
+
+  it('flags the typing steps whose text the sender left out, so a replay never clears the field', async () => {
+    const { inputValue: _leftOut, ...withoutText } = email;
+    const loaded = await getGuide(
+      await importGuide(makeBundle({ steps: operations().map((step) => (step.id === email.id ? withoutText : step)) })),
+    );
+
+    expect(makeBundle().manifest.redacted.inputValues).toBe(true);
+    for (const at of [0, 5]) {
+      expect(loaded?.steps[at]).toMatchObject({ action: 'input', inputRedacted: true });
+      expect(loaded?.steps[at]).not.toHaveProperty('inputValue');
+    }
+    expect(loaded?.steps[1]).not.toHaveProperty('inputRedacted');
+  });
+
+  it('trusts the text that is still in the file over what the file says was removed', async () => {
+    const loaded = await getGuide(await importGuide(makeBundle({ steps: operations() })));
+
+    expect(loaded?.steps[5]).toMatchObject({ action: 'input', inputValue: 'ada@example.com' });
+    expect(loaded?.steps[5]).not.toHaveProperty('inputRedacted');
+  });
+
+  it('keeps a step flagged in the file even when the file says nothing was removed', async () => {
+    const bundle = makeBundle({ redacted: nothingRemoved, steps: [{ ...password, inputRedacted: true }] });
+
+    expect((await getGuide(await importGuide(bundle)))?.steps[0]).toMatchObject({ inputRedacted: true });
+  });
+
+  it('leaves a step that only cleared a field alone when nothing was removed', async () => {
+    const cleared = { ...password, id: 'cleared', description: 'Clear Email' };
+
+    const loaded = await getGuide(await importGuide(makeBundle({ redacted: nothingRemoved, steps: [cleared] })));
+
+    expect(loaded?.steps[0]).toMatchObject({ action: 'input' });
+    expect(loaded?.steps[0]).not.toHaveProperty('inputRedacted');
   });
 });

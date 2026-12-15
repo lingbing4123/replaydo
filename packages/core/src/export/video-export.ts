@@ -29,9 +29,10 @@ import { logger } from '@/core/logger';
 import type { Rect } from '@/core/rect';
 import { contrastRatio } from '@/core/screenshot/color';
 import type { Ctx } from '@/core/screenshot/draw';
-import { drawRoundedRect, TARGET_RADIUS, TARGET_STROKE } from '@/core/screenshot/draw';
+import { drawRoundedRect } from '@/core/screenshot/draw';
 import { clamp, resolveFrameViewport, resolveTarget } from '@/core/screenshot/geometry';
 import { renderScreenshot } from '@/core/screenshot/render';
+import { TARGET_STROKE, targetRing } from '@/core/screenshot/target-ring';
 
 const KEY_FRAME_INTERVAL_SEC = 2;
 
@@ -533,12 +534,13 @@ function drawBlockFrame(ctx: Ctx, layer: BlockLayer) {
 
 function drawRing(ctx: Ctx, at: Rect, ring: NonNullable<ScreenshotLayer['ring']>, progress: number) {
   const pad = RING_PAD * (1 + RING_OVERSHOOT * (1 - progress) ** 2);
+  const box = targetRing({ x: at.x - pad, y: at.y - pad, width: at.width + pad * 2, height: at.height + pad * 2 });
   ctx.save();
   ctx.globalAlpha *= progress;
   ctx.strokeStyle = ring.color;
   ctx.lineWidth = TARGET_STROKE;
   if (ring.dashed) ctx.setLineDash([8, 5]);
-  drawRoundedRect(ctx, at.x - pad, at.y - pad, at.width + pad * 2, at.height + pad * 2, TARGET_RADIUS);
+  drawRoundedRect(ctx, box.x, box.y, box.width, box.height, box.radius);
   ctx.stroke();
   ctx.restore();
 }

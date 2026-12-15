@@ -33,6 +33,14 @@ export const GIF_QUALITIES: GifQuality[] = ['low', 'medium', 'high'];
 
 export const BUNDLE_URL_MODES: BundleUrlMode[] = ['origin', 'path', 'full'];
 
+export type StepLayout = 'simple' | 'numbered';
+
+export const STEP_LAYOUTS: StepLayout[] = ['simple', 'numbered'];
+
+export type ImageQuality = 'high' | 'medium' | 'low';
+
+export const IMAGE_QUALITIES: ImageQuality[] = ['high', 'medium', 'low'];
+
 export interface ExportOptions {
   cover: boolean;
   screenshots: boolean;
@@ -40,6 +48,8 @@ export interface ExportOptions {
   imageScale: ImageScale;
   stepDescriptions: boolean;
   stepNumbers: boolean;
+  stepLayout: StepLayout;
+  imageQuality: ImageQuality;
   resolution: VideoResolution;
   gifQuality: GifQuality;
   bundleStripInputs: boolean;
@@ -54,6 +64,8 @@ export const DEFAULT_EXPORT_OPTIONS: ExportOptions = {
   imageScale: 'medium',
   stepDescriptions: true,
   stepNumbers: false,
+  stepLayout: 'simple',
+  imageQuality: 'medium',
   resolution: '720p',
   gifQuality: 'medium',
   bundleStripInputs: true,
@@ -74,6 +86,12 @@ export function normaliseExportOptions(value: unknown): ExportOptions {
       raw.imageScale && raw.imageScale in IMAGE_SCALE_FACTORS ? raw.imageScale : DEFAULT_EXPORT_OPTIONS.imageScale,
     stepDescriptions: bool(raw.stepDescriptions, DEFAULT_EXPORT_OPTIONS.stepDescriptions),
     stepNumbers: bool(raw.stepNumbers, DEFAULT_EXPORT_OPTIONS.stepNumbers),
+    stepLayout: STEP_LAYOUTS.includes(raw.stepLayout as StepLayout)
+      ? (raw.stepLayout as StepLayout)
+      : DEFAULT_EXPORT_OPTIONS.stepLayout,
+    imageQuality: IMAGE_QUALITIES.includes(raw.imageQuality as ImageQuality)
+      ? (raw.imageQuality as ImageQuality)
+      : DEFAULT_EXPORT_OPTIONS.imageQuality,
     resolution: VIDEO_RESOLUTIONS.includes(raw.resolution as VideoResolution)
       ? (raw.resolution as VideoResolution)
       : DEFAULT_EXPORT_OPTIONS.resolution,

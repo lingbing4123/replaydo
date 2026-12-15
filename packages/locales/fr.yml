@@ -2,8 +2,8 @@ meta:
   locale: fr
 
 app:
-  name: Mimik
-  store_title: "Mimik : guides pas-à-pas et tutoriels"
+  name: mimikplus
+  store_title: "mimikplus : guides pas-à-pas et tutoriels"
   description: "Enregistrez toute tâche du navigateur en guide pas-à-pas. Éditez, narrez à la voix, exportez en vidéo, PDF ou DOCX. Open source."
 
 common:
@@ -25,6 +25,7 @@ common:
 
 sidepanel:
   connected: "Connecté"
+  settings: "Paramètres"
   connecting: "Connexion…"
   heroTitle: "Que voulez-vous capturer ?"
   heroSubtitle: "Enregistrez automatiquement n'importe quel parcours"
@@ -54,6 +55,13 @@ library:
   starred: Favoris
   trash: Corbeille
   searchPlaceholder: "Rechercher des guides…"
+  recent: "Récentes"
+  sortLabel: "Trier les guides"
+  emptyTrash: "Vider la corbeille"
+  emptyTrashHeading: "Vider la corbeille ?"
+  emptyTrashMessage: "Les $1 guides de la corbeille seront supprimés définitivement. Action irréversible."
+  moveToTrashHeading: "Déplacer dans la corbeille ?"
+  moveToTrashMessage: "« $1 » sera déplacé dans la corbeille. Vous pourrez le restaurer."
 
 guideme:
   live: En direct
@@ -69,6 +77,9 @@ guideme:
   stay: Rester
   exit: Quitter
   guideNotFound: Guide introuvable
+  skipped: "$1 ignorées (connexion)"
+  needsYou: "En attente de votre action"
+  cannotStart: "Ce guide ne peut pas être rejoué"
 
 guidemeCompletion:
   title: "Et voilà, c'est dans la poche !"
@@ -109,6 +120,9 @@ settings:
   recordKeysHint: "Ctrl+S, Entrée et autres deviennent des étapes."
   recordTyping: "Enregistrer ce que vous tapez"
   recordTypingHint: "Tout ce que vous tapez dans un champ devient une étape."
+  screenshots: "Captures"
+  fullWindowCapture: "Mode pleine fenêtre"
+  fullWindowCaptureHint: "Capture toute la fenêtre du navigateur à chaque étape, au lieu de recadrer sur l'élément cliqué."
   microphoneAccess: "Accès au micro"
   microphoneAccessAsk: "Votre navigateur demande une fois avant que Mimik puisse vous entendre."
   microphoneAccessAllow: "Autoriser"
@@ -450,6 +464,7 @@ editor:
   rewriteErrorFailed: "Impossible de r\xE9\xE9crire la s\xE9lection. R\xE9essayez."
   rewriteErrorStale: "Le texte a chang\xE9. S\xE9lectionnez-le \xE0 nouveau."
   restoreSpoken: Restaurer ce que vous avez dit
+  skipOnReplay: "Ignorer à la relecture"
 
 capture:
   recordSteps: "Enregistrer des étapes"
@@ -593,6 +608,10 @@ annotationEditor:
   done: "Terminé"
 
 exportPreview:
+  stepLayout: "Mise en page des étapes"
+  stepLayoutHint: "Simple liste chaque étape sous la forme « Étape 01 : description » au-dessus de son image. Numéroté conserve le design d'origine avec les grands numéros."
+  layout_simple: "Simple"
+  layout_numbered: "Numéroté"
   voiceover: "Voix off"
   voiceoverHint: "Lit chaque étape à voix haute. Chaque étape reste à l'écran jusqu'à la fin de la voix."
   audio: "Audio"
@@ -650,6 +669,11 @@ exportPreview:
   bundleRedactionNote: "Les zones floutées sont effacées des images exportées."
   bundleTypedWarning: "$1 capture montre du texte que vous avez saisi. Floutez-la avant de partager."
   bundleTypedWarningPlural: "$1 captures montrent du texte que vous avez saisi. Floutez-les avant de partager."
+  imageQuality: "Qualité d’image"
+  imageQualityHint: "Détermine la taille et la compression des images dans les exports PDF, DOCX, HTML et Markdown."
+  quality_high: "Élevée"
+  quality_medium: "Moyenne"
+  quality_low: "Basse"
 videoPlayer:
   stepCount: "$1 étapes"
   previousStep: "Étape précédente"
@@ -780,6 +804,13 @@ steps:
   textField: "champ de texte"
   navigate: "Aller à la page"
   defaultAction: "$1 $2"
+  dialogAlert: "Dialogue d’alerte : $1"
+  dialogConfirm: "Dialogue de confirmation : $1"
+  dialogPrompt: "Dialogue de saisie : $1"
+  dialogAnswer: "Dialogue « $1 » — a répondu « $2 »"
+  dialogOk: "OK"
+  dialogOkClicked: "Dialogue « $1 » — cliqué OK"
+  dialogCancelClicked: "Dialogue « $1 » — cliqué Annuler"
 
 export:
   guideLabel: "GUIDE"
@@ -875,6 +906,9 @@ import:
   errorVersion: "Ce fichier a été créé avec une version plus récente de Mimik. Mettez Mimik à jour, puis réessayez."
   errorEmpty: "Ce fichier ne contient aucune étape."
   errorFailed: "Impossible d'enregistrer le guide dans votre bibliothèque. Réessayez de l'importer."
+  noteAllReplayable: "Les $1 étapes peuvent toutes être rejouées ici."
+  noteSomeReplayable: "$1 étapes sur $2 peuvent être rejouées. Les autres n'ont pas d'information sur l'élément, tu les fais à la main."
+  noteInputsReplay: "La relecture automatique s'arrête à ces $1 étapes de saisie pour que tu les tapes toi-même."
 transcript:
   title: Transcription
   empty: Rien n'a été dit dans cet enregistrement.
@@ -909,3 +943,45 @@ outline:
   dropped: "$1 déposée"
   cancelled: "Déplacement de $1 annulé"
   selected: Sélectionnée
+
+replay:
+  auto: "Relecture automatique"
+  mode: "Mode de relecture"
+  running: "Relecture en cours"
+  paused: "En pause"
+  play: "Lire"
+  pause: "Pause"
+  step: "Une étape"
+  stepDelay: "Délai par étape"
+  seconds: "$1 s"
+  lessDelay: "Délai plus court"
+  moreDelay: "Délai plus long"
+  stop: "Arrêter"
+  breakpoint: "Marquer une pause avant cette étape"
+  breakpointOff: "Ne pas marquer de pause avant cette étape"
+  failed: "Étapes qui ont besoin de vous"
+  redo: "Aller à cette étape"
+  reasonFrameNotFound: "Le cadre intégré n'est pas sur la page"
+  reasonWrongPage: "Ce n'est pas la page sur laquelle l'étape a été enregistrée"
+  reasonLocatorMiss: "Impossible de trouver l'élément sur la page"
+  reasonNotVisible: "L'élément est là, mais masqué"
+  reasonSecretField: "Les mots de passe et les codes à usage unique sont à saisir par vous"
+  reasonNotAField: "Impossible de saisir du texte dans cet élément"
+  reasonDisabled: "La commande est désactivée"
+  reasonUnsupportedAction: "Ce type d'étape ne peut pas être rejoué automatiquement"
+  reasonUnsupportedKey: "Cette pression de touche ne peut pas être rejouée"
+  reasonTypedTextMissing: "Le texte saisi à cette étape ne figure pas dans le fichier"
+  paramsTitle: "Valeurs de relecture"
+  paramsHint: "Utilisées pour cette relecture uniquement. Rien n’est enregistré dans le guide."
+  paramsSummary: "$1 étapes de saisie utiliseront leurs valeurs enregistrées."
+  paramsExpandAll: "Tout afficher"
+  paramsCollapseAll: "Tout masquer"
+  paramsUnchanged: "Valeur enregistrée"
+  paramsChanged: "Modifiée"
+  paramsMissing: "Valeur requise"
+  paramsEdit: "Modifier"
+  paramsFill: "Saisir"
+  paramsClear: "Effacer"
+  paramsRestore: "Rétablir"
+  paramsStart: "Lancer la relecture"
+  reasonNoValueProvided: "Aucune valeur n’a été fournie pour cette étape"

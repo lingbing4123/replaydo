@@ -19,6 +19,7 @@ export const softDeleteGuide: GuideStore['softDeleteGuide'] = (...args) => store
 export const restoreGuide: GuideStore['restoreGuide'] = (...args) => store.restoreGuide(...args);
 export const permanentlyDeleteGuide: GuideStore['permanentlyDeleteGuide'] = (...args) =>
   store.permanentlyDeleteGuide(...args);
+export const emptyTrash: GuideStore['emptyTrash'] = (...args) => store.emptyTrash(...args);
 export const reorderSteps: GuideStore['reorderSteps'] = (...args) => store.reorderSteps(...args);
 export const createStep: GuideStore['createStep'] = (...args) => store.createStep(...args);
 export const mergeGuideInto: GuideStore['mergeGuideInto'] = (...args) => store.mergeGuideInto(...args);
@@ -35,6 +36,7 @@ export const updateStepInputValue: GuideStore['updateStepInputValue'] = (...args
   store.updateStepInputValue(...args);
 export const markReplayUnconfirmed: GuideStore['markReplayUnconfirmed'] = (...args) =>
   store.markReplayUnconfirmed(...args);
+export const setStepSkipRule: GuideStore['setStepSkipRule'] = (...args) => store.setStepSkipRule(...args);
 export const updateStepCapture: GuideStore['updateStepCapture'] = (...args) => store.updateStepCapture(...args);
 export const getStepsForGuide: GuideStore['getStepsForGuide'] = (...args) => store.getStepsForGuide(...args);
 export const findExistingStepIds: GuideStore['findExistingStepIds'] = (...args) => store.findExistingStepIds(...args);

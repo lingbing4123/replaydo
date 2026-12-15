@@ -74,14 +74,35 @@ function elementName(meta: ElementMeta): string {
   return best.text.slice(0, NAME_LIMIT);
 }
 
+function dialogDescription(action: string, target: string): string | null {
+  if (!action.startsWith('dialog:')) return null;
+  const kind = action.slice('dialog:'.length);
+  const key =
+    kind === 'confirm' ? 'steps.dialogConfirm' : kind === 'prompt' ? 'steps.dialogPrompt' : 'steps.dialogAlert';
+  return i18n.t(key, [target]);
+}
+
+function keyboardDescription(action: string, target: string): string | null {
+  if (!action.startsWith('keydown:')) return null;
+  return i18n.t('steps.pressKey', [action.split(':')[1]!, target]);
+}
+
+function inputDescription(meta: ElementMeta, typed: string | undefined, name: string, target: string): string {
+  if (meta.inputType === 'password') return i18n.t('steps.typeSecret');
+  if (typed?.trim()) return typedTitle(typed, name || null);
+  if (meta.inputType && !name) return i18n.t('steps.typeIntoField', [meta.inputType, target]);
+  return i18n.t('steps.typeInto', [target]);
+}
+
 export function buildFallbackDescription(action: string, meta: ElementMeta, typed?: string): string {
   const name = elementName(meta);
   const target = name || meta.role || meta.tag || '';
 
-  if (action.startsWith('keydown:')) {
-    const key = action.split(':')[1]!;
-    return i18n.t('steps.pressKey', [key, target]);
-  }
+  const keyboard = keyboardDescription(action, target);
+  if (keyboard) return keyboard;
+
+  const dialog = dialogDescription(action, target);
+  if (dialog) return dialog;
 
   switch (action) {
     case 'auxclick':
@@ -97,10 +118,7 @@ export function buildFallbackDescription(action: string, meta: ElementMeta, type
       if (meta.href) return i18n.t('steps.clickLink', [name]);
       return i18n.t('steps.click', [name]);
     case 'input':
-      if (meta.inputType === 'password') return i18n.t('steps.typeSecret');
-      if (typed?.trim()) return typedTitle(typed, name || null);
-      if (meta.inputType && !name) return i18n.t('steps.typeIntoField', [meta.inputType, target]);
-      return i18n.t('steps.typeInto', [target]);
+      return inputDescription(meta, typed, name, target);
     case 'copy':
       return i18n.t('steps.copyFrom', [target]);
     case 'paste':

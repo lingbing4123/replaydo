@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { exportGuideAsHTML } from '@/core/export/html-export';
 import { DEFAULT_EXPORT_OPTIONS } from '@/core/export/options';
+import { EXPORT_PICTURES } from '@/core/export/picture';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
 
 const rendered = vi.hoisted(() => vi.fn());
@@ -50,6 +51,16 @@ describe('exportGuideAsHTML screenshot embedding', () => {
   beforeEach(() => {
     rendered.mockReset();
     rendered.mockImplementation(async () => new Blob(['rendered'], { type: 'image/webp' }));
+  });
+
+  it('keeps the embedded picture within a width the document can show', async () => {
+    const step = makeStep(0);
+    await render([step], new Map([[step.id, makeScreenshot(step.id)]]));
+
+    expect(rendered).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ maxWidth: EXPORT_PICTURES.medium.html.maxWidth }),
+    );
   });
 
   it('renders every step, with no cap', async () => {
@@ -136,5 +147,33 @@ describe('exportGuideAsHTML mixed browser and desktop steps', () => {
     expect(html).toContain('Excel — Budget.xlsx');
     expect(html).not.toContain('<a href="">');
     expect(html.match(/Excel — Budget\.xlsx<\/a>/)).toBeNull();
+  });
+});
+
+describe('exportGuideAsHTML step layouts', () => {
+  beforeEach(() => {
+    rendered.mockReset();
+    rendered.mockImplementation(async () => new Blob(['rendered'], { type: 'image/webp' }));
+  });
+
+  const steps = [makeStep(0), makeStep(1)];
+
+  it('labels each step with its number before the description by default', async () => {
+    const html = await exportGuideAsHTML(guide, steps, new Map(), DEFAULT_EXPORT_OPTIONS);
+
+    expect(html).toContain('export.stepLabel[01]: Click the button 0');
+    expect(html).not.toContain('font-size:34px');
+    expect(html.match(/data-step="/g)).toHaveLength(2);
+  });
+
+  it('keeps the large numbered column in the numbered layout', async () => {
+    const html = await exportGuideAsHTML(guide, steps, new Map(), {
+      ...DEFAULT_EXPORT_OPTIONS,
+      stepLayout: 'numbered',
+    });
+
+    expect(html).toContain('font-size:34px');
+    expect(html).toContain('>01</div>');
+    expect(html).not.toContain('export.stepLabel[01]: Click the button 0');
   });
 });

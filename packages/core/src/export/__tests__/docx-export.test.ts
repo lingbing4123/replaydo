@@ -2,6 +2,7 @@
 import { strFromU8, unzipSync } from 'fflate';
 import { describe, expect, it, vi } from 'vitest';
 import { exportGuideAsDOCX, fitDocxImageSize } from '@/core/export/docx-export';
+import { DEFAULT_EXPORT_OPTIONS } from '@/core/export/options';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
 
 const rendered = vi.hoisted(() => vi.fn(async () => new Blob(['rendered'], { type: 'image/png' })));
@@ -121,7 +122,10 @@ describe('exportGuideAsDOCX', () => {
     const files = await unzipDocx(blob);
     const media = Object.keys(files).filter((name) => name.startsWith('word/media/') && files[name]!.length > 0);
 
-    expect(rendered).toHaveBeenCalledWith(screenshot, expect.objectContaining({ format: 'image/png' }));
+    expect(rendered).toHaveBeenCalledWith(
+      screenshot,
+      expect.objectContaining({ format: 'image/jpeg', maxWidth: 1040 }),
+    );
     expect(media).toHaveLength(1);
     expect(strFromU8(files[media[0]!]!)).toBe('rendered');
   });
@@ -171,5 +175,34 @@ describe('fitDocxImageSize', () => {
     const { width, height } = fitDocxImageSize(800, 600, 900);
     expect(width).toBe(475);
     expect(height).toBe(356);
+  });
+});
+
+describe('exportGuideAsDOCX step layouts', () => {
+  it('labels each step with its number before the description by default, without the step tables', async () => {
+    const steps = [makeStep(), makeStep({ id: 'step-2', index: 1, description: 'Then save' })];
+    const xml = await readDocumentXml(
+      await exportGuideAsDOCX(makeGuide(), steps, new Map(), { ...DEFAULT_EXPORT_OPTIONS, cover: false }),
+    );
+
+    expect(xml).toContain('export.stepLabel[01]: Click the button');
+    expect(xml).toContain('export.stepLabel[02]: Then save');
+    expect(xml).not.toContain('>01</w:t>');
+    expect(xml).not.toContain('>02</w:t>');
+  });
+
+  it('keeps the numbered step tables in the numbered layout', async () => {
+    const steps = [makeStep(), makeStep({ id: 'step-2', index: 1, description: 'Then save' })];
+    const xml = await readDocumentXml(
+      await exportGuideAsDOCX(makeGuide(), steps, new Map(), {
+        ...DEFAULT_EXPORT_OPTIONS,
+        cover: false,
+        stepLayout: 'numbered',
+      }),
+    );
+
+    expect(xml).toContain('>01</w:t>');
+    expect(xml).toContain('>02</w:t>');
+    expect(xml).not.toContain('export.stepLabel[01]:');
   });
 });

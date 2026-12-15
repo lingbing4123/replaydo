@@ -222,7 +222,7 @@ function closeSplash(then: () => void): void {
   setTimeout(close, Math.max(0, SPLASH_MIN_MS - (Date.now() - splashShownAt)));
 }
 
-const RELEASE_NOTES_URL = 'https://github.com/westpoint-io/mimik/releases/tag/desktop-v';
+const RELEASE_NOTES_URL = 'https://github.com/lingbing4123/mimikplus/releases/tag/desktop-v';
 let updater: ReturnType<typeof createUpdater> | null = null;
 let updateWindow: BrowserWindow | null = null;
 let updatePromptDue = false;

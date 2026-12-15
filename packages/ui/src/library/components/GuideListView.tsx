@@ -6,11 +6,12 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/too
 import { ScreenshotView } from '../../guide/components/ScreenshotView';
 import { navigate } from '../../navigation/lib/navigate';
 import { useFullview } from '../../stores/use-fullview';
+import type { LibraryCategory } from '../types';
 import { CardMenu } from './CardMenu';
 import { MimikEyes } from './MimikEyes';
 
 interface GuideListViewProps {
-  category: 'all' | 'starred' | 'trash';
+  category: LibraryCategory;
   onStar: (e: React.MouseEvent, id: string) => void;
   onTrash: (e: React.MouseEvent, id: string) => void;
   onRestore: (e: React.MouseEvent, id: string) => void;

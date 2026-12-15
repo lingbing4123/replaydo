@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest';
 import { exportGuideAsMarkdown } from '@/core/export/markdown-export';
+import { DEFAULT_EXPORT_OPTIONS } from '@/core/export/options';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
 
 vi.mock('@/core/screenshot/render', () => ({
@@ -70,7 +71,7 @@ describe('exportGuideAsMarkdown', () => {
     expect(md).toContain('export.createdLabel[');
   });
 
-  it('includes step descriptions with padded step numbers', async () => {
+  it('lists each step as a bold line above its image by default', async () => {
     const guide = makeGuide();
     const steps = [
       makeStep({ index: 0, description: 'First action' }),
@@ -79,6 +80,40 @@ describe('exportGuideAsMarkdown', () => {
     const screenshots = new Map<string, Screenshot>();
 
     const md = await exportGuideAsMarkdown(guide, steps, screenshots);
+    expect(md).toContain('**export.stepLabel[01]: First action**');
+    expect(md).toContain('**export.stepLabel[02]: Second action**');
+    expect(md).not.toContain('## export.stepLabel');
+  });
+
+  it('marks a numbered layout with two-level headings', async () => {
+    const guide = makeGuide();
+    const steps = [
+      makeStep({ index: 0, description: 'First action' }),
+      makeStep({ id: 'step-2', index: 1, description: 'Second action' }),
+    ];
+    const screenshots = new Map<string, Screenshot>();
+
+    const md = await exportGuideAsMarkdown(guide, steps, screenshots, {
+      ...DEFAULT_EXPORT_OPTIONS,
+      stepLayout: 'numbered',
+    });
+    expect(md).toContain('## export.stepLabel[01]: First action');
+    expect(md).toContain('## export.stepLabel[02]: Second action');
+    expect(md).not.toContain('**export.stepLabel');
+  });
+
+  it('includes step descriptions with padded step numbers', async () => {
+    const guide = makeGuide();
+    const steps = [
+      makeStep({ index: 0, description: 'First action' }),
+      makeStep({ id: 'step-2', index: 1, description: 'Second action' }),
+    ];
+    const screenshots = new Map<string, Screenshot>();
+
+    const md = await exportGuideAsMarkdown(guide, steps, screenshots, {
+      ...DEFAULT_EXPORT_OPTIONS,
+      stepLayout: 'numbered',
+    });
     expect(md).toContain('## export.stepLabel[01]: First action');
     expect(md).toContain('## export.stepLabel[02]: Second action');
   });
@@ -107,7 +142,7 @@ describe('exportGuideAsMarkdown', () => {
     const screenshots = new Map<string, Screenshot>();
 
     const md = await exportGuideAsMarkdown(guide, steps, screenshots);
-    expect(md).toContain('## export.stepLabel[01]: Click the button');
+    expect(md).toContain('**export.stepLabel[01]: Click the button**');
     expect(md).not.toContain('![');
   });
 
@@ -199,8 +234,8 @@ describe('exportGuideAsMarkdown', () => {
     ];
 
     const md = await exportGuideAsMarkdown(guide, steps, new Map());
-    expect(md).toContain('## export.stepLabel[01]: First action');
-    expect(md).toContain('## export.stepLabel[02]: Second action');
+    expect(md).toContain('**export.stepLabel[01]: First action**');
+    expect(md).toContain('**export.stepLabel[02]: Second action**');
     expect(md).not.toContain('export.stepLabel[03]');
   });
 

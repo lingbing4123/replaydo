@@ -1,8 +1,17 @@
 {
   "name": "mimik-monorepo",
+  "version": "2.0.0",
   "private": true,
   "packageManager": "pnpm@10.32.1",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lingbing4123/mimikplus.git"
+  },
+  "homepage": "https://github.com/lingbing4123/mimikplus",
+  "bugs": {
+    "url": "https://github.com/lingbing4123/mimikplus/issues"
+  },
   "scripts": {
     "dev": "pnpm --filter mimik dev",
     "dev:firefox": "pnpm --filter mimik dev:firefox",

@@ -13,6 +13,7 @@ function parseHash(hash: string): Route {
     }
     if (guideId) return { page: 'guide', guideId };
   }
+  if (h === 'library/recent') return { page: 'library', category: 'recent' };
   if (h === 'library/starred') return { page: 'library', category: 'starred' };
   if (h === 'library/trash') return { page: 'library', category: 'trash' };
   return { page: 'library', category: 'all' };

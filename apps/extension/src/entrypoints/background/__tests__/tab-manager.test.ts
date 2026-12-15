@@ -41,6 +41,18 @@ describe('blur broadcasts', () => {
     await broadcastClearBlur();
     expect(typesSent()).toEqual(['CLEAR_BLUR', 'CLEAR_BLUR']);
   });
+
+  it('never sends to the extension pages, which would be read as runtime messages', async () => {
+    queryTabs.mockResolvedValue([
+      { id: 1, url: 'https://a.test' },
+      { id: 2, url: 'chrome-extension://abc/fullview.html#library/all' },
+      { id: 3, url: 'chrome://settings' },
+    ]);
+
+    await broadcastClearBlur();
+
+    expect(sendMessageToTab.mock.calls.map(([tabId]) => tabId)).toEqual([1]);
+  });
 });
 
 describe('broadcastDetachCaptureAndFlush', () => {

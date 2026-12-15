@@ -1,3 +1,5 @@
+export type DialogKind = 'alert' | 'confirm' | 'prompt';
+
 export type StepAction =
   | 'click'
   | 'auxclick'
@@ -7,4 +9,5 @@ export type StepAction =
   | 'cut'
   | 'drag'
   | 'navigate'
-  | `keydown:${string}`;
+  | `keydown:${string}`
+  | `dialog:${DialogKind}`;

@@ -1,9 +1,11 @@
 import { i18n } from '@/core/env';
+import { type ExportOptions, loadExportOptions } from '@/core/export/options';
 import { blobToBase64, extractDomain, formatDate } from '@/core/export/utils';
 import { actionSteps, isBlock, stepNumbers, variantLabel } from '@/core/guides/blocks';
 import { sanitizeGuideTitle } from '@/core/guides/title';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
 import { renderScreenshot } from '@/core/screenshot/render';
+import { EXPORT_PICTURES } from './picture';
 
 function blockLines(step: Step): string[] {
   if (step.blockType === 'heading') return [`## ${step.description}`];
@@ -16,7 +18,10 @@ export async function exportGuideAsMarkdown(
   guide: Guide,
   steps: Step[],
   screenshots: Map<string, Screenshot>,
+  options?: ExportOptions,
 ): Promise<string> {
+  const opts = options ?? (await loadExportOptions());
+  const numbered = opts.stepLayout === 'numbered';
   const domain = extractDomain(steps);
   const numbers = stepNumbers(steps);
   const meta = [
@@ -36,13 +41,17 @@ export async function exportGuideAsMarkdown(
     }
 
     const num = String(numbers.get(step.id) ?? 0).padStart(2, '0');
-    lines.push(`## ${i18n.t('export.stepLabel', [num])}: ${step.description}`, '');
+    const label = i18n.t('export.stepLabel', [num]);
+    lines.push(numbered ? `## ${label}: ${step.description}` : `**${label}: ${step.description}**`, '');
 
     const screenshot = screenshots.get(step.id);
     if (screenshot) {
-      const rendered = await renderScreenshot(screenshot);
+      const rendered = await renderScreenshot(screenshot, {
+        maxWidth: EXPORT_PICTURES[opts.imageQuality].markdown.maxWidth,
+        quality: EXPORT_PICTURES[opts.imageQuality].markdown.quality,
+      });
       const b64 = await blobToBase64(rendered);
-      const altText = screenshot.edits?.alt || i18n.t('export.stepLabel', [num]);
+      const altText = screenshot.edits?.alt || label;
       lines.push(`![${altText}](data:${rendered.type};base64,${b64})`, '');
     }
   }

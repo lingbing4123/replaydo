@@ -1,10 +1,18 @@
 {
   "name": "mimik",
-  "version": "1.6.0",
+  "version": "2.0.0",
   "description": "",
   "keywords": [],
-  "author": "",
+  "author": "lingbing4123 <285847064@qq.com>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lingbing4123/mimikplus.git"
+  },
+  "homepage": "https://github.com/lingbing4123/mimikplus",
+  "bugs": {
+    "url": "https://github.com/lingbing4123/mimikplus/issues"
+  },
   "scripts": {
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox --mv3",
@@ -50,7 +58,7 @@
     {
       "name": "content script",
       "path": ".output/chrome-mv3/content-scripts/*.js",
-      "limit": "112 kB"
+      "limit": "120 kB"
     },
     {
       "name": "pages",

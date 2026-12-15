@@ -2,8 +2,8 @@ meta:
   locale: en
 
 app:
-  name: Mimik
-  store_title: "Mimik: Step-by-Step Guides & Tutorials"
+  name: mimikplus
+  store_title: "mimikplus: Step-by-Step Guides & Tutorials"
   description: "Record any browser workflow as a step-by-step guide. Edit, voice-narrate, export to video, PDF or DOCX. Local-first, open source."
 
 common:
@@ -25,6 +25,7 @@ common:
 
 sidepanel:
   connected: Connected
+  settings: "Settings"
   connecting: Connecting…
   heroTitle: What would you like to capture?
   heroSubtitle: Record any workflow automatically
@@ -54,6 +55,13 @@ library:
   starred: Starred
   trash: Trash
   searchPlaceholder: Search guides…
+  recent: "Recent"
+  sortLabel: "Sort guides"
+  emptyTrash: "Empty trash"
+  emptyTrashHeading: "Empty the trash?"
+  emptyTrashMessage: "Delete all $1 guides in the trash for good. This can't be undone."
+  moveToTrashHeading: "Move to trash?"
+  moveToTrashMessage: "“$1” moves to the trash. You can restore it from there."
 
 guideme:
   live: Live
@@ -69,6 +77,9 @@ guideme:
   stay: Stay
   exit: Exit
   guideNotFound: Guide not found
+  skipped: "Skipped $1 (sign-in)"
+  needsYou: "Waiting for you"
+  cannotStart: "This guide can't be replayed"
 
 guidemeCompletion:
   title: "All done, champ!"
@@ -109,6 +120,9 @@ settings:
   recordKeysHint: "Ctrl+S, Enter and the like become steps."
   recordTyping: "Record what you type"
   recordTypingHint: "Everything you type into one field becomes one step."
+  screenshots: "Screenshots"
+  fullWindowCapture: "Full-window mode"
+  fullWindowCaptureHint: "Capture the whole browser window for each step, instead of cropping to the clicked element."
   microphoneAccess: "Microphone access"
   microphoneAccessAsk: "Your browser asks once before Mimik can hear you."
   microphoneAccessAllow: "Allow"
@@ -450,6 +464,7 @@ editor:
   rewriteErrorFailed: Couldn't rewrite the selection. Try again.
   rewriteErrorStale: The text changed. Select it again.
   restoreSpoken: Restore what you said
+  skipOnReplay: "Skip on replay"
 
 capture:
   recordSteps: Record steps
@@ -593,6 +608,10 @@ annotationEditor:
   done: Done
 
 exportPreview:
+  stepLayout: "Step layout"
+  stepLayoutHint: "Simple lists each step as \"Step 01: description\" above its image. Numbered keeps the original design with the large step numbers."
+  layout_simple: "Simple"
+  layout_numbered: "Numbered"
   voiceover: "Voice-over"
   voiceoverHint: "Read each step aloud. Steps are held until the voice finishes."
   audio: "Audio"
@@ -650,6 +669,11 @@ exportPreview:
   bundleRedactionNote: "Blurred areas are erased from the exported images."
   bundleTypedWarning: "$1 screenshot shows text you typed. Blur it before sharing."
   bundleTypedWarningPlural: "$1 screenshots show text you typed. Blur them before sharing."
+  imageQuality: "Image quality"
+  imageQualityHint: "Sizes the pictures inside PDF, DOCX, HTML and Markdown exports."
+  quality_high: "High"
+  quality_medium: "Medium"
+  quality_low: "Low"
 videoPlayer:
   stepCount: "$1 steps"
   previousStep: "Previous step"
@@ -780,6 +804,13 @@ steps:
   textField: "text field"
   navigate: Navigate to page
   defaultAction: "$1 $2"
+  dialogAlert: "Alert dialog: $1"
+  dialogConfirm: "Confirm dialog: $1"
+  dialogPrompt: "Prompt dialog: $1"
+  dialogAnswer: "Prompt \"$1\" — answered \"$2\""
+  dialogOk: "OK"
+  dialogOkClicked: "Dialog \"$1\" — clicked OK"
+  dialogCancelClicked: "Dialog \"$1\" — clicked Cancel"
 
 export:
   guideLabel: "GUIDE"
@@ -875,6 +906,9 @@ import:
   errorVersion: "This file was made with a newer Mimik. Update Mimik, then try again."
   errorEmpty: "This file has no steps in it."
   errorFailed: "The guide couldn't be saved to your library. Try importing it again."
+  noteAllReplayable: "All $1 steps can be replayed here."
+  noteSomeReplayable: "$1 of $2 steps can be replayed. The others have no element information, so you'll do them by hand."
+  noteInputsReplay: "Auto Replay stops at those $1 typing steps for you to type them."
 transcript:
   title: Transcript
   empty: Nothing was narrated in this recording.
@@ -909,3 +943,45 @@ outline:
   dropped: "$1 dropped"
   cancelled: "Moving $1 cancelled"
   selected: Selected
+
+replay:
+  auto: "Auto Replay"
+  mode: "Replay mode"
+  running: "Replaying"
+  paused: "Paused"
+  play: "Play"
+  pause: "Pause"
+  step: "Step"
+  stepDelay: "Delay per step"
+  seconds: "$1 s"
+  lessDelay: "Shorter delay"
+  moreDelay: "Longer delay"
+  stop: "Stop"
+  breakpoint: "Pause before this step"
+  breakpointOff: "No pause before this step"
+  failed: "Steps that need you"
+  redo: "Go to this step"
+  reasonFrameNotFound: "The embedded frame isn't on the page"
+  reasonWrongPage: "This isn't the page the step was recorded on"
+  reasonLocatorMiss: "Couldn't find the element on the page"
+  reasonNotVisible: "The element is there, but hidden"
+  reasonSecretField: "Passwords and one-time codes are yours to type"
+  reasonNotAField: "Couldn't type into this element"
+  reasonDisabled: "The control is switched off"
+  reasonUnsupportedAction: "This kind of step can't be replayed for you"
+  reasonUnsupportedKey: "This key press can't be replayed"
+  reasonTypedTextMissing: "The text typed in this step was left out of the file"
+  paramsTitle: "Replay values"
+  paramsHint: "Used for this replay only. Nothing is saved to the guide."
+  paramsSummary: "$1 input steps will use their recorded values."
+  paramsExpandAll: "Show all"
+  paramsCollapseAll: "Hide all"
+  paramsUnchanged: "Recorded value"
+  paramsChanged: "Changed"
+  paramsMissing: "Needs a value"
+  paramsEdit: "Edit"
+  paramsFill: "Add"
+  paramsClear: "Clear"
+  paramsRestore: "Restore"
+  paramsStart: "Start replay"
+  reasonNoValueProvided: "No value was provided for this step"

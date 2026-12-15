@@ -1,6 +1,7 @@
 import { i18n } from '@mimik/core/env';
 import {
   duplicateGuide,
+  emptyTrash,
   type GuideChangeEvent,
   getGuides,
   getStarredGuides,
@@ -13,14 +14,16 @@ import {
 } from '@mimik/core/guides/service';
 import type { Guide } from '@mimik/core/guides/types';
 import { logger } from '@mimik/core/logger';
-import { ChevronLeft, ChevronRight, Upload } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Trash2, Upload } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ConfirmDialog } from '../../common/components/ConfirmDialog';
 import { navigate } from '../../navigation/lib/navigate';
 import { useFullview } from '../../stores/use-fullview';
 import { usePageFit } from '../hooks/use-page-fit';
 import { bundleFrom } from '../lib/bundle-from';
 import { loadCardData } from '../lib/load-card-data';
 import { sortGuides } from '../lib/sort-guides';
+import type { LibraryCategory } from '../types';
 import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 import { EmptyMascot } from './EmptyMascot';
 import { GuideGridView } from './GuideGridView';
@@ -28,11 +31,14 @@ import { GuideListView } from './GuideListView';
 import { ImportGuideModal } from './ImportGuideModal';
 
 interface LibraryContentProps {
-  category: 'all' | 'starred' | 'trash';
+  category: LibraryCategory;
 }
 
-const emptyConfig: Record<LibraryContentProps['category'], { titleKey: string; subKey: string }> = {
+const RECENT_LIMIT = 20;
+
+const emptyConfig: Record<LibraryCategory, { titleKey: string; subKey: string }> = {
   all: { titleKey: 'library.noGuidesTitle', subKey: 'library.noGuidesSub' },
+  recent: { titleKey: 'library.noGuidesTitle', subKey: 'library.noGuidesSub' },
   starred: { titleKey: 'library.noStarredTitle', subKey: 'library.noStarredSub' },
   trash: { titleKey: 'library.trashEmptyTitle', subKey: 'library.trashEmptySub' },
 };
@@ -71,6 +77,7 @@ export function LibraryContent({ category }: LibraryContentProps) {
   }));
 
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
+  const [confirmEmpty, setConfirmEmpty] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [duplicateFailed, setDuplicateFailed] = useState(false);
   const dragDepth = useRef(0);
@@ -91,7 +98,14 @@ export function LibraryContent({ category }: LibraryContentProps) {
     const [all, starred, trashed] = await Promise.all([getGuides(), getStarredGuides(), getTrashedGuides()]);
     setCounts({ all: all.length, starred: starred.length, trash: trashed.length });
 
-    const current = category === 'starred' ? starred : category === 'trash' ? trashed : all;
+    const current =
+      category === 'starred'
+        ? starred
+        : category === 'trash'
+          ? trashed
+          : category === 'recent'
+            ? all.slice(0, RECENT_LIMIT)
+            : all;
     allGuidesRef.current = current;
     setTotal(current.length);
 
@@ -180,6 +194,12 @@ export function LibraryContent({ category }: LibraryContentProps) {
     await permanentlyDeleteGuide(deleteTarget);
     await loadGuides();
   };
+  const confirmEmptyTrash = async () => {
+    setConfirmEmpty(false);
+    await emptyTrash();
+    await loadGuides();
+    await refreshCounts();
+  };
 
   const handleDragEnter = (e: React.DragEvent) => {
     if (!e.dataTransfer.types.includes('Files')) return;
@@ -222,6 +242,18 @@ export function LibraryContent({ category }: LibraryContentProps) {
         <p role="alert" className="text-xs mb-3 text-center text-destructive">
           {i18n.t('library.duplicateFailed')}
         </p>
+      )}
+      {category === 'trash' && total !== null && total > 0 && (
+        <div className="mb-3 flex justify-end">
+          <button
+            type="button"
+            onClick={() => setConfirmEmpty(true)}
+            className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-[12px] font-semibold text-muted-foreground transition-colors hover:border-destructive hover:text-destructive"
+          >
+            <Trash2 size={13} />
+            {i18n.t('library.emptyTrash')}
+          </button>
+        </div>
       )}
       {total === null ? (
         <p className="text-sm py-12 text-center text-purple">{i18n.t('common.loading')}</p>
@@ -278,6 +310,15 @@ export function LibraryContent({ category }: LibraryContentProps) {
         open={deleteTarget !== null}
         onClose={() => setDeleteTarget(null)}
         onConfirm={confirmPermanentDelete}
+      />
+      <ConfirmDialog
+        open={confirmEmpty}
+        heading={i18n.t('library.emptyTrashHeading')}
+        description={i18n.t('library.emptyTrashMessage', [String(total ?? 0)])}
+        confirmLabel={i18n.t('library.emptyTrash')}
+        destructive
+        onConfirm={() => void confirmEmptyTrash()}
+        onCancel={() => setConfirmEmpty(false)}
       />
       <ImportGuideModal
         file={importFile}

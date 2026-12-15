@@ -4,7 +4,7 @@ executableName: Mimik
 extraMetadata:
   name: mimik
   productName: Mimik
-  homepage: https://github.com/westpoint-io/mimik
+  homepage: https://github.com/lingbing4123/mimikplus
 npmRebuild: false
 beforePack: scripts/stage-addon.cjs
 afterPack: scripts/after-pack.cjs
@@ -40,8 +40,8 @@ fileAssociations:
     mimeType: application/x-mimik
 publish:
   provider: github
-  owner: westpoint-io
-  repo: mimik
+  owner: lingbing4123
+  repo: mimikplus
 mac:
   category: public.app-category.productivity
   artifactName: ${productName}-${version}-${arch}.${ext}

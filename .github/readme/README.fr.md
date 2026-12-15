@@ -75,7 +75,7 @@ Disponible en anglais, espagnol, portugais brésilien, français, allemand et ch
 >
 > **⭐️ Mets une étoile au repo** si Mimik te fait gagner du temps. Ça aide les autres à le découvrir.
 
-<a href="https://github.com/westpoint-io/mimik">
+<a href="https://github.com/lingbing4123/mimikplus">
   <img width="100%" alt="Mets une étoile à Mimik sur GitHub" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
 </a>
 
@@ -143,6 +143,12 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 ### ▶️ Lecture avec Guidez-moi
 
 Rejoue n'importe quel guide en direct sur une vraie page. Mimik met en évidence l'élément suivant, suit ta progression étape par étape, et avance tout seul au fur et à mesure. Parfait pour former un collègue ou se guider soi-même dans un process.
+
+**Écarte les étapes inutiles.** Une lecture parcourt le guide dans l'ordre en partant du principe que tu es déjà connecté : par défaut, chaque étape est rejouée telle qu'enregistrée. Les étapes à écarter d'une lecture (par exemple celles de connexion) peuvent être exclues : active **Ignorer à la relecture** sur celles-ci dans l'éditeur de guides, et la lecture conserve leurs captures sans jamais ouvrir leurs pages.
+
+**La Relecture automatique** fait les étapes à ta place. Passe-y depuis le panneau latéral : elle clique, saisit et appuie sur les touches pour toi, dans les iframes aussi. Une étape qu'elle ne peut pas faire t'est rendue, mise en évidence, et la lecture repart toute seule une fois que tu l'as faite. Lecture, pause, étape par étape, points d'arrêt et arrêt sont dans le panneau latéral, et les mots de passe et codes à usage unique ne sont jamais saisis pour toi.
+
+**Le Délai par étape** est le temps d'attente avant chaque étape, une seconde par défaut. Change-le avec − et + dans le panneau latéral ; il est retenu pour la prochaine fois.
 
 https://github.com/user-attachments/assets/8df5662f-e5e1-4a79-9c84-6f38becc4d03
 
@@ -231,7 +237,7 @@ Tes guides, étapes et captures restent sur ton appareil. Pas de backend, pas de
 
 Si tu masques des données personnelles avant de partager un guide, lis d'abord [ce que Flou intelligent ne couvre pas](#-flou-intelligent) : il n'atteint ni les iframes, ni le shadow DOM, ni le texte dessiné dans une image.
 
-Deux choses sortent bien du navigateur, toutes deux documentées dans la [politique de confidentialité](https://mimik.westpoint.io/privacy/) : les icônes de sites sont récupérées via le service de favicons de Google, ce qui envoie le domaine du site, et les fonctions optionnelles d'IA, de narration vocale et de voix off envoient du texte ou de l'audio au fournisseur que tu as configuré — la voix off envoie le texte de chaque étape au moment de l'export, et seulement si tu l'actives.
+Deux choses sortent bien du navigateur, toutes deux documentées dans la [politique de confidentialité](#-confidentialité-et-stockage) : les icônes de sites sont récupérées via le service de favicons de Google, ce qui envoie le domaine du site, et les fonctions optionnelles d'IA, de narration vocale et de voix off envoient du texte ou de l'audio au fournisseur que tu as configuré — la voix off envoie le texte de chaque étape au moment de l'export, et seulement si tu l'actives.
 
 <div align="right">
 
@@ -253,7 +259,7 @@ Voir [CONTRIBUTING.md](../../CONTRIBUTING.md) pour le setup dev, la structure du
 
 ## 📜 Licence
 
-MIT © [Westpoint](https://github.com/westpoint-io). Voir [LICENSE](../../LICENSE) pour les détails.
+MIT © [Westpoint](https://github.com/westpoint-io), fork © [lingbing4123](https://github.com/lingbing4123). Voir [LICENSE](../../LICENSE) pour les détails.
 
 <div align="right">
 
@@ -277,16 +283,16 @@ MIT © [Westpoint](https://github.com/westpoint-io). Voir [LICENSE](../../LICENS
 [no-account-shield]: https://img.shields.io/badge/account-not%20required-4F46E5?style=flat-square&labelColor=1E1B4B
 [no-account-link]: #-stockage-100-local
 
-[star-shield]: https://img.shields.io/github/stars/westpoint-io/mimik?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
-[star-link]: https://github.com/westpoint-io/mimik/stargazers
+[star-shield]: https://img.shields.io/github/stars/lingbing4123/mimikplus?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
+[star-link]: https://github.com/lingbing4123/mimikplus/stargazers
 
-[contributors-shield]: https://img.shields.io/github/contributors/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
-[contributors-link]: https://github.com/westpoint-io/mimik/graphs/contributors
+[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/mimikplus?style=flat-square&labelColor=1E1B4B
+[contributors-link]: https://github.com/lingbing4123/mimikplus/graphs/contributors
 
-[last-commit-shield]: https://img.shields.io/github/last-commit/westpoint-io/mimik?style=flat-square&label=commit&labelColor=1E1B4B
+[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/mimikplus?style=flat-square&label=commit&labelColor=1E1B4B
 
-[issues-shield]: https://img.shields.io/github/issues/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
-[issues-link]: https://github.com/westpoint-io/mimik/issues
+[issues-shield]: https://img.shields.io/github/issues/lingbing4123/mimikplus?style=flat-square&labelColor=1E1B4B
+[issues-link]: https://github.com/lingbing4123/mimikplus/issues
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

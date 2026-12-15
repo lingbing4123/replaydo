@@ -1,8 +1,12 @@
 {
   "name": "@mimik/desktop",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "private": true,
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lingbing4123/mimikplus.git"
+  },
   "type": "module",
   "main": "out/main/index.js",
   "scripts": {
@@ -46,7 +50,7 @@
   },
   "description": "Turns your clicks into step-by-step guides with annotated screenshots",
   "author": {
-    "name": "Westpoint",
-    "email": "hello@westpoint.io"
+    "name": "lingbing4123",
+    "email": "285847064@qq.com"
   }
 }

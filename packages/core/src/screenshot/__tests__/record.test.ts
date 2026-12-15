@@ -55,6 +55,7 @@ describe('screenshotForElement', () => {
     expect(shot.bounds).toBeUndefined();
     expect(shot.edits?.viewport).toBeUndefined();
     expect(resolveViewport({ ...shot, blob: new Blob() })).toEqual({ x: 0, y: 0, width: 800, height: 600 });
+    expect(shot.edits?.target).toMatchObject({ x: 20, y: 40, width: 200, height: 80 });
   });
 });
 

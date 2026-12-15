@@ -36,13 +36,37 @@ interface DiscardRecordingResponse {
   discarded: boolean;
 }
 
+type GuideMeMode = 'guide' | 'auto';
+
 interface StartGuideMeData {
   guideId: string;
+  mode?: GuideMeMode;
+  overrides?: Record<string, string>;
 }
 
 interface StartGuideMeResponse {
   started: boolean;
   error?: string;
+}
+
+interface ReplayResponse {
+  ok: boolean;
+  error?: string;
+}
+
+interface StartReplayData {
+  guideId?: string;
+  overrides?: Record<string, string>;
+}
+
+interface ReplayStepFailedData {
+  stepIndex: number;
+  reason: string;
+}
+
+interface ReplayBreakpointData {
+  stepIndex: number;
+  on: boolean;
 }
 
 interface GuideMeStepCompletedData {
@@ -138,6 +162,14 @@ interface MimikProtocol {
   guideMeStepCompleted(data: GuideMeStepCompletedData): GuideMeStepCompletedResponse;
   guideMeCancel(): GuideMe_CancelResponse;
   guideMeGoTo(data: GuideMe_GoToData): GuideMe_GoToResponse;
+  startReplay(data: StartReplayData): StartGuideMeResponse;
+  pauseReplay(): ReplayResponse;
+  resumeReplay(): ReplayResponse;
+  stopReplay(): ReplayResponse;
+  stepReplay(): ReplayResponse;
+  replayBreakpoint(data: ReplayBreakpointData): ReplayResponse;
+  replayStepFailed(data: ReplayStepFailedData): void;
+  replaySync(): void;
   enterBlurMode(): EnterBlurModeResponse;
   exitBlurMode(): ExitBlurModeResponse;
   pauseCapture(): PauseCaptureResponse;
@@ -150,6 +182,16 @@ interface MimikProtocol {
   rewriteSelection(data: RewriteSelectionData): RewriteSelectionResponse;
 }
 
-export type { CaptureStepData, CaptureStepResponse };
+export type {
+  CaptureStepData,
+  CaptureStepResponse,
+  GuideMe_GoToResponse,
+  GuideMeMode,
+  GuideMeStepCompletedResponse,
+  ReplayResponse,
+  StartGuideMeData,
+  StartGuideMeResponse,
+  StartReplayData,
+};
 
-export const { sendMessage, onMessage } = defineExtensionMessaging<MimikProtocol>();
+export const { sendMessage, onMessage } = defineExtensionMessaging<MimikProtocol>({ breakError: true });

@@ -1,5 +1,6 @@
 import type { DOMContext } from '@/core/capture/dom/context';
 import type { ElementMeta } from '@/core/guides/types';
+import type { Annotation } from '@/core/screenshot/types';
 import type { StepAction } from './step-action';
 
 export interface CaptureImage {
@@ -15,6 +16,7 @@ export interface CaptureStepData {
   elementMeta: ElementMeta;
   domContext?: DOMContext;
   image?: CaptureImage;
+  dialogAnnotations?: Annotation[];
 }
 
 export type CaptureStepResponse = { stepId: string } | { ignored: true } | { error: string };

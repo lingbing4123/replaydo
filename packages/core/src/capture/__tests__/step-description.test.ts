@@ -219,4 +219,17 @@ describe('accessibility-tree sources', () => {
   it('describes typing without an inputType', () => {
     expect(buildFallbackDescription('input', axMeta({ name: 'Cell B4' }))).toBe('steps.typeInto[Cell B4]');
   });
+
+  it('describes browser dialogs by their message', () => {
+    const message = 'Saved successfully';
+    expect(buildFallbackDescription('dialog:alert', makeMeta({ textContent: message }))).toBe(
+      'steps.dialogAlert[Saved successfully]',
+    );
+    expect(buildFallbackDescription('dialog:confirm', makeMeta({ textContent: message }))).toBe(
+      'steps.dialogConfirm[Saved successfully]',
+    );
+    expect(buildFallbackDescription('dialog:prompt', makeMeta({ textContent: message }))).toBe(
+      'steps.dialogPrompt[Saved successfully]',
+    );
+  });
 });

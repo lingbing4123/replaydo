@@ -6,9 +6,11 @@ import { defineContentScript } from 'wxt/utils/define-content-script';
 import { browser } from '#imports';
 import { BlurManager } from '@/blur/manager';
 import { shouldReopenBlur } from '@/blur/restore';
+import { startDialogSteps } from '@/capture/dialog-steps';
 import { CaptureSession } from '@/capture/session';
 import { showStartNotification } from '@/core/capture/start-notification';
 import { GuideMeController } from '@/guideme/content';
+import { ReplayController } from '@/guideme/replay-controller';
 import { localStorage } from '@/lib/browser-api/local-storage';
 import { sendMessage } from '@/lib/messaging';
 import { TabMessage } from '@/lib/tab-messages';
@@ -28,6 +30,7 @@ async function showCardWhileLive(card: CardFrame | null): Promise<void> {
 function createTabMessageHandler(
   session: CaptureSession,
   guideMe: GuideMeController,
+  replay: ReplayController,
   blurManager: BlurManager,
   card: CardFrame | null,
 ) {
@@ -68,6 +71,20 @@ function createTabMessageHandler(
 
       case TabMessage.GUIDEME_STOP:
         guideMe.dispose();
+        replay.halt();
+        sendResponse({ stopped: true });
+        return true;
+
+      case TabMessage.START_REPLAY:
+      case TabMessage.RESUME_REPLAY:
+      case TabMessage.STEP_REPLAY:
+        void replay.begin();
+        sendResponse({ started: true });
+        return true;
+
+      case TabMessage.PAUSE_REPLAY:
+      case TabMessage.STOP_REPLAY:
+        replay.halt();
         sendResponse({ stopped: true });
         return true;
 
@@ -140,13 +157,16 @@ export default defineContentScript({
       blurManager.start();
     });
     const guideMe = new GuideMeController();
+    const replay = new ReplayController();
     const card = window.self === window.top ? new CardFrame() : null;
-    const handleTabMessage = createTabMessageHandler(session, guideMe, blurManager, card);
+    const handleTabMessage = createTabMessageHandler(session, guideMe, replay, blurManager, card);
     void showCardWhileLive(card);
 
     document.addEventListener(CLEANUP_EVENT, () => {
       session.dispose();
       guideMe.dispose();
+      replay.dispose();
+      stopDialogSteps();
       browser.runtime.onMessage.removeListener(handleTabMessage);
       blurManager.stop();
       card?.unmount();
@@ -154,6 +174,7 @@ export default defineContentScript({
 
     window.addEventListener('beforeunload', () => session.stop());
     browser.runtime.onMessage.addListener(handleTabMessage);
+    const stopDialogSteps = startDialogSteps(session);
 
     logger.info('Content script loaded →', window.location.href);
   },

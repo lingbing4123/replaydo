@@ -52,7 +52,7 @@ async function broadcastBlur(type: TabMessageType): Promise<void> {
   try {
     const tabs = await queryTabs({});
     for (const tab of tabs) {
-      if (tab.id) {
+      if (tab.id && isInjectableTab(tab)) {
         sendMessageToTab(tab.id, { type }).catch(() => {});
       }
     }
@@ -67,7 +67,7 @@ export async function broadcastDetachCaptureAndFlush(): Promise<void> {
   try {
     const tabs = await queryTabs({});
     const sends = tabs
-      .filter((tab): tab is typeof tab & { id: number } => tab.id !== undefined)
+      .filter((tab): tab is typeof tab & { id: number } => tab.id !== undefined && isInjectableTab(tab))
       .map((tab) => sendMessageToTab(tab.id, { type: TabMessage.DETACH_CAPTURE }).catch(() => {}));
     const timeout = new Promise<void>((resolve) => setTimeout(resolve, FLUSH_TIMEOUT_MS));
     await Promise.race([Promise.allSettled(sends), timeout]);
@@ -80,7 +80,7 @@ export async function broadcastDetachCapture(): Promise<void> {
   try {
     const tabs = await queryTabs({});
     for (const tab of tabs) {
-      if (tab.id) {
+      if (tab.id && isInjectableTab(tab)) {
         sendMessageToTab(tab.id, { type: TabMessage.DETACH_CAPTURE }).catch(() => {});
       }
     }

@@ -10,6 +10,17 @@ import type { VoiceoverProviderKey } from '@/core/export/voiceover/providers';
 import type { GuideMeSession } from '@/core/guideme/session';
 import type { ScreenshotEdits } from '@/core/screenshot/types';
 
+export interface StepSkipRule {
+  mode: 'manual' | 'auto-detect';
+  skip?: boolean;
+  reason?: string;
+}
+
+export interface StepFrame {
+  id: number;
+  url: string;
+}
+
 export interface Guide {
   id: string;
   title: string;
@@ -41,6 +52,7 @@ export interface Step {
   screenshotId?: string;
   elementMeta?: ElementMeta;
   inputValue?: string;
+  inputRedacted?: boolean;
   descriptionSource?: DescriptionSource;
   narratedDescription?: string;
   aiPending?: boolean;
@@ -48,6 +60,8 @@ export interface Step {
   blockType?: BlockType;
   calloutVariant?: CalloutVariant;
   calloutColor?: string;
+  skipRule?: StepSkipRule;
+  frame?: StepFrame;
 }
 
 export interface ScreenshotBounds {
@@ -113,6 +127,8 @@ export interface Settings {
   recordKeys: boolean;
   recordTyping: boolean;
   recordingCard: boolean;
+  fullWindowCapture: boolean;
+  replayStepDelayMs: number;
 }
 
 export type SettingsKey = keyof Settings;
@@ -145,6 +161,10 @@ export interface ElementMeta {
   window?: { title: string | null };
   ancestors?: ElementNode[];
   children?: ElementNode[];
+  id?: string | null;
+  autocomplete?: string | null;
+  formAction?: string | null;
+  nthChild?: string;
 }
 
 export function elementSource(meta: ElementMeta): ElementSource {

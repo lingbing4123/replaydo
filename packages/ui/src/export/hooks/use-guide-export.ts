@@ -38,10 +38,27 @@ export function useGuideExport({ active, guide, steps, screenshots, options, voi
   const [voiceoverError, setVoiceoverError] = useState<VoiceoverSkip | null>(null);
   const abort = useRef<AbortController | null>(null);
 
-  const { cover, screenshots: withScreenshots, stepUrls, imageScale, stepDescriptions } = options;
+  const {
+    cover,
+    screenshots: withScreenshots,
+    stepUrls,
+    imageScale,
+    stepDescriptions,
+    stepLayout,
+    imageQuality,
+  } = options;
   const previewOptions = useMemo<ExportOptions>(
-    () => ({ ...DEFAULT_EXPORT_OPTIONS, cover, screenshots: withScreenshots, stepUrls, imageScale, stepDescriptions }),
-    [cover, withScreenshots, stepUrls, imageScale, stepDescriptions],
+    () => ({
+      ...DEFAULT_EXPORT_OPTIONS,
+      cover,
+      screenshots: withScreenshots,
+      stepUrls,
+      imageScale,
+      stepDescriptions,
+      stepLayout,
+      imageQuality,
+    }),
+    [cover, withScreenshots, stepUrls, imageScale, stepDescriptions, stepLayout, imageQuality],
   );
 
   useEffect(() => {
@@ -73,7 +90,7 @@ export function useGuideExport({ active, guide, steps, screenshots, options, voi
         downloadBlob(await exportGuideAsDOCX(guide, steps, screenshots, options), safeFilename(guide.title, 'docx'));
       } else if (format === 'markdown') {
         const { exportGuideAsMarkdown } = await import('@mimik/core/export/markdown-export');
-        const md = await exportGuideAsMarkdown(guide, steps, screenshots);
+        const md = await exportGuideAsMarkdown(guide, steps, screenshots, options);
         downloadText(md, safeFilename(guide.title, 'md'), 'text/markdown');
       } else if (format === 'bundle') {
         const { exportGuideAsBundle } = await import('@mimik/core/transfer/bundle');

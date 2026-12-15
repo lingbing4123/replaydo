@@ -77,7 +77,7 @@ Available in English, Spanish, Brazilian Portuguese, French, German, and Simplif
 >
 > **⭐️ Star the repo** if Mimik saves you time. It helps other people discover it!
 
-<a href="https://github.com/westpoint-io/mimik">
+<a href="https://github.com/lingbing4123/mimikplus">
   <img width="100%" alt="Star Mimik on GitHub" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
 </a>
 
@@ -145,6 +145,12 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 ### ▶️ Guide Me replay
 
 Replay any guide live on a real page. Mimik highlights the next element to click, tracks your progress step by step, and advances automatically as you interact. Perfect for onboarding teammates or walking through a process yourself.
+
+**Leave out the steps you don't need.** A replay walks the guide in order and assumes you are signed in, so by default every step is replayed exactly as recorded. Steps you don't want in a replay — for example the sign-in ones — can be excluded: turn on **Skip on replay** for them in the guide editor, and a replay keeps their screenshots but never opens their pages.
+
+**Auto Replay** does the steps for you. Switch to it in the side panel and it clicks, types and presses keys, inside iframes too. A step it cannot do is handed back to you, highlighted, and the run carries on by itself once you have done it. Play, pause, single step, breakpoints and stop are in the side panel, and passwords and one-time codes are never typed for you.
+
+**Delay per step** is how long Auto Replay waits before each step, one second by default. Change it with − and + in the side panel; it is remembered for the next run.
 
 https://github.com/user-attachments/assets/8df5662f-e5e1-4a79-9c84-6f38becc4d03
 
@@ -250,8 +256,13 @@ Because a guide can hold more than you meant to send, an export decides what lea
 Screenshots still show whatever was on screen when they were taken — use the blur tool
 for anything sensitive that the camera caught.
 
-To import, open the dashboard and click **Import**, or drop a `.mimik` file onto your
-library. You'll see what the sender removed before anything is added.
+To import, open the dashboard and click **Import**, drop a `.mimik` file onto your library,
+or click **Import** in the side panel. Before anything is added, you'll see how many steps
+the file holds, how many of them can be replayed, and what the sender removed.
+
+A guide that kept its typed text replays from end to end with **Auto Replay**. One that
+removed it still opens every page and clicks every button, and stops at the typing steps
+for you to enter the text yourself.
 
 <div align="right">
 
@@ -265,7 +276,7 @@ Guides, steps, and screenshots live on your device. There's no backend, no accou
 
 If you are masking personal data before sharing a guide, read [what Smart blur does not cover](#-smart-blur) first — it cannot reach iframes, shadow DOM, or text drawn into images.
 
-Two things do leave the browser, both documented in the [privacy policy](https://mimik.westpoint.io/privacy/): site icons are fetched from Google's favicon service, which sends that site's domain, and the optional AI, voice narration and video voice-over features send text or audio to the provider you configured — voice-over sends each step's text at export time, and only when you turn it on.
+Two things do leave the browser, both documented in the [privacy policy](#-privacy--storage): site icons are fetched from Google's favicon service, which sends that site's domain, and the optional AI, voice narration and video voice-over features send text or audio to the provider you configured — voice-over sends each step's text at export time, and only when you turn it on.
 
 <div align="right">
 
@@ -287,11 +298,11 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, project layout, 
 
 ## ⭐ Star History
 
-<a href="https://www.star-history.com/#westpoint-io/mimik&Timeline">
+<a href="https://www.star-history.com/#lingbing4123/mimikplus&Timeline">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=westpoint-io/mimik&type=Timeline&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=westpoint-io/mimik&type=Timeline" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=westpoint-io/mimik&type=Timeline" width="800" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=lingbing4123/mimikplus&type=Timeline&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=lingbing4123/mimikplus&type=Timeline" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=lingbing4123/mimikplus&type=Timeline" width="800" />
   </picture>
 </a>
 
@@ -303,7 +314,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, project layout, 
 
 ## 📜 License
 
-MIT © [Westpoint](https://github.com/westpoint-io). See [LICENSE](./LICENSE) for details.
+MIT © [Westpoint](https://github.com/westpoint-io), fork © [lingbing4123](https://github.com/lingbing4123). See [LICENSE](./LICENSE) for details.
 
 <div align="right">
 
@@ -327,16 +338,16 @@ MIT © [Westpoint](https://github.com/westpoint-io). See [LICENSE](./LICENSE) fo
 [no-account-shield]: https://img.shields.io/badge/account-not%20required-4F46E5?style=flat-square&labelColor=1E1B4B
 [no-account-link]: #-100-local-storage
 
-[star-shield]: https://img.shields.io/github/stars/westpoint-io/mimik?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
-[star-link]: https://github.com/westpoint-io/mimik/stargazers
+[star-shield]: https://img.shields.io/github/stars/lingbing4123/mimikplus?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
+[star-link]: https://github.com/lingbing4123/mimikplus/stargazers
 
-[contributors-shield]: https://img.shields.io/github/contributors/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
-[contributors-link]: https://github.com/westpoint-io/mimik/graphs/contributors
+[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/mimikplus?style=flat-square&labelColor=1E1B4B
+[contributors-link]: https://github.com/lingbing4123/mimikplus/graphs/contributors
 
-[last-commit-shield]: https://img.shields.io/github/last-commit/westpoint-io/mimik?style=flat-square&label=commit&labelColor=1E1B4B
+[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/mimikplus?style=flat-square&label=commit&labelColor=1E1B4B
 
-[issues-shield]: https://img.shields.io/github/issues/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
-[issues-link]: https://github.com/westpoint-io/mimik/issues
+[issues-shield]: https://img.shields.io/github/issues/lingbing4123/mimikplus?style=flat-square&labelColor=1E1B4B
+[issues-link]: https://github.com/lingbing4123/mimikplus/issues
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

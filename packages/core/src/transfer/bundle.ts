@@ -1,4 +1,5 @@
 import { strToU8, zipSync } from 'fflate';
+import { DEFAULT_EXPORT_OPTIONS, type ExportOptions } from '@/core/export/options';
 import { extractDomain } from '@/core/export/utils';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
 import { flattenScreenshot } from './flatten';
@@ -56,8 +57,10 @@ function bundleStep(step: Step, options: BundleOptions, secrets: readonly string
     return options.stripInputValues ? scrubUrl(trimmed, secrets) : trimmed;
   };
   const travelling: BundleStep = { ...rest, url: shareUrl(step.url) };
+  if (travelling.frame) travelling.frame = { id: travelling.frame.id, url: shareUrl(travelling.frame.url) };
 
   if (options.stripInputValues) {
+    if (travelling.inputValue !== undefined) travelling.inputRedacted = true;
     delete travelling.inputValue;
     travelling.description = scrubValues(travelling.description, secrets);
   }
@@ -68,6 +71,7 @@ function bundleStep(step: Step, options: BundleOptions, secrets: readonly string
     travelling.elementMeta = {
       ...meta,
       href: meta.href ? shareUrl(meta.href) : null,
+      ...(meta.formAction ? { formAction: shareUrl(meta.formAction) } : {}),
       textContent: ownText && options.stripInputValues ? scrubValues(ownText, secrets) : ownText,
     };
   }
@@ -133,13 +137,14 @@ export async function exportGuideAsBundle(
   files[MANIFEST_PATH] = strToU8(JSON.stringify(manifest, null, 2));
 
   const { exportGuideAsMarkdown } = await import('@/core/export/markdown-export');
+  const readmeLayout = { ...DEFAULT_EXPORT_OPTIONS, stepLayout: 'numbered' } as ExportOptions;
   const readmeGuide: Guide = {
     ...guide,
     title: manifest.guide.title,
     ...(guide.description ? { description: scrub(guide.description) } : {}),
   };
   const readmeSteps = steps.map((step) => ({ ...step, description: scrub(step.description) }));
-  files[README_PATH] = strToU8(await exportGuideAsMarkdown(readmeGuide, readmeSteps, screenshots));
+  files[README_PATH] = strToU8(await exportGuideAsMarkdown(readmeGuide, readmeSteps, screenshots, readmeLayout));
 
   const zipped = zipSync(files);
   return new Blob([zipped as unknown as BlobPart], { type: BUNDLE_MIME });

@@ -2,7 +2,7 @@ import { i18n, localStorage } from '@mimik/core/env';
 import { updateScreenshotEdits } from '@mimik/core/guides/service';
 import type { Screenshot, ScreenshotBounds } from '@mimik/core/guides/types';
 import { shadeOf } from '@mimik/core/screenshot/color';
-import { drawAnnotation, drawRoundedRect, TARGET_RADIUS, TARGET_STROKE } from '@mimik/core/screenshot/draw';
+import { drawAnnotation, drawRoundedRect } from '@mimik/core/screenshot/draw';
 import {
   annotationBounds,
   clamp,
@@ -15,6 +15,7 @@ import {
   resizeAnnotation,
   resolveTarget,
 } from '@mimik/core/screenshot/geometry';
+import { TARGET_STROKE, targetRing } from '@mimik/core/screenshot/target-ring';
 import type {
   Annotation,
   ArrowEnd,
@@ -341,7 +342,8 @@ export function AnnotationEditor({ screenshot, tool, onDone, onCancel }: Annotat
         ctx.shadowBlur = 14;
         ctx.setLineDash(a.border === 'dashed' ? TARGET_DASH : TARGET_MARCH);
         ctx.lineDashOffset = -pulse * TARGET_MARCH_CYCLES * (a.border === 'dashed' ? DASH_PERIOD : MARCH_PERIOD);
-        drawRoundedRect(ctx, a.x, a.y, a.w, a.h, TARGET_RADIUS);
+        const ring = targetRing({ x: a.x, y: a.y, width: a.w, height: a.h });
+        drawRoundedRect(ctx, ring.x, ring.y, ring.width, ring.height, ring.radius);
         ctx.stroke();
         ctx.restore();
         continue;

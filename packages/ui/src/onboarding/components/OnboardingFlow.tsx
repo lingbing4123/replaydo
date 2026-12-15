@@ -57,7 +57,7 @@ export function OnboardingFlow({
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <header className="flex items-center gap-2 px-6 pt-5 text-[17px] font-bold">
         <MascotIcon size={32} />
-        Mimik
+        mimikplus
       </header>
       <main
         className={`mx-auto flex w-full flex-1 flex-col justify-center gap-3.5 px-4 py-6 ${step === last - 1 ? 'max-w-[1040px]' : 'max-w-[640px]'}`}

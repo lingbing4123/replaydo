@@ -2,8 +2,8 @@ meta:
   locale: ja
 
 app:
-  name: Mimik
-  store_title: "Mimik：ステップバイステップの操作ガイドとチュートリアル"
+  name: mimikplus
+  store_title: "mimikplus：ステップバイステップの操作ガイドとチュートリアル"
   description: "ブラウザーでの操作をステップごとのガイドとして記録。編集、音声ナレーション、動画・PDF・DOCXへのエクスポートに対応。ローカルファーストのオープンソース。"
 
 common:
@@ -25,6 +25,7 @@ common:
 
 sidepanel:
   connected: "接続済み"
+  settings: "設定"
   connecting: "接続中…"
   heroTitle: "何を記録しますか？"
   heroSubtitle: "あらゆる操作を自動で記録"
@@ -54,6 +55,13 @@ library:
   starred: "スター付き"
   trash: "ゴミ箱"
   searchPlaceholder: "ガイドを検索…"
+  recent: "最近使用"
+  sortLabel: "並び替え"
+  emptyTrash: "ゴミ箱を空にする"
+  emptyTrashHeading: "ゴミ箱を空にしますか？"
+  emptyTrashMessage: "ゴミ箱にある$1件のガイドが完全に削除されます。元に戻せません。"
+  moveToTrashHeading: "ゴミ箱に移動しますか？"
+  moveToTrashMessage: "「$1」をゴミ箱に移動します。あとで元に戻せます。"
 
 guideme:
   live: "ライブ"
@@ -69,6 +77,9 @@ guideme:
   stay: "続ける"
   exit: "終了"
   guideNotFound: "ガイドが見つかりません"
+  skipped: "$1ステップをスキップ（ログイン）"
+  needsYou: "手動での操作待ち"
+  cannotStart: "このガイドは再生できません"
 
 guidemeCompletion:
   title: "すべて完了、お見事！"
@@ -113,6 +124,9 @@ settings:
   recordingInPanel: "サイドパネル"
   recordingInCard: "ページ上のカード"
   recordTypingHint: "1つのフィールドへの入力は、すべて1つのステップになります。"
+  screenshots: "スクリーンショット"
+  fullWindowCapture: "全ウィンドウモード"
+  fullWindowCaptureHint: "クリックした要素に切り取る代わりに、ブラウザのウィンドウ全体を撮影します。"
   microphoneAccess: "マイクへのアクセス"
   microphoneAccessAsk: "Mimikが音声を聞き取る前に、ブラウザーが一度だけ許可を求めます。"
   microphoneAccessAllow: "許可"
@@ -450,6 +464,7 @@ editor:
   rewriteErrorFailed: "選択範囲を書き換えられませんでした。もう一度お試しください。"
   rewriteErrorStale: "テキストが変更されました。もう一度選択してください。"
   restoreSpoken: "話した内容に戻す"
+  skipOnReplay: "再生時にスキップ"
 
 capture:
   recordSteps: "ステップを記録"
@@ -593,6 +608,10 @@ annotationEditor:
   done: "完了"
 
 exportPreview:
+  stepLayout: "ステップのレイアウト"
+  stepLayoutHint: "シンプルは各ステップを「ステップ 01: 説明」＋画像として出力します。番号付きは大きな番号を使う従来のデザインです。"
+  layout_simple: "シンプル"
+  layout_numbered: "番号付き"
   voiceover: "音声ナレーション"
   voiceoverHint: "各ステップを読み上げます。読み上げが終わるまで、次のステップに進みません。"
   audio: "音声"
@@ -650,6 +669,11 @@ exportPreview:
   bundleRedactionNote: "ぼかした部分は、エクスポートする画像から消去されます。"
   bundleTypedWarning: "$1件のスクリーンショットに、入力したテキストが写っています。共有する前にぼかしてください。"
   bundleTypedWarningPlural: "$1件のスクリーンショットに、入力したテキストが写っています。共有する前にぼかしてください。"
+  imageQuality: "画質"
+  imageQualityHint: "PDF、DOCX、HTML、Markdown 書き出し内の画像の大きさと圧縮率を決めます。"
+  quality_high: "高"
+  quality_medium: "中"
+  quality_low: "低"
 videoPlayer:
   stepCount: "$1ステップ"
   previousStep: "前のステップ"
@@ -780,6 +804,13 @@ steps:
   textField: "テキストフィールド"
   navigate: "ページに移動"
   defaultAction: "$1 $2"
+  dialogAlert: "アラート: $1"
+  dialogConfirm: "確認ダイアログ: $1"
+  dialogPrompt: "入力ダイアログ: $1"
+  dialogAnswer: "ダイアログ「$1」—「$2」を入力"
+  dialogOk: "OK"
+  dialogOkClicked: "ダイアログ「$1」— OK をクリック"
+  dialogCancelClicked: "ダイアログ「$1」— キャンセルをクリック"
 
 export:
   guideLabel: "ガイド"
@@ -875,6 +906,9 @@ import:
   errorVersion: "このファイルは新しいバージョンのMimikで作成されています。Mimikをアップデートしてから、もう一度お試しください。"
   errorEmpty: "このファイルにはステップがありません。"
   errorFailed: "ガイドをライブラリに保存できませんでした。もう一度インポートしてください。"
+  noteAllReplayable: "$1ステップすべてをここで再生できます。"
+  noteSomeReplayable: "$2ステップのうち$1ステップを再生できます。残りのステップには要素の情報がないため、手動で行ってください。"
+  noteInputsReplay: "自動再生はその$1個の入力ステップで止まり、入力を待ちます。"
 transcript:
   title: "文字起こし"
   empty: "この記録ではナレーションがありませんでした。"
@@ -909,3 +943,45 @@ outline:
   dropped: "$1をドロップしました"
   cancelled: "$1の移動をキャンセルしました"
   selected: "選択中"
+
+replay:
+  auto: "自動再生"
+  mode: "再生モード"
+  running: "自動再生中"
+  paused: "一時停止中"
+  play: "再生"
+  pause: "一時停止"
+  step: "1ステップ実行"
+  stepDelay: "1ステップの待ち時間"
+  seconds: "$1 秒"
+  lessDelay: "待ち時間を短く"
+  moreDelay: "待ち時間を長く"
+  stop: "停止"
+  breakpoint: "このステップの前で一時停止"
+  breakpointOff: "このステップの前では一時停止しない"
+  failed: "手動での操作が必要なステップ"
+  redo: "このステップへ移動"
+  reasonFrameNotFound: "ページに埋め込みフレームがありません"
+  reasonWrongPage: "このステップを記録したページではありません"
+  reasonLocatorMiss: "ページ上で要素が見つかりませんでした"
+  reasonNotVisible: "要素はありますが、表示されていません"
+  reasonSecretField: "パスワードとワンタイムコードはご自身で入力してください"
+  reasonNotAField: "この要素には入力できませんでした"
+  reasonDisabled: "このコントロールは無効になっています"
+  reasonUnsupportedAction: "この種類のステップは自動再生できません"
+  reasonUnsupportedKey: "このキー操作は再生できません"
+  reasonTypedTextMissing: "このステップで入力した文字はファイルに含まれていません"
+  paramsTitle: "再生パラメータ"
+  paramsHint: "この値は今回の再生にのみ使われ、ガイドには保存されません。"
+  paramsSummary: "$1個の入力ステップは記録時の値を使います。"
+  paramsExpandAll: "すべて表示"
+  paramsCollapseAll: "すべて隠す"
+  paramsUnchanged: "記録値を使用"
+  paramsChanged: "変更済み"
+  paramsMissing: "入力が必要"
+  paramsEdit: "編集"
+  paramsFill: "入力"
+  paramsClear: "クリア"
+  paramsRestore: "元に戻す"
+  paramsStart: "再生を開始"
+  reasonNoValueProvided: "このステップに入力する値がありません"

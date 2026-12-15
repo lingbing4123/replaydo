@@ -29,6 +29,8 @@ describe('normaliseExportOptions', () => {
       imageScale: 'small',
       stepDescriptions: DEFAULT_EXPORT_OPTIONS.stepDescriptions,
       stepNumbers: DEFAULT_EXPORT_OPTIONS.stepNumbers,
+      stepLayout: DEFAULT_EXPORT_OPTIONS.stepLayout,
+      imageQuality: DEFAULT_EXPORT_OPTIONS.imageQuality,
       resolution: DEFAULT_EXPORT_OPTIONS.resolution,
       gifQuality: DEFAULT_EXPORT_OPTIONS.gifQuality,
       bundleStripInputs: DEFAULT_EXPORT_OPTIONS.bundleStripInputs,
@@ -40,6 +42,19 @@ describe('normaliseExportOptions', () => {
   it('rejects an unknown bundle url mode', () => {
     expect(normaliseExportOptions({ bundleUrls: 'everything' }).bundleUrls).toBe(DEFAULT_EXPORT_OPTIONS.bundleUrls);
     expect(normaliseExportOptions({ bundleUrls: 'origin' }).bundleUrls).toBe('origin');
+  });
+
+  it('rejects an unknown image quality and defaults to medium', () => {
+    expect(normaliseExportOptions({}).imageQuality).toBe('medium');
+    expect(normaliseExportOptions({ imageQuality: 'max' }).imageQuality).toBe('medium');
+    expect(normaliseExportOptions({ imageQuality: 'low' }).imageQuality).toBe('low');
+    expect(normaliseExportOptions({ imageQuality: 'high' }).imageQuality).toBe('high');
+  });
+
+  it('rejects an unknown step layout so every exporter picks a branch it knows', () => {
+    expect(normaliseExportOptions({}).stepLayout).toBe('simple');
+    expect(normaliseExportOptions({ stepLayout: 'fancy' }).stepLayout).toBe('simple');
+    expect(normaliseExportOptions({ stepLayout: 'numbered' }).stepLayout).toBe('numbered');
   });
 
   it('keeps typed text stripped unless it is explicitly turned off', () => {

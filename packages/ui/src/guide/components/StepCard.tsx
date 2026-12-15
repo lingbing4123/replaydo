@@ -14,7 +14,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/too
 import { DuplicateMenu } from './DuplicateMenu';
 import { ImagePlaceholder } from './ImagePlaceholder';
 import { ScreenshotView } from './ScreenshotView';
-import { StepSourceBadge } from './StepSourceBadge';
+import { StepCardMeta } from './StepCardMeta';
 
 interface StepCardProps {
   step: Step;
@@ -176,7 +176,7 @@ export function StepCard({
           </p>
         )}
         <div className="flex items-center justify-between gap-2 mt-1">
-          {step.aiPending ? <span /> : <StepSourceBadge source={step.descriptionSource} />}
+          {step.aiPending ? <span /> : <StepCardMeta step={step} readOnly={readOnly} onChanged={onChanged} />}
           <div className="flex items-center gap-0.5">
             {canRestoreSpoken && (
               <Tooltip>

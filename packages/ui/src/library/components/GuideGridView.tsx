@@ -5,13 +5,14 @@ import { FaviconImg } from '../../common/components/FaviconImg';
 import { ScreenshotView } from '../../guide/components/ScreenshotView';
 import { navigate } from '../../navigation/lib/navigate';
 import { useFullview } from '../../stores/use-fullview';
+import type { LibraryCategory } from '../types';
 import { CardMenu } from './CardMenu';
 import { MimikEyes } from './MimikEyes';
 
 interface GuideGridViewProps {
   columns: number;
   thumbHeight: number | null;
-  category: 'all' | 'starred' | 'trash';
+  category: LibraryCategory;
   onStar: (e: React.MouseEvent, id: string) => void;
   onTrash: (e: React.MouseEvent, id: string) => void;
   onRestore: (e: React.MouseEvent, id: string) => void;

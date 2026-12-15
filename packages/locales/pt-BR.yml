@@ -2,8 +2,8 @@ meta:
   locale: pt-BR
 
 app:
-  name: Mimik
-  store_title: "Mimik: guias passo a passo e tutoriais"
+  name: mimikplus
+  store_title: "mimikplus: guias passo a passo e tutoriais"
   description: "Grave qualquer tarefa do navegador como um guia passo a passo. Edite, narre com voz e exporte em vídeo, PDF ou DOCX. Código aberto."
 
 common:
@@ -25,6 +25,7 @@ common:
 
 sidepanel:
   connected: Conectado
+  settings: "Configurações"
   connecting: Conectando…
   heroTitle: "O que você quer capturar?"
   heroSubtitle: "Grave qualquer fluxo de trabalho automaticamente"
@@ -54,6 +55,13 @@ library:
   starred: Favoritos
   trash: Lixeira
   searchPlaceholder: Buscar guias…
+  recent: "Recentes"
+  sortLabel: "Ordenar guias"
+  emptyTrash: "Esvaziar lixeira"
+  emptyTrashHeading: "Esvaziar a lixeira?"
+  emptyTrashMessage: "Os $1 guias da lixeira serão excluídos para sempre. Não dá para desfazer."
+  moveToTrashHeading: "Mover para a lixeira?"
+  moveToTrashMessage: "\"$1\" vai para a lixeira. Dá para restaurar de lá."
 
 guideme:
   live: Ao vivo
@@ -69,6 +77,9 @@ guideme:
   stay: Ficar
   exit: Sair
   guideNotFound: Guia não encontrado
+  skipped: "$1 ignorados (login)"
+  needsYou: "Esperando você fazer"
+  cannotStart: "Este guia não pode ser reproduzido"
 
 guidemeCompletion:
   title: "Arrasou, campeão!"
@@ -109,6 +120,9 @@ settings:
   recordKeysHint: "Ctrl+S, Enter e afins viram passos."
   recordTyping: "Registrar o que você digita"
   recordTypingHint: "Tudo o que você digita em um campo vira uma etapa."
+  screenshots: "Capturas de tela"
+  fullWindowCapture: "Modo de janela inteira"
+  fullWindowCaptureHint: "Captura a janela inteira do navegador em cada passo, em vez de cortar para o elemento clicado."
   microphoneAccess: "Acesso ao microfone"
   microphoneAccessAsk: "Seu navegador pergunta uma vez antes que o Mimik possa ouvir você."
   microphoneAccessAllow: "Permitir"
@@ -450,6 +464,7 @@ editor:
   rewriteErrorFailed: "Não foi possível reescrever a seleção. Tente de novo."
   rewriteErrorStale: "O texto mudou. Selecione-o de novo."
   restoreSpoken: Restaurar o que você falou
+  skipOnReplay: "Ignorar na reprodução"
 
 capture:
   recordSteps: "Gravar passos"
@@ -593,6 +608,10 @@ annotationEditor:
   done: Pronto
 
 exportPreview:
+  stepLayout: "Layout dos passos"
+  stepLayoutHint: "Simples lista cada passo como \"Passo 01: descrição\" acima da imagem. Numerado mantém o design original com os números grandes."
+  layout_simple: "Simples"
+  layout_numbered: "Numerado"
   voiceover: "Narração"
   voiceoverHint: "Lê cada passo em voz alta. Cada passo fica na tela até a voz terminar."
   audio: "Áudio"
@@ -650,6 +669,11 @@ exportPreview:
   bundleRedactionNote: "As áreas desfocadas são apagadas das imagens exportadas."
   bundleTypedWarning: "$1 captura mostra texto que você digitou. Desfoque-a antes de compartilhar."
   bundleTypedWarningPlural: "$1 capturas mostram texto que você digitou. Desfoque-as antes de compartilhar."
+  imageQuality: "Qualidade da imagem"
+  imageQualityHint: "Define o tamanho e a compressão das imagens nas exportações PDF, DOCX, HTML e Markdown."
+  quality_high: "Alta"
+  quality_medium: "Média"
+  quality_low: "Baixa"
 videoPlayer:
   stepCount: "$1 passos"
   previousStep: "Passo anterior"
@@ -780,6 +804,13 @@ steps:
   clearField: "Limpar $1"
   textField: "campo de texto"
   defaultAction: "$1 $2"
+  dialogAlert: "Diálogo de alerta: $1"
+  dialogConfirm: "Diálogo de confirmação: $1"
+  dialogPrompt: "Diálogo de entrada: $1"
+  dialogAnswer: "Diálogo \"$1\" — respondeu \"$2\""
+  dialogOk: "OK"
+  dialogOkClicked: "Diálogo \"$1\" — clicou OK"
+  dialogCancelClicked: "Diálogo \"$1\" — clicou Cancelar"
 
 export:
   guideLabel: "GUIA"
@@ -875,6 +906,9 @@ import:
   errorVersion: "Este arquivo foi criado em uma versão mais nova do Mimik. Atualize o Mimik e tente de novo."
   errorEmpty: "Este arquivo não tem nenhum passo."
   errorFailed: "Não foi possível salvar o guia na sua biblioteca. Tente importar de novo."
+  noteAllReplayable: "Todos os $1 passos podem ser reproduzidos aqui."
+  noteSomeReplayable: "$1 de $2 passos podem ser reproduzidos. Os outros não têm informação do elemento, então tu faz na mão."
+  noteInputsReplay: "A reprodução automática para nesses $1 passos de digitação pra tu digitar."
 transcript:
   title: Transcrição
   empty: Nada foi narrado nesta gravação.
@@ -909,3 +943,45 @@ outline:
   dropped: "$1 solto"
   cancelled: "Movimentação de $1 cancelada"
   selected: Selecionado
+
+replay:
+  auto: "Reprodução automática"
+  mode: "Modo de reprodução"
+  running: "Reproduzindo"
+  paused: "Pausado"
+  play: "Reproduzir"
+  pause: "Pausar"
+  step: "Um passo"
+  stepDelay: "Pausa por passo"
+  seconds: "$1 s"
+  lessDelay: "Pausa mais curta"
+  moreDelay: "Pausa mais longa"
+  stop: "Parar"
+  breakpoint: "Pausar antes deste passo"
+  breakpointOff: "Não pausar antes deste passo"
+  failed: "Passos que precisam de você"
+  redo: "Ir para este passo"
+  reasonFrameNotFound: "O frame incorporado não está na página"
+  reasonWrongPage: "Esta não é a página em que o passo foi gravado"
+  reasonLocatorMiss: "Não foi possível encontrar o elemento na página"
+  reasonNotVisible: "O elemento está lá, mas oculto"
+  reasonSecretField: "Senhas e códigos de uso único você digita"
+  reasonNotAField: "Não foi possível digitar neste elemento"
+  reasonDisabled: "O controle está desativado"
+  reasonUnsupportedAction: "Este tipo de passo não pode ser reproduzido automaticamente"
+  reasonUnsupportedKey: "Esta tecla não pode ser reproduzida"
+  reasonTypedTextMissing: "O texto digitado neste passo não vem no arquivo"
+  paramsTitle: "Valores da reprodução"
+  paramsHint: "Usados só nesta reprodução. Nada é salvo no guia."
+  paramsSummary: "$1 passos de entrada vão usar os valores gravados."
+  paramsExpandAll: "Mostrar tudo"
+  paramsCollapseAll: "Ocultar tudo"
+  paramsUnchanged: "Valor gravado"
+  paramsChanged: "Alterado"
+  paramsMissing: "Falta um valor"
+  paramsEdit: "Editar"
+  paramsFill: "Preencher"
+  paramsClear: "Limpar"
+  paramsRestore: "Restaurar"
+  paramsStart: "Iniciar reprodução"
+  reasonNoValueProvided: "Nenhum valor foi informado para este passo"

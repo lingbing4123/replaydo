@@ -9,19 +9,15 @@ import { mergeRecording } from '@/core/capture/ai/merge-recording';
 import { rewriteSelection } from '@/core/capture/ai/rewrite';
 import { validateApiKey } from '@/core/capture/ai/validate';
 import { CaptureState } from '@/core/capture/machine';
-import { stepRequiresManual } from '@/core/guideme/manual';
-import { advanceSession, cancelSession, completeSession, getSession, startSession } from '@/core/guideme/session';
-import { actionSteps } from '@/core/guides/blocks';
+import { cancelSession, getSession } from '@/core/guideme/session';
 import {
   createGuide,
   deleteStep,
-  getScreenshotsForSteps,
-  getStepsForGuide,
   markReplayUnconfirmed,
   permanentlyDeleteGuide,
   softDeleteGuide,
 } from '@/core/guides/service';
-import type { Step } from '@/core/guides/types';
+import { isReplayFailureReason } from '@/core/replay/is-replay-failure-reason';
 import { getActiveTab } from '@/lib/browser-api/get-active-tab';
 import { localStorage } from '@/lib/browser-api/local-storage';
 import { openSidebar } from '@/lib/browser-api/open-sidebar';
@@ -30,7 +26,6 @@ import { requestHostPermissions } from '@/lib/browser-api/request-host-permissio
 import { sendMessageToTab } from '@/lib/browser-api/send-message-to-tab';
 import { setSidePanelBehavior } from '@/lib/browser-api/set-side-panel-behavior';
 import { toggleSidebar } from '@/lib/browser-api/toggle-sidebar';
-import { updateTab } from '@/lib/browser-api/update-tab';
 import { recordInstall } from '@/lib/letter-notice/record-install';
 import { onMessage, sendMessage } from '@/lib/messaging';
 import { openGuideInFullview } from '@/lib/open-guide-in-fullview';
@@ -41,13 +36,19 @@ import { setupPortListener } from '@/lib/port/setup-port-listener';
 import { TabMessage } from '@/lib/tab-messages';
 import { recordUpdate } from '@/lib/update-notice/record-update';
 import { getActor, getStateUpdate, initActor, initActorFallback, waitUntilReady } from './actor';
+import { advanceGuideMe } from './advance-guide-me';
 import { showStepBadge } from './badge';
 import { cardFeed } from './card-feed';
 import { syncCardPopup } from './card-popup';
+import { failReplayStep } from './fail-replay-step';
+import { goToGuideMeStep } from './go-to-guide-me-step';
 import { generateGuideMetaOnStop } from './guide-meta';
 import { registerNavigationListeners } from './navigation';
 import { pauseCapture, resumeFromPause, whenPauseSettled } from './pause';
+import { replayControl } from './replay-control';
 import { registerShortcuts } from './shortcuts';
+import { startGuideMe } from './start-guide-me';
+import { stepFrame } from './step-frame';
 import { handleCaptureStep, handleFinalizeInputStep, handleUpdateInputStep } from './step-pipeline';
 import {
   broadcastAttachCapture,
@@ -68,12 +69,6 @@ import {
   turnOffNarration,
   whenNarrationSettled,
 } from './voice';
-
-async function resolveManual(step: Step): Promise<boolean> {
-  if (!step.screenshotId) return stepRequiresManual(step, null);
-  const screenshots = await getScreenshotsForSteps([step.screenshotId]);
-  return stepRequiresManual(step, screenshots.get(step.id));
-}
 
 async function startNarrationIfPossible(): Promise<boolean> {
   await waitUntilReady();
@@ -255,7 +250,7 @@ export default defineBackground(() => {
       await waitUntilReady();
       if (getStateUpdate().state !== CaptureState.RECORDING) return;
       const tab = await getActiveTab();
-      if (tab?.id) await sendMessageToTab(tab.id, { type: TabMessage.CAPTURE_NOW });
+      if (tab?.id && isInjectableTab(tab)) await sendMessageToTab(tab.id, { type: TabMessage.CAPTURE_NOW });
     },
   });
 
@@ -341,7 +336,7 @@ export default defineBackground(() => {
 
   onMessage('captureStep', async ({ data, sender }) => {
     await waitUntilReady();
-    return handleCaptureStep(data, sender.tab?.id, sender.tab?.url);
+    return handleCaptureStep(data, sender.tab?.id, sender.tab?.url, stepFrame(sender));
   });
 
   onMessage('removeStep', async ({ data }) => {
@@ -371,71 +366,32 @@ export default defineBackground(() => {
     return { updated: true };
   });
 
-  onMessage('startGuideMe', async ({ data }) => {
-    const steps = actionSteps(await getStepsForGuide(data.guideId));
-    if (steps.length === 0) return { started: false, error: 'No steps' };
+  onMessage('startGuideMe', ({ data }) => startGuideMe(data));
 
-    const firstStep = steps.find((s) => s.elementMeta) ?? steps[0]!;
-    if (!steps.some((s) => s.elementMeta)) return { started: false, error: 'Guide lacks element metadata' };
-
-    await startSession(data.guideId, steps.length, firstStep, await resolveManual(firstStep));
-
-    const activeTab = await getActiveTab();
-    if (activeTab?.id && firstStep.url) {
-      await updateTab(activeTab.id, { url: firstStep.url });
-    }
-
-    return { started: true };
-  });
-
-  onMessage('guideMeStepCompleted', async ({ data }) => {
-    const sessionData = await localStorage.get(['guideMeSession']);
-    const session = sessionData.guideMeSession as { guideId: string } | undefined;
-    if (!session) return { advanced: false };
-
-    const steps = actionSteps(await getStepsForGuide(session.guideId));
-    const nextIndex = data.stepIndex + 1;
-
-    if (nextIndex >= steps.length) {
-      await completeSession();
-      return { advanced: true, completed: true };
-    }
-
-    const nextStep = steps[nextIndex];
-    if (!nextStep) {
-      await completeSession();
-      return { advanced: true, completed: true };
-    }
-    await advanceSession(nextStep, nextIndex, await resolveManual(nextStep));
-
-    const currentTab = await getActiveTab();
-    if (currentTab?.id && nextStep.url && nextStep.url !== currentTab.url) {
-      await updateTab(currentTab.id, { url: nextStep.url });
-    }
-
-    return { advanced: true };
-  });
+  onMessage('guideMeStepCompleted', ({ data }) => advanceGuideMe(data.stepIndex));
 
   onMessage('guideMeCancel', async () => {
     await cancelSession();
     return { cancelled: true };
   });
 
-  onMessage('guideMeGoTo', async ({ data }) => {
-    const sessionData = await localStorage.get(['guideMeSession']);
-    const session = sessionData.guideMeSession as { guideId: string } | undefined;
-    if (!session) return { moved: false };
+  onMessage('guideMeGoTo', ({ data }) => goToGuideMeStep(data.stepIndex));
 
-    const steps = actionSteps(await getStepsForGuide(session.guideId));
-    const target = steps[data.stepIndex];
-    if (!target) return { moved: false };
-    await advanceSession(target, data.stepIndex, await resolveManual(target));
+  onMessage('startReplay', ({ data }) => replayControl.start(data));
 
-    const currentTab = await getActiveTab();
-    if (currentTab?.id && target.url && target.url !== currentTab.url) {
-      await updateTab(currentTab.id, { url: target.url });
-    }
+  onMessage('pauseReplay', () => replayControl.pause());
 
-    return { moved: true };
-  });
+  onMessage('resumeReplay', () => replayControl.resume());
+
+  onMessage('stopReplay', () => replayControl.stop());
+
+  onMessage('stepReplay', () => replayControl.step());
+
+  onMessage('replayBreakpoint', ({ data }) => replayControl.breakpoint(data.stepIndex, data.on));
+
+  onMessage('replayStepFailed', ({ data }) =>
+    isReplayFailureReason(data.reason) ? failReplayStep(data.stepIndex, data.reason) : undefined,
+  );
+
+  onMessage('replaySync', ({ sender }) => replayControl.sync(sender));
 });

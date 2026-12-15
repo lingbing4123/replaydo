@@ -75,7 +75,7 @@ Mimik 可以在几秒内把任何重复性的浏览器任务变成一份可分�
 >
 > **⭐️ 如果 Mimik 帮你节省了时间，请给仓库点个 star。** 这能帮助更多人发现它！
 
-<a href="https://github.com/westpoint-io/mimik">
+<a href="https://github.com/lingbing4123/mimikplus">
   <img width="100%" alt="在 GitHub 上给 Mimik 点 star" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
 </a>
 
@@ -143,6 +143,12 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 ### ▶️ 引导我回放
 
 在真实页面上实时回放任何指南。Mimik 会高亮下一步要点击的元素，逐步跟踪进度，并在你完成操作后自动前进。它很适合团队入门培训，也适合自己跟着流程走一遍。
+
+**排除不需要回放的步骤。** 回放会按顺序执行指南里的每一步，默认假定你已处于登录状态，因此默认逐步原样回放、不跳过任何步骤。不想在回放中出现的步骤（例如登录步骤），可以在指南编辑器里为它们打开 **回放时跳过**：回放会保留它们的截图，但不再打开其所在页面。
+
+**自动回放** 替你完成操作。在侧栏切换过去，它会为你点击、输入和按键，iframe 里也可以。做不到的步骤会交还给你并高亮，你完成后它会自己继续。播放、暂停、单步、断点和停止都在侧栏里，密码和一次性验证码永远不会替你输入。
+
+**每步延迟** 是自动回放在每一步之前等待的时间，默认 1 秒。在侧栏用 − 和 + 调整，下次回放会沿用。
 
 https://github.com/user-attachments/assets/8df5662f-e5e1-4a79-9c84-6f38becc4d03
 
@@ -221,7 +227,7 @@ https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
 
 如果你在分享指南前需要遮盖个人数据，请先读一下[智能模糊覆盖不到的内容](#-智能模糊)：它无法触及 iframe、shadow DOM，也无法触及画在图片里的文字。
 
-有两类内容会离开浏览器，并且都已在[隐私政策](https://mimik.westpoint.io/privacy/)中说明：网站图标会从 Google favicon 服务获取，这会发送对应网站的域名；可选的 AI、语音讲解和视频配音功能会把文本或音频发送给你配置的服务商 —— 视频配音会在导出时发送每个步骤的文本，且仅在你开启后才会发送。
+有两类内容会离开浏览器，并且都已在[隐私政策](#-隐私与存储)中说明：网站图标会从 Google favicon 服务获取，这会发送对应网站的域名；可选的 AI、语音讲解和视频配音功能会把文本或音频发送给你配置的服务商 —— 视频配音会在导出时发送每个步骤的文本，且仅在你开启后才会发送。
 
 <div align="right">
 
@@ -243,7 +249,7 @@ https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
 
 ## 📜 许可证
 
-MIT © [Westpoint](https://github.com/westpoint-io)。详情见 [LICENSE](../../LICENSE)。
+MIT © [Westpoint](https://github.com/westpoint-io)，本分支 © [lingbing4123](https://github.com/lingbing4123)。详情见 [LICENSE](../../LICENSE)。
 
 <div align="right">
 
@@ -267,16 +273,16 @@ MIT © [Westpoint](https://github.com/westpoint-io)。详情见 [LICENSE](../../
 [no-account-shield]: https://img.shields.io/badge/account-not%20required-4F46E5?style=flat-square&labelColor=1E1B4B
 [no-account-link]: #-隐私与存储
 
-[star-shield]: https://img.shields.io/github/stars/westpoint-io/mimik?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
-[star-link]: https://github.com/westpoint-io/mimik/stargazers
+[star-shield]: https://img.shields.io/github/stars/lingbing4123/mimikplus?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
+[star-link]: https://github.com/lingbing4123/mimikplus/stargazers
 
-[contributors-shield]: https://img.shields.io/github/contributors/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
-[contributors-link]: https://github.com/westpoint-io/mimik/graphs/contributors
+[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/mimikplus?style=flat-square&labelColor=1E1B4B
+[contributors-link]: https://github.com/lingbing4123/mimikplus/graphs/contributors
 
-[last-commit-shield]: https://img.shields.io/github/last-commit/westpoint-io/mimik?style=flat-square&label=commit&labelColor=1E1B4B
+[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/mimikplus?style=flat-square&label=commit&labelColor=1E1B4B
 
-[issues-shield]: https://img.shields.io/github/issues/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
-[issues-link]: https://github.com/westpoint-io/mimik/issues
+[issues-shield]: https://img.shields.io/github/issues/lingbing4123/mimikplus?style=flat-square&labelColor=1E1B4B
+[issues-link]: https://github.com/lingbing4123/mimikplus/issues
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

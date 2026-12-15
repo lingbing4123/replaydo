@@ -26,8 +26,8 @@ import { logger } from '@/core/logger';
 import { hexToRgb } from '@/core/screenshot/color';
 import { dominantRatio, resolveViewport } from '@/core/screenshot/geometry';
 import { renderScreenshot } from '@/core/screenshot/render';
-
-const JPEG_QUALITY = 0.85;
+import type { ImageQuality } from './options';
+import { EXPORT_PICTURES } from './picture';
 
 const PAGE_W = 210;
 const PAGE_H = 297;
@@ -115,6 +115,69 @@ function writeLines(
     }
   }
   doc.text(lines, x, baseline);
+}
+
+async function loadStepImage(
+  screenshot: Screenshot | undefined,
+  imgMax: number,
+  textOverhead: number,
+  frameRatio: number | undefined,
+  imageQuality: ImageQuality,
+): Promise<{
+  dataUrl: string | null;
+  frame: { width: number; height: number };
+  img: { width: number; height: number; x: number; y: number };
+}> {
+  if (!screenshot)
+    return { dataUrl: null, frame: { width: imgMax, height: 0 }, img: { width: 0, height: 0, x: 0, y: 0 } };
+  try {
+    const rendered = await renderScreenshot(screenshot, {
+      format: 'image/jpeg',
+      quality: EXPORT_PICTURES[imageQuality].pdf.quality,
+      maxWidth: EXPORT_PICTURES[imageQuality].pdf.maxWidth,
+    });
+    const dataUrl = await blobToDataUrl(rendered);
+    const viewport = resolveViewport(screenshot);
+    const ratio = frameRatio ?? viewport.width / viewport.height;
+    const frame = fitImage(imgMax, imgMax / ratio, CONTENT_BOTTOM_MM - STEP_TOP - textOverhead);
+    const img = containFit(viewport.width, viewport.height, frame.width, frame.height);
+    return { dataUrl, frame, img };
+  } catch (err) {
+    logger.warn('PDF: failed to load screenshot for step', err);
+    return { dataUrl: null, frame: { width: imgMax, height: 0 }, img: { width: 0, height: 0, x: 0, y: 0 } };
+  }
+}
+
+function drawStepContext(
+  doc: jsPDF,
+  ctx: { label: string; href?: string },
+  at: { x: number; y: number; textX: number; right: number },
+  accent: Rgb,
+): { x: number; y: number } {
+  let { x, y } = at;
+  doc.setFontSize(9);
+  doc.setFont('helvetica', 'normal');
+  const sep = '   ·   ';
+  const sepW = doc.getTextWidth(sep);
+  const urlW = doc.getTextWidth(ctx.label);
+  if (x + sepW + urlW > at.right) {
+    x = at.textX;
+    y += 5;
+  } else {
+    doc.setTextColor(...MUTED);
+    doc.text(sep, x, y);
+    x += sepW;
+  }
+  doc.setTextColor(...accent);
+  if (ctx.href) {
+    doc.textWithLink(ctx.label, x, y, { url: ctx.href });
+    doc.setDrawColor(...accent);
+    doc.setLineWidth(0.2);
+    doc.line(x, y + 0.9, x + urlW, y + 0.9);
+  } else {
+    doc.text(ctx.label, x, y);
+  }
+  return { x, y };
 }
 
 export async function exportGuideAsPDF(
@@ -248,28 +311,31 @@ export async function exportGuideAsPDF(
       continue;
     }
     const stepNum = String(numbers.get(step.id) ?? 0).padStart(2, '0');
+    const simple = opts.stepLayout === 'simple';
+    let stepLabel = '';
+    let textW = TEXT_COL;
+    let textX = TEXT_X;
+    let imgMax = imgWidth;
+    let descSize = 11;
+    if (simple) {
+      stepLabel = `${i18n.t('export.stepLabel', [stepNum])}: `;
+      textW = CONTENT_W;
+      textX = MARGIN;
+      imgMax = CONTENT_W * IMAGE_SCALE_FACTORS[opts.imageScale];
+      descSize = 12;
+    }
 
-    doc.setFontSize(11);
+    doc.setFontSize(descSize);
     doc.setFont('helvetica', 'bold');
-    const descLines = splitFor(doc, step.description, TEXT_COL, 11, true);
+    const descLines = splitFor(doc, `${stepLabel}${step.description}`, textW, descSize, true);
 
     const screenshot = opts.screenshots ? screenshots.get(step.id) : undefined;
-    let imgDataUrl: string | null = null;
-    let frame = { width: imgWidth, height: 0 };
-    let img = { width: 0, height: 0, x: 0, y: 0 };
     const textOverhead = 6 + descLines.length * TEXT_LINE_H + 4;
-    if (screenshot) {
-      try {
-        const rendered = await renderScreenshot(screenshot, { format: 'image/jpeg', quality: JPEG_QUALITY });
-        imgDataUrl = await blobToDataUrl(rendered);
-        const viewport = resolveViewport(screenshot);
-        const ratio = frameRatio ?? viewport.width / viewport.height;
-        frame = fitImage(imgWidth, imgWidth / ratio, CONTENT_BOTTOM_MM - STEP_TOP - textOverhead);
-        img = containFit(viewport.width, viewport.height, frame.width, frame.height);
-      } catch (err) {
-        logger.warn('PDF: failed to load screenshot for step', step.index, err);
-      }
-    }
+    const {
+      dataUrl: imgDataUrl,
+      frame,
+      img,
+    } = await loadStepImage(screenshot, imgMax, textOverhead, frameRatio, opts.imageQuality);
 
     const blockH = textOverhead - TEXT_LINE_H + frame.height;
     if (sy + blockH > CONTENT_BOTTOM_MM && sy > STEP_TOP) {
@@ -277,52 +343,34 @@ export async function exportGuideAsPDF(
     }
     pageSteps[pageSteps.length - 1]!.push(numbers.get(step.id) ?? 0);
 
-    doc.setFontSize(30);
-    doc.setFont('helvetica', 'bold');
-    doc.setTextColor(...accent);
-    doc.text(stepNum, MARGIN, sy + 8);
+    if (simple) {
+      writeLines(doc, descLines, MARGIN, sy + 6, descSize, true, INK, TEXT_LINE_H);
+    } else {
+      doc.setFontSize(30);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(...accent);
+      doc.text(stepNum, MARGIN, sy + 8);
 
-    doc.setDrawColor(...INK);
-    doc.setLineWidth(0.3);
-    doc.line(TEXT_X, sy, RIGHT, sy);
+      doc.setDrawColor(...INK);
+      doc.setLineWidth(0.3);
+      doc.line(TEXT_X, sy, RIGHT, sy);
 
-    writeLines(doc, descLines, TEXT_X, sy + 6, 11, true, INK, TEXT_LINE_H);
+      writeLines(doc, descLines, TEXT_X, sy + 6, 11, true, INK, TEXT_LINE_H);
+    }
 
-    let ux = TEXT_X + widthOf(doc, descLines[descLines.length - 1]!, 11, true);
+    let ux = textX + widthOf(doc, descLines[descLines.length - 1]!, descSize, true);
     let uy = sy + 6 + (descLines.length - 1) * 5;
 
     const stepCtx = opts.stepUrls ? stepContext(step, 64) : null;
     if (stepCtx) {
-      const label = stepCtx.label;
-      doc.setFontSize(9);
-      doc.setFont('helvetica', 'normal');
-      const sep = '   ·   ';
-      const sepW = doc.getTextWidth(sep);
-      const urlW = doc.getTextWidth(label);
-      if (ux + sepW + urlW > RIGHT) {
-        ux = TEXT_X;
-        uy += 5;
-      } else {
-        doc.setTextColor(...MUTED);
-        doc.text(sep, ux, uy);
-        ux += sepW;
-      }
-      doc.setTextColor(...accent);
-      if (stepCtx.href) {
-        doc.textWithLink(label, ux, uy, { url: stepCtx.href });
-        doc.setDrawColor(...accent);
-        doc.setLineWidth(0.2);
-        doc.line(ux, uy + 0.9, ux + urlW, uy + 0.9);
-      } else {
-        doc.text(label, ux, uy);
-      }
+      ({ x: ux, y: uy } = drawStepContext(doc, stepCtx, { x: ux, y: uy, textX, right: RIGHT }, accent));
     }
 
     let iy = uy + 4;
     if (imgDataUrl) {
-      doc.addImage(imgDataUrl, 'JPEG', TEXT_X + img.x, iy + img.y, img.width, img.height);
+      doc.addImage(imgDataUrl, 'JPEG', textX + img.x, iy + img.y, img.width, img.height);
       const altText = screenshot?.edits?.alt || i18n.t('export.stepLabel', [stepNum]);
-      doc.text(doc.splitTextToSize(altText, frame.width), TEXT_X, iy + 4, { renderingMode: 'invisible' });
+      doc.text(doc.splitTextToSize(altText, frame.width), textX, iy + 4, { renderingMode: 'invisible' });
       iy += frame.height;
     }
     sy = iy + STEP_GAP;

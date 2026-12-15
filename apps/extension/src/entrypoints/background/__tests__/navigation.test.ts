@@ -31,7 +31,7 @@ vi.mock('@/lib/browser-api/send-message-to-tab', () => ({
 vi.mock('../actor', () => ({ getActor: () => actor, waitUntilReady: () => Promise.resolve() }));
 vi.mock('../tab-manager', () => ({
   injectContentScript: (id: number) => injectContentScript(id),
-  isInjectableTab: () => true,
+  isInjectableTab: (tab: { url?: string; pendingUrl?: string }) => /^https?:/.test(tab.url || tab.pendingUrl || ''),
 }));
 vi.mock('@mimik/core/logger', () => ({ logger: { info: vi.fn(), debug: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
 
@@ -162,6 +162,15 @@ describe('content script injection', () => {
 
     await listeners.get('tabActivated')?.({ tabId: 4 });
 
+    expect(injectContentScript).not.toHaveBeenCalled();
+  });
+
+  it('does not message one of our own pages activated while recording', async () => {
+    tabs.urls.set(9, 'chrome-extension://abc/fullview.html#guide/1');
+
+    await listeners.get('tabActivated')?.({ tabId: 9 });
+
+    expect(sendMessageToTab).not.toHaveBeenCalled();
     expect(injectContentScript).not.toHaveBeenCalled();
   });
 });

@@ -259,7 +259,14 @@ describe('exportGuideAsPDF screenshots', () => {
     const steps = [makeStep(0)];
     await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false }));
 
-    expect(vi.mocked(renderScreenshot).mock.calls[0]![1]).toMatchObject({ format: 'image/jpeg' });
+    expect(vi.mocked(renderScreenshot).mock.calls[0]![1]).toMatchObject({ format: 'image/jpeg', maxWidth: 1600 });
+  });
+
+  it('follows the picture quality chosen in the export panel', async () => {
+    const steps = [makeStep(0)];
+    await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false, imageQuality: 'low' }));
+
+    expect(vi.mocked(renderScreenshot).mock.calls[0]![1]).toMatchObject({ maxWidth: 1200, quality: 0.75 });
   });
 
   it('still writes the step when its screenshot fails to render', async () => {
@@ -267,8 +274,16 @@ describe('exportGuideAsPDF screenshots', () => {
     const steps = [makeStep(0)];
     await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false }));
 
-    expect(texts()).toContain('Step number 0');
+    expect(texts()).toContain('export.stepLabel[01]: Step number 0');
     expect(count('addImage')).toBe(0);
+  });
+
+  it('keeps the large step number in the numbered layout', async () => {
+    const steps = [makeStep(0)];
+    await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false, stepLayout: 'numbered' }));
+
+    expect(texts()).toContain('Step number 0');
+    expect(texts()).toContain('01');
   });
 
   it('writes invisible alt text alongside the image', async () => {

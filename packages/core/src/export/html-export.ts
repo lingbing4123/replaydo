@@ -20,6 +20,8 @@ import { actionSteps, calloutAccent, isBlock, stepNumbers, tint, variantLabel } 
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
 import { dominantRatio, resolveViewport } from '@/core/screenshot/geometry';
 import { renderScreenshot } from '@/core/screenshot/render';
+import type { ImageQuality } from './options';
+import { EXPORT_PICTURES } from './picture';
 
 const LOGO_MAX_WIDTH = 148;
 const LOGO_MAX_HEIGHT = 56;
@@ -29,18 +31,21 @@ interface EmbeddedImage {
   b64: string;
 }
 
-const imageCache = new WeakMap<Screenshot, { edits: unknown; image: Promise<EmbeddedImage> }>();
+const imageCache = new WeakMap<Screenshot, { edits: unknown; quality: ImageQuality; image: Promise<EmbeddedImage> }>();
 
-function embedScreenshot(screenshot: Screenshot): Promise<EmbeddedImage> {
+function embedScreenshot(screenshot: Screenshot, quality: ImageQuality): Promise<EmbeddedImage> {
   const cached = imageCache.get(screenshot);
-  if (cached && cached.edits === screenshot.edits) return cached.image;
+  if (cached && cached.edits === screenshot.edits && cached.quality === quality) return cached.image;
 
-  const image = renderScreenshot(screenshot).then(async (rendered) => ({
-    type: rendered.type,
-    b64: await blobToBase64(rendered),
-  }));
+  const limit = EXPORT_PICTURES[quality].html;
+  const image = renderScreenshot(screenshot, { maxWidth: limit.maxWidth, quality: limit.quality }).then(
+    async (rendered) => ({
+      type: rendered.type,
+      b64: await blobToBase64(rendered),
+    }),
+  );
   image.catch(() => imageCache.delete(screenshot));
-  imageCache.set(screenshot, { edits: screenshot.edits, image });
+  imageCache.set(screenshot, { edits: screenshot.edits, quality, image });
   return image;
 }
 
@@ -67,6 +72,49 @@ function blockSection(step: Step): string {
       </section>`;
 }
 
+async function stepSection(
+  step: Step,
+  number: number,
+  screenshot: Screenshot | undefined,
+  layout: { opts: ExportOptions; accent: string; imgWidthPct: number; frameRatio: number | undefined },
+): Promise<string> {
+  const { opts, accent, imgWidthPct, frameRatio } = layout;
+  let imgHtml = '';
+  if (screenshot) {
+    const { type, b64 } = await embedScreenshot(screenshot, opts.imageQuality);
+    const altText = screenshot.edits?.alt || i18n.t('export.stepLabel', [String(number)]);
+    const viewport = resolveViewport(screenshot);
+    const ratio = frameRatio ?? viewport.width / viewport.height;
+    imgHtml = `<div style="width:${imgWidthPct}%;aspect-ratio:${ratio};margin-top:6px;border:1px solid #CBD5E1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="data:${type};base64,${b64}" alt="${escapeHtml(altText)}" style="display:block;max-width:100%;max-height:100%;" /></div>`;
+  }
+
+  const stepNumber = String(number).padStart(2, '0');
+  const ctx = opts.stepUrls ? stepContext(step) : null;
+  const urlHtml = !ctx
+    ? ''
+    : ctx.href
+      ? `<a href="${escapeHtml(ctx.href)}" target="_blank" rel="noopener" style="font-size:14px;font-weight:400;color:${accent};">${escapeHtml(ctx.label)}</a>`
+      : `<span style="font-size:14px;font-weight:400;color:${accent};">${escapeHtml(ctx.label)}</span>`;
+  const urlSuffix = urlHtml ? `<span style="color:#6B7280;font-weight:400;"> &nbsp;·&nbsp; </span>${urlHtml}` : '';
+
+  if (opts.stepLayout === 'simple') {
+    return `
+      <section data-step="${number}" style="margin-bottom:13mm;">
+        <p style="margin:0;font-size:17px;font-weight:700;line-height:1.45;color:#1E1B4B;overflow-wrap:anywhere;">${i18n.t('export.stepLabel', [stepNumber])}: ${titleHtml(step)}${urlSuffix}</p>
+        ${imgHtml}
+      </section>`;
+  }
+
+  return `
+      <section data-step="${number}" style="display:flex;gap:8mm;margin-bottom:13mm;">
+        <div style="flex:0 0 22mm;font-size:34px;font-weight:700;color:${accent};line-height:.9;">${stepNumber}</div>
+        <div style="flex:1;min-width:0;border-top:1px solid #1E1B4B;padding-top:6px;">
+          <p style="margin:0;font-size:17px;font-weight:700;line-height:1.45;color:#1E1B4B;overflow-wrap:anywhere;">${titleHtml(step)}${urlSuffix}</p>
+          ${imgHtml}
+        </div>
+      </section>`;
+}
+
 export async function exportGuideAsHTML(
   guide: Guide,
   steps: Step[],
@@ -88,35 +136,14 @@ export async function exportGuideAsHTML(
       continue;
     }
 
-    const number = numbers.get(step.id) ?? 0;
-    const screenshot = opts.screenshots ? screenshots.get(step.id) : undefined;
-    let imgHtml = '';
-    if (screenshot) {
-      const { type, b64 } = await embedScreenshot(screenshot);
-      const altText = screenshot.edits?.alt || i18n.t('export.stepLabel', [String(number)]);
-      const viewport = resolveViewport(screenshot);
-      const ratio = frameRatio ?? viewport.width / viewport.height;
-      imgHtml = `<div style="width:${imgWidthPct}%;aspect-ratio:${ratio};margin-top:6px;border:1px solid #CBD5E1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="data:${type};base64,${b64}" alt="${escapeHtml(altText)}" style="display:block;max-width:100%;max-height:100%;" /></div>`;
-    }
-
-    const stepNumber = String(number).padStart(2, '0');
-    const ctx = opts.stepUrls ? stepContext(step) : null;
-    const urlHtml = !ctx
-      ? ''
-      : ctx.href
-        ? `<a href="${escapeHtml(ctx.href)}" target="_blank" rel="noopener" style="font-size:14px;font-weight:400;color:${accent};">${escapeHtml(ctx.label)}</a>`
-        : `<span style="font-size:14px;font-weight:400;color:${accent};">${escapeHtml(ctx.label)}</span>`;
-
-    stepSections.push(`
-      <section data-step="${number}" style="display:flex;gap:8mm;margin-bottom:13mm;">
-        <div style="flex:0 0 22mm;font-size:34px;font-weight:700;color:${accent};line-height:.9;">${stepNumber}</div>
-        <div style="flex:1;min-width:0;border-top:1px solid #1E1B4B;padding-top:6px;">
-          <p style="margin:0;font-size:17px;font-weight:700;line-height:1.45;color:#1E1B4B;overflow-wrap:anywhere;">${titleHtml(step)}${
-            urlHtml ? `<span style="color:#6B7280;font-weight:400;"> &nbsp;·&nbsp; </span>${urlHtml}` : ''
-          }</p>
-          ${imgHtml}
-        </div>
-      </section>`);
+    stepSections.push(
+      await stepSection(step, numbers.get(step.id) ?? 0, opts.screenshots ? screenshots.get(step.id) : undefined, {
+        opts,
+        accent,
+        imgWidthPct,
+        frameRatio,
+      }),
+    );
   }
 
   let logoHtml = '';

@@ -1,12 +1,14 @@
 import { i18n } from '@mimik/core/env';
 import { importGuide } from '@mimik/core/guides/service';
 import { logger } from '@mimik/core/logger';
+import { summarizeBundleReplay } from '@mimik/core/transfer/bundle-replay-summary';
 import type { ParsedBundle } from '@mimik/core/transfer/parse';
 import { BundleError } from '@mimik/core/transfer/schema';
 import { AlertTriangle, FileWarning, Loader2, Package } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '../../components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../../components/ui/dialog';
+import { importNotes } from '../lib/import-notes';
 
 interface ImportGuideModalProps {
   file: File | null;
@@ -78,15 +80,8 @@ export function ImportGuideModal({ file, onClose, onImported }: ImportGuideModal
 
   const manifest = bundle?.manifest;
   const stepCount = manifest?.steps.length ?? 0;
-
-  const notes = manifest
-    ? [
-        manifest.redacted.screenshots ? i18n.t('import.noteRedacted') : null,
-        manifest.redacted.inputValues ? i18n.t('import.noteInputs') : null,
-        manifest.redacted.urls === 'path' ? i18n.t('import.noteUrls') : null,
-        manifest.redacted.urls === 'origin' ? i18n.t('import.noteUrlsOrigin') : null,
-      ].filter((note): note is string => note !== null)
-    : [];
+  const replay = manifest ? summarizeBundleReplay(manifest) : null;
+  const notes = manifest && replay ? importNotes(manifest, replay) : [];
 
   return (
     <Dialog open={file !== null} onOpenChange={(open) => !open && onClose()}>

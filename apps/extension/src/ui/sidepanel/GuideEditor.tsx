@@ -36,6 +36,7 @@ export function GuideEditor({ guideId, onBack, onGuideMe }: GuideEditorProps) {
   const [data, setData] = useState<GuideData | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [startFailed, setStartFailed] = useState(false);
 
   const applyGuide = useCallback((result: GuideData) => {
     setData(result);
@@ -137,10 +138,15 @@ export function GuideEditor({ guideId, onBack, onGuideMe }: GuideEditorProps) {
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <button
-                      onClick={async () => {
+                      onClick={() => {
                         if (!replayable) return;
-                        await sendMessage('startGuideMe', { guideId });
-                        onGuideMe?.(guideId);
+                        setStartFailed(false);
+                        void sendMessage('startGuideMe', { guideId })
+                          .then((result) => {
+                            if (result.started) onGuideMe?.(guideId);
+                            else setStartFailed(true);
+                          })
+                          .catch(() => setStartFailed(true));
                       }}
                       aria-disabled={!replayable}
                       aria-label={label}
@@ -170,6 +176,7 @@ export function GuideEditor({ guideId, onBack, onGuideMe }: GuideEditorProps) {
       </div>
 
       <div className="px-4 pt-1 pb-4 flex-1 flex flex-col">
+        {startFailed && <p className="mb-3 text-[12px] text-destructive">{i18n.t('guideme.cannotStart')}</p>}
         {data.steps.length === 0 ? (
           <EmptyGuideState />
         ) : (

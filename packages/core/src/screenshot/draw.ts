@@ -1,10 +1,8 @@
+import { TARGET_STROKE, targetRing } from './target-ring';
 import type { Annotation, ArrowEnd } from './types';
 import { DEFAULT_LINE_HEIGHT, FONT_FAMILIES, LINE_WIDTHS } from './types';
 
 export type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
-
-export const TARGET_STROKE = 3.5;
-export const TARGET_RADIUS = 12;
 
 export function drawRoundedRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
@@ -136,13 +134,15 @@ export function drawAnnotation(ctx: Ctx, a: Annotation, originX: number, originY
       ctx.strokeStyle = a.color;
       ctx.stroke();
       break;
-    case 'target':
+    case 'target': {
+      const ring = targetRing({ x: a.x, y: a.y, width: a.w, height: a.h });
       ctx.strokeStyle = a.color;
       ctx.lineWidth = TARGET_STROKE;
       if (a.border === 'dashed') ctx.setLineDash([8, 5]);
-      drawRoundedRect(ctx, a.x, a.y, a.w, a.h, TARGET_RADIUS);
+      drawRoundedRect(ctx, ring.x, ring.y, ring.width, ring.height, ring.radius);
       ctx.stroke();
       break;
+    }
     case 'arrow': {
       const w = LINE_WIDTHS[a.lineWidth ?? 'ms'];
       ctx.strokeStyle = a.color;

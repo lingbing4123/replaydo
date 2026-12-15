@@ -1,12 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  BLUR_MARGIN,
-  type Ctx,
-  drawAnnotation,
-  drawRoundedRect,
-  TARGET_RADIUS,
-  TARGET_STROKE,
-} from '@/core/screenshot/draw';
+import { BLUR_MARGIN, type Ctx, drawAnnotation, drawRoundedRect } from '@/core/screenshot/draw';
+import { TARGET_RADIUS, TARGET_STROKE } from '@/core/screenshot/target-ring';
 import { type Annotation, DEFAULT_LINE_HEIGHT, FONT_FAMILIES, LINE_WIDTHS } from '@/core/screenshot/types';
 
 interface Call {
