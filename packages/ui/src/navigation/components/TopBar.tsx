@@ -1,10 +1,11 @@
 import { i18n } from '@mimik/core/env';
 import { createSnapshot, duplicateGuide } from '@mimik/core/guides/service';
 import { logger } from '@mimik/core/logger';
-import { Check, Copy, Download, History, ListTree, MessageSquareQuote, Pencil, Search } from 'lucide-react';
+import { Check, Copy, Download, History, ListTree, MessageSquareQuote, Pencil, Search, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../components/ui/button';
+import { Input } from '../../components/ui/input';
 import { ExportPreviewModal } from '../../export/components/ExportPreviewModal';
 import { useWideLayout } from '../../guide/hooks/use-wide-layout';
 import { LibraryTools } from '../../library/components/LibraryTools';
@@ -32,6 +33,8 @@ export function TopBar({ route, guideActions }: TopBarProps) {
   const {
     guideExportData: exportData,
     setSearchOpen,
+    query,
+    setQuery,
     editing,
     setEditing,
     historyOpen,
@@ -47,6 +50,8 @@ export function TopBar({ route, guideActions }: TopBarProps) {
   } = useFullview((s) => ({
     guideExportData: s.guideExportData,
     setSearchOpen: s.setSearchOpen,
+    query: s.query,
+    setQuery: s.setQuery,
     editing: s.editing,
     setEditing: s.setEditing,
     historyOpen: s.historyOpen,
@@ -130,21 +135,54 @@ export function TopBar({ route, guideActions }: TopBarProps) {
             className={`${NAV_CONTROL} ${contentsOpen ? 'bg-secondary' : ''}`}
           />
         )}
-        <Button
-          size="sm"
-          variant="ghost"
-          aria-label={i18n.t('library.searchPlaceholder')}
-          onClick={() => setSearchOpen(true)}
-          className={`${barWidth < COMPACT_SEARCH_PX ? 'w-auto' : 'w-72'} justify-start ${NAV_CONTROL}`}
-        >
-          <Search size={14} className="shrink-0 text-muted-foreground" />
-          {barWidth >= COMPACT_SEARCH_PX && (
-            <span className="flex-1 text-left text-muted-foreground">{i18n.t('library.searchPlaceholder')}</span>
-          )}
-          <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground">
-            {SEARCH_KEY}
-          </span>
-        </Button>
+        {route.page === 'library' ? (
+          <div className={`relative ${barWidth < COMPACT_SEARCH_PX ? 'w-44' : 'w-72'}`}>
+            <Search
+              size={14}
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              id="library-search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={i18n.t('library.searchPlaceholder')}
+              aria-label={i18n.t('library.searchPlaceholder')}
+              className={`h-8 pl-9 ${query ? 'pr-16' : 'pr-12'} ${NAV_CONTROL}`}
+            />
+            {query ? (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label={i18n.t('common.clear')}
+                className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground"
+              >
+                <X size={13} />
+              </button>
+            ) : (
+              barWidth >= COMPACT_SEARCH_PX && (
+                <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground">
+                  {SEARCH_KEY}
+                </span>
+              )
+            )}
+          </div>
+        ) : (
+          <Button
+            size="sm"
+            variant="ghost"
+            aria-label={i18n.t('library.searchPlaceholder')}
+            onClick={() => setSearchOpen(true)}
+            className={`${barWidth < COMPACT_SEARCH_PX ? 'w-auto' : 'w-72'} justify-start ${NAV_CONTROL}`}
+          >
+            <Search size={14} className="shrink-0 text-muted-foreground" />
+            {barWidth >= COMPACT_SEARCH_PX && (
+              <span className="flex-1 text-left text-muted-foreground">{i18n.t('library.searchPlaceholder')}</span>
+            )}
+            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground">
+              {SEARCH_KEY}
+            </span>
+          </Button>
+        )}
 
         <div className="ml-auto flex items-center gap-2">
           {route.page === 'library' && <LibraryTools />}

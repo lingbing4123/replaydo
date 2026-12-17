@@ -62,6 +62,10 @@ export function extractDomain(steps: Step[]): string | null {
   }
 }
 
+export function firstStepUrl(steps: Step[]): string | null {
+  return steps.find((s) => s.url)?.url ?? null;
+}
+
 const LOCALE_MAP: Record<string, string> = {
   en: 'en-US',
   es: 'es',

@@ -1,6 +1,6 @@
 import { i18n } from '@mimik/core/env';
 import { formatDate } from '@mimik/core/export/utils';
-import { Star } from 'lucide-react';
+import { Check, Star } from 'lucide-react';
 import { FaviconImg } from '../../common/components/FaviconImg';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
 import { ScreenshotView } from '../../guide/components/ScreenshotView';
@@ -27,10 +27,13 @@ export function GuideListView({
   onPermanentDelete,
   onDuplicate,
 }: GuideListViewProps) {
-  const { guides, thumbnails, places } = useFullview((s) => ({
+  const { guides, thumbnails, places, selecting, selectedIds, toggleSelected } = useFullview((s) => ({
     guides: s.guides,
     thumbnails: s.thumbnails,
     places: s.places,
+    selecting: s.selecting,
+    selectedIds: s.selectedIds,
+    toggleSelected: s.toggleSelected,
   }));
 
   return (
@@ -38,12 +41,24 @@ export function GuideListView({
       {guides.map((guide) => {
         const thumb = thumbnails.get(guide.id);
         const place = places.get(guide.id);
+        const selected = selectedIds.has(guide.id);
         return (
           <div
             key={guide.id}
-            onClick={() => navigate({ page: 'guide', guideId: guide.id })}
-            className="flex items-center gap-4 px-3 py-2.5 rounded-xl border border-border bg-card cursor-pointer transition-shadow hover:shadow-md"
+            onClick={() => (selecting ? toggleSelected(guide.id) : navigate({ page: 'guide', guideId: guide.id }))}
+            className={`flex items-center gap-4 px-3 py-2.5 rounded-xl border bg-card cursor-pointer transition-shadow hover:shadow-md ${
+              selected ? 'border-accent ring-2 ring-accent/40' : 'border-border'
+            }`}
           >
+            {selecting && (
+              <span
+                className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md border ${
+                  selected ? 'border-accent bg-accent text-white' : 'border-border bg-card/90 text-transparent'
+                }`}
+              >
+                <Check size={13} />
+              </span>
+            )}
             <div className="relative w-32 aspect-video shrink-0 overflow-hidden rounded-md border border-secondary [&_svg]:w-16 [&_svg]:h-auto">
               {thumb ? (
                 <ScreenshotView
@@ -78,31 +93,33 @@ export function GuideListView({
                 </span>
               </p>
             </div>
-            <div className="flex items-center gap-0.5">
-              {category !== 'trash' && (
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button
-                      onClick={(e) => onStar(e, guide.id)}
-                      className="p-1.5 rounded-lg transition-colors text-foreground hover:bg-secondary"
-                    >
-                      <Star size={15} fill={guide.starred ? 'currentColor' : 'none'} />
-                    </button>
-                  </TooltipTrigger>
-                  <TooltipContent>{guide.starred ? i18n.t('common.unstar') : i18n.t('common.star')}</TooltipContent>
-                </Tooltip>
-              )}
-              <CardMenu
-                guideId={guide.id}
-                starred={guide.starred}
-                category={category}
-                onStar={onStar}
-                onTrash={onTrash}
-                onRestore={onRestore}
-                onPermanentDelete={onPermanentDelete}
-                onDuplicate={onDuplicate}
-              />
-            </div>
+            {!selecting && (
+              <div className="flex items-center gap-0.5">
+                {category !== 'trash' && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        onClick={(e) => onStar(e, guide.id)}
+                        className="p-1.5 rounded-lg transition-colors text-foreground hover:bg-secondary"
+                      >
+                        <Star size={15} fill={guide.starred ? 'currentColor' : 'none'} />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent>{guide.starred ? i18n.t('common.unstar') : i18n.t('common.star')}</TooltipContent>
+                  </Tooltip>
+                )}
+                <CardMenu
+                  guideId={guide.id}
+                  starred={guide.starred}
+                  category={category}
+                  onStar={onStar}
+                  onTrash={onTrash}
+                  onRestore={onRestore}
+                  onPermanentDelete={onPermanentDelete}
+                  onDuplicate={onDuplicate}
+                />
+              </div>
+            )}
           </div>
         );
       })}

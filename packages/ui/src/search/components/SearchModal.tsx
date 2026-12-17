@@ -37,6 +37,11 @@ export function SearchModal() {
     const handler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        const inline = document.getElementById('library-search');
+        if (inline instanceof HTMLInputElement) {
+          inline.focus();
+          return;
+        }
         toggleSearch();
       }
     };

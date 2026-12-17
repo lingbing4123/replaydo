@@ -205,4 +205,34 @@ describe('exportGuideAsDOCX step layouts', () => {
     expect(xml).toContain('>02</w:t>');
     expect(xml).not.toContain('export.stepLabel[01]:');
   });
+
+  it('styles the step text as the chosen heading level', async () => {
+    const xml = await readDocumentXml(
+      await exportGuideAsDOCX(makeGuide(), [makeStep()], new Map(), {
+        ...DEFAULT_EXPORT_OPTIONS,
+        cover: false,
+        stepTextStyle: 'h2',
+      }),
+    );
+
+    expect(xml).toContain('w:val="Heading2"');
+    expect(xml).toContain('w:sz w:val="40"');
+  });
+
+  it('puts the first step link on the first line by default and can turn it off', async () => {
+    const withLink = await readDocumentXml(
+      await exportGuideAsDOCX(makeGuide(), [makeStep()], new Map(), { ...DEFAULT_EXPORT_OPTIONS, cover: false }),
+    );
+    expect(withLink).toContain('https://example.com');
+    expect(withLink.indexOf('https://example.com')).toBeLessThan(withLink.indexOf('Click the button'));
+
+    const withoutLink = await readDocumentXml(
+      await exportGuideAsDOCX(makeGuide(), [makeStep()], new Map(), {
+        ...DEFAULT_EXPORT_OPTIONS,
+        cover: false,
+        firstLineLink: false,
+      }),
+    );
+    expect(withoutLink).not.toContain('https://example.com');
+  });
 });

@@ -45,6 +45,8 @@ export function useGuideExport({ active, guide, steps, screenshots, options, voi
     imageScale,
     stepDescriptions,
     stepLayout,
+    stepTextStyle,
+    firstLineLink,
     imageQuality,
   } = options;
   const previewOptions = useMemo<ExportOptions>(
@@ -56,9 +58,21 @@ export function useGuideExport({ active, guide, steps, screenshots, options, voi
       imageScale,
       stepDescriptions,
       stepLayout,
+      stepTextStyle,
+      firstLineLink,
       imageQuality,
     }),
-    [cover, withScreenshots, stepUrls, imageScale, stepDescriptions, stepLayout, imageQuality],
+    [
+      cover,
+      withScreenshots,
+      stepUrls,
+      imageScale,
+      stepDescriptions,
+      stepLayout,
+      stepTextStyle,
+      firstLineLink,
+      imageQuality,
+    ],
   );
 
   useEffect(() => {

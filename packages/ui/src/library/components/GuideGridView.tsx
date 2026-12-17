@@ -1,6 +1,6 @@
 import { i18n } from '@mimik/core/env';
 import { formatDate } from '@mimik/core/export/utils';
-import { Star } from 'lucide-react';
+import { Check, Star } from 'lucide-react';
 import { FaviconImg } from '../../common/components/FaviconImg';
 import { ScreenshotView } from '../../guide/components/ScreenshotView';
 import { navigate } from '../../navigation/lib/navigate';
@@ -30,10 +30,13 @@ export function GuideGridView({
   onPermanentDelete,
   onDuplicate,
 }: GuideGridViewProps) {
-  const { guides, thumbnails, places } = useFullview((s) => ({
+  const { guides, thumbnails, places, selecting, selectedIds, toggleSelected } = useFullview((s) => ({
     guides: s.guides,
     thumbnails: s.thumbnails,
     places: s.places,
+    selecting: s.selecting,
+    selectedIds: s.selectedIds,
+    toggleSelected: s.toggleSelected,
   }));
 
   return (
@@ -41,12 +44,24 @@ export function GuideGridView({
       {guides.map((guide) => {
         const thumb = thumbnails.get(guide.id);
         const place = places.get(guide.id);
+        const selected = selectedIds.has(guide.id);
         return (
           <div
             key={guide.id}
-            onClick={() => navigate({ page: 'guide', guideId: guide.id })}
-            className="group rounded-xl bg-card cursor-pointer hover:shadow-md transition-shadow border border-border relative"
+            onClick={() => (selecting ? toggleSelected(guide.id) : navigate({ page: 'guide', guideId: guide.id }))}
+            className={`group rounded-xl bg-card cursor-pointer hover:shadow-md transition-shadow border relative ${
+              selected ? 'border-accent ring-2 ring-accent/40' : 'border-border'
+            }`}
           >
+            {selecting && (
+              <span
+                className={`absolute left-2 top-2 z-10 flex h-[22px] w-[22px] items-center justify-center rounded-md border ${
+                  selected ? 'border-accent bg-accent text-white' : 'border-border bg-card/90 text-transparent'
+                }`}
+              >
+                <Check size={13} />
+              </span>
+            )}
             <div
               className={`relative overflow-hidden rounded-t-xl border-b border-secondary flex items-center ${thumbHeight === null ? 'aspect-video' : ''}`}
               style={thumbHeight === null ? undefined : { height: thumbHeight }}
@@ -85,16 +100,18 @@ export function GuideGridView({
                 <p className="flex-1 min-w-0 min-h-10 text-sm font-semibold leading-5 text-foreground line-clamp-2">
                   {guide.title}
                 </p>
-                <CardMenu
-                  guideId={guide.id}
-                  starred={guide.starred}
-                  category={category}
-                  onStar={onStar}
-                  onTrash={onTrash}
-                  onRestore={onRestore}
-                  onPermanentDelete={onPermanentDelete}
-                  onDuplicate={onDuplicate}
-                />
+                {!selecting && (
+                  <CardMenu
+                    guideId={guide.id}
+                    starred={guide.starred}
+                    category={category}
+                    onStar={onStar}
+                    onTrash={onTrash}
+                    onRestore={onRestore}
+                    onPermanentDelete={onPermanentDelete}
+                    onDuplicate={onDuplicate}
+                  />
+                )}
               </div>
               <p className="text-xs text-muted-foreground">
                 {guide.stepIds.length !== 1

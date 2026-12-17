@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
 
 import type { Guide } from '@mimik/core/guides/types';
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const guide = { id: 'g1', title: 'Export a budget to PDF', stepIds: ['s1'], starred: false, updatedAt: 1 } as Guide;
+const other = { id: 'g2', title: 'Invite a teammate', stepIds: ['s2'], starred: false, updatedAt: 2 } as Guide;
 
 vi.mock('@mimik/core/guides/service', () => ({
-  getGuides: async () => [guide],
+  getGuides: async () => [guide, other],
   getStarredGuides: async () => [],
   getTrashedGuides: async () => [],
   getFirstScreenshot: async () => null,
@@ -25,7 +26,13 @@ globalThis.ResizeObserver ??= class {
   disconnect() {}
 } as unknown as typeof ResizeObserver;
 
+import { useFullviewStore } from '../../../stores/fullview';
 import { LibraryContent } from '../LibraryContent';
+
+afterEach(() => {
+  useFullviewStore.getState().setSelecting(false);
+  useFullviewStore.getState().setQuery('');
+});
 
 describe('LibraryContent', () => {
   it('shows the guides every time it mounts, not only the first', async () => {
@@ -35,5 +42,27 @@ describe('LibraryContent', () => {
 
     render(<LibraryContent category="all" />);
     expect(await screen.findByText('Export a budget to PDF')).toBeTruthy();
+  });
+
+  it('marks a guide instead of opening it while selecting', async () => {
+    render(<LibraryContent category="all" />);
+    await screen.findByText('Export a budget to PDF');
+    act(() => useFullviewStore.getState().setSelecting(true));
+
+    fireEvent.click(screen.getByText('Export a budget to PDF'));
+
+    expect(useFullviewStore.getState().selectedIds.has('g1')).toBe(true);
+    expect(useFullviewStore.getState().selectedIds.size).toBe(1);
+  });
+
+  it('filters the guides as the query is typed', async () => {
+    render(<LibraryContent category="all" />);
+    await screen.findByText('Export a budget to PDF');
+    expect(screen.getByText('Invite a teammate')).toBeTruthy();
+
+    act(() => useFullviewStore.getState().setQuery('budget'));
+
+    await waitFor(() => expect(screen.queryByText('Invite a teammate')).toBeNull());
+    expect(screen.getByText('Export a budget to PDF')).toBeTruthy();
   });
 });

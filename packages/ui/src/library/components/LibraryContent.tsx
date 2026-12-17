@@ -14,13 +14,14 @@ import {
 } from '@mimik/core/guides/service';
 import type { Guide } from '@mimik/core/guides/types';
 import { logger } from '@mimik/core/logger';
-import { ChevronLeft, ChevronRight, Trash2, Upload } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, Loader2, Trash2, Upload, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ConfirmDialog } from '../../common/components/ConfirmDialog';
 import { navigate } from '../../navigation/lib/navigate';
 import { useFullview } from '../../stores/use-fullview';
 import { usePageFit } from '../hooks/use-page-fit';
-import { bundleFrom } from '../lib/bundle-from';
+import { bundlesFrom } from '../lib/bundles-from';
+import { exportSelectedGuides } from '../lib/export-selected-guides';
 import { loadCardData } from '../lib/load-card-data';
 import { sortGuides } from '../lib/sort-guides';
 import type { LibraryCategory } from '../types';
@@ -56,9 +57,15 @@ export function LibraryContent({ category }: LibraryContentProps) {
     page,
     pageKey,
     setPage,
-    importFile,
-    setImportFile,
+    pageSize,
+    query,
+    importFiles,
+    setImportFiles,
     setCounts,
+    selecting,
+    setSelecting,
+    selectedIds,
+    setSelectedIds,
   } = useFullview((s) => ({
     setGuides: s.setGuides,
     updateGuide: s.updateGuide,
@@ -71,21 +78,29 @@ export function LibraryContent({ category }: LibraryContentProps) {
     page: s.page,
     pageKey: s.pageKey,
     setPage: s.setPage,
-    importFile: s.importFile,
-    setImportFile: s.setImportFile,
+    pageSize: s.pageSize,
+    query: s.query,
+    importFiles: s.importFiles,
+    setImportFiles: s.setImportFiles,
     setCounts: s.setCounts,
+    selecting: s.selecting,
+    setSelecting: s.setSelecting,
+    selectedIds: s.selectedIds,
+    setSelectedIds: s.setSelectedIds,
   }));
 
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
   const [confirmEmpty, setConfirmEmpty] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [duplicateFailed, setDuplicateFailed] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportFailed, setExportFailed] = useState(false);
   const dragDepth = useRef(0);
 
   const allGuidesRef = useRef<Guide[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
-  const { columns, pageSize, thumbHeight } = usePageFit(rootRef, display);
-  const key = `${category}:${sort}`;
+  const { columns, thumbHeight } = usePageFit(rootRef, display);
+  const key = `${category}:${sort}:${query.trim().toLowerCase()}`;
   const shownRef = useRef({ page, pageKey });
   shownRef.current = { page, pageKey };
 
@@ -98,14 +113,10 @@ export function LibraryContent({ category }: LibraryContentProps) {
     const [all, starred, trashed] = await Promise.all([getGuides(), getStarredGuides(), getTrashedGuides()]);
     setCounts({ all: all.length, starred: starred.length, trash: trashed.length });
 
-    const current =
-      category === 'starred'
-        ? starred
-        : category === 'trash'
-          ? trashed
-          : category === 'recent'
-            ? all.slice(0, RECENT_LIMIT)
-            : all;
+    const source = category === 'starred' ? starred : category === 'trash' ? trashed : all;
+    const needle = query.trim().toLowerCase();
+    const matched = needle ? source.filter((guide) => guide.title.toLowerCase().includes(needle)) : source;
+    const current = category === 'recent' ? matched.slice(0, RECENT_LIMIT) : matched;
     allGuidesRef.current = current;
     setTotal(current.length);
 
@@ -118,7 +129,7 @@ export function LibraryContent({ category }: LibraryContentProps) {
     const cards = await loadCardData(paged);
     setThumbnails(cards.thumbnails);
     setPlaces(cards.places);
-  }, [category, sort, key, pageSize, setTotal, setPage, setCounts, setGuides, setThumbnails, setPlaces]);
+  }, [category, sort, key, pageSize, query, setTotal, setPage, setCounts, setGuides, setThumbnails, setPlaces]);
 
   useEffect(() => {
     loadGuides();
@@ -214,7 +225,34 @@ export function LibraryContent({ category }: LibraryContentProps) {
     e.preventDefault();
     dragDepth.current = 0;
     setDragging(false);
-    setImportFile(bundleFrom(e.dataTransfer.files));
+    const files = bundlesFrom(e.dataTransfer.files);
+    if (files.length > 0) setImportFiles(files);
+  };
+
+  useEffect(() => {
+    void category;
+    setSelecting(false);
+  }, [category, setSelecting]);
+
+  const allSelected =
+    allGuidesRef.current.length > 0 && allGuidesRef.current.every((guide) => selectedIds.has(guide.id));
+
+  const toggleAll = () => {
+    const ids = allGuidesRef.current.map((g) => g.id);
+    setSelectedIds(allSelected ? new Set() : new Set(ids));
+  };
+
+  const exportSelection = async () => {
+    setExportFailed(false);
+    setExporting(true);
+    try {
+      await exportSelectedGuides([...selectedIds]);
+    } catch (err) {
+      logger.error(' Exporting the selected guides failed', err);
+      setExportFailed(true);
+    } finally {
+      setExporting(false);
+    }
   };
 
   const showPagination = total !== null && total > pageSize;
@@ -243,6 +281,40 @@ export function LibraryContent({ category }: LibraryContentProps) {
           {i18n.t('library.duplicateFailed')}
         </p>
       )}
+      {selecting && total !== null && total > 0 && (
+        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card px-3 py-2">
+          <span className="text-[12px] font-semibold text-foreground">
+            {i18n.t('editor.selectedCount', [String(selectedIds.size)])}
+          </span>
+          <button
+            type="button"
+            onClick={toggleAll}
+            className="text-[12px] font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            {allSelected ? i18n.t('editor.deselect') : i18n.t('library.selectAll')}
+          </button>
+          <div className="ml-auto flex items-center gap-2">
+            {exportFailed && <span className="text-[11.5px] text-destructive">{i18n.t('library.exportFailed')}</span>}
+            <button
+              type="button"
+              disabled={selectedIds.size === 0 || exporting}
+              onClick={() => void exportSelection()}
+              className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-[12px] font-semibold text-muted-foreground transition-colors hover:border-violet hover:text-purple disabled:opacity-40 disabled:pointer-events-none"
+            >
+              {exporting ? <Loader2 size={13} className="animate-spin" /> : <Download size={13} />}
+              {i18n.t('library.exportSelected')}
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelecting(false)}
+              className="flex items-center justify-center w-7 h-7 rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+              aria-label={i18n.t('common.cancel')}
+            >
+              <X size={14} />
+            </button>
+          </div>
+        </div>
+      )}
       {category === 'trash' && total !== null && total > 0 && (
         <div className="mb-3 flex justify-end">
           <button
@@ -257,6 +329,10 @@ export function LibraryContent({ category }: LibraryContentProps) {
       )}
       {total === null ? (
         <p className="text-sm py-12 text-center text-purple">{i18n.t('common.loading')}</p>
+      ) : total === 0 && query.trim() ? (
+        <div className="py-12 text-center">
+          <p className="text-sm text-purple">{i18n.t('library.noMatchingGuides')}</p>
+        </div>
       ) : total === 0 ? (
         <div className="text-center py-20 flex flex-col items-center">
           <EmptyMascot category={category} />
@@ -321,11 +397,12 @@ export function LibraryContent({ category }: LibraryContentProps) {
         onCancel={() => setConfirmEmpty(false)}
       />
       <ImportGuideModal
-        file={importFile}
-        onClose={() => setImportFile(null)}
-        onImported={(guideId) => {
-          setImportFile(null);
-          navigate({ page: 'guide', guideId });
+        files={importFiles}
+        onClose={() => setImportFiles([])}
+        onImported={(guideIds) => {
+          setImportFiles([]);
+          const [first] = guideIds;
+          if (first) navigate({ page: 'guide', guideId: first });
         }}
       />
     </div>

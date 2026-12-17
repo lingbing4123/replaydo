@@ -16,6 +16,7 @@ common:
   skip: Pular
   export: Exportar
   close: Fechar
+  clear: Limpar
   undo: Desfazer
   star: Favoritar
   unstar: "Remover dos favoritos"
@@ -57,6 +58,12 @@ library:
   searchPlaceholder: Buscar guias…
   recent: "Recentes"
   sortLabel: "Ordenar guias"
+  select: Selecionar
+  selectAll: Selecionar tudo
+  exportSelected: Exportar selecionados
+  exportFailed: Não foi possível exportar os guias selecionados
+  perPage: "Por página: $1"
+  bundleArchiveName: guias kikimo
   emptyTrash: "Esvaziar lixeira"
   emptyTrashHeading: "Esvaziar a lixeira?"
   emptyTrashMessage: "Os $1 guias da lixeira serão excluídos para sempre. Não dá para desfazer."
@@ -612,6 +619,14 @@ exportPreview:
   stepLayoutHint: "Simples lista cada passo como \"Passo 01: descrição\" acima da imagem. Numerado mantém o design original com os números grandes."
   layout_simple: "Simples"
   layout_numbered: "Numerado"
+  stepTextStyle: "Estilo do texto dos passos"
+  stepTextStyleHint: "Escolha como o texto de cada passo é estilizado no documento exportado."
+  textStyle_normal: "Texto normal"
+  textStyle_h1: "Título 1"
+  textStyle_h2: "Título 2"
+  textStyle_h3: "Título 3"
+  textStyle_h4: "Título 4"
+  textStyle_h5: "Título 5"
   voiceover: "Narração"
   voiceoverHint: "Lê cada passo em voz alta. Cada passo fica na tela até a voz terminar."
   audio: "Áudio"
@@ -645,6 +660,8 @@ exportPreview:
   screenshotsHint: "Desative para um documento compacto só de texto"
   stepUrls: "Links dos passos"
   stepUrlsHint: "Mostrar o endereço da página em que cada passo aconteceu"
+  firstLineLink: "Link na primeira linha"
+  firstLineLinkHint: "Coloca o link do primeiro passo na primeira linha, acima do título"
   imageScale: "Tamanho da captura"
   scale_small: "Pequeno"
   scale_medium: "Médio"
@@ -892,9 +909,11 @@ import:
   title: "Importar guia"
   dialogDescription: "Revise um arquivo de guia antes de adicioná-lo à sua biblioteca"
   button: "Importar"
-  dropHere: "Solte um arquivo .mimik para importar"
+  dropHere: "Solte arquivos .mimik ou .zip para importar"
   reading: "Lendo o arquivo"
   confirm: "Adicionar à biblioteca"
+  confirmMany: Adicionar $1 guias à biblioteca
+  someFailed: $1 arquivo(s) não puderam ser lidos
   cancel: "Cancelar"
   guideMeHint: "Gravado em $1. O \"Me guie\" só reproduz nesse site."
   noteRedacted: "As áreas desfocadas foram removidas pelo autor e não podem ser recuperadas."

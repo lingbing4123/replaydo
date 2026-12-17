@@ -1,5 +1,13 @@
-import { ConfirmDialog, FaviconImg, formatRelativeTime, Tooltip, TooltipContent, TooltipTrigger } from '@mimik/ui';
-import { LayoutDashboard, Play, Star, Trash2 } from 'lucide-react';
+import {
+  ConfirmDialog,
+  exportSelectedGuides,
+  FaviconImg,
+  formatRelativeTime,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@mimik/ui';
+import { Check, Download, LayoutDashboard, ListChecks, Loader2, Play, Star, Trash2, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { i18n } from '#imports';
 import {
@@ -11,6 +19,7 @@ import {
   toggleStar,
 } from '@/core/guides/service';
 import type { Guide } from '@/core/guides/types';
+import { logger } from '@/core/logger';
 import { openDashboard } from './lib/open-dashboard';
 import { ReplayParametersDialog } from './ReplayParametersDialog';
 
@@ -32,6 +41,10 @@ export function LibraryView({ onOpen, searchQuery = '', sort = 'recent', onAutoR
   const [loading, setLoading] = useState(true);
   const [confirmTrashId, setConfirmTrashId] = useState<string | null>(null);
   const [replayGuideId, setReplayGuideId] = useState<string | null>(null);
+  const [selecting, setSelecting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [exporting, setExporting] = useState(false);
+  const [exportFailed, setExportFailed] = useState(false);
 
   const loadGuides = useCallback(async () => {
     setLoading(true);
@@ -85,6 +98,37 @@ export function LibraryView({ onOpen, searchQuery = '', sort = 'recent', onAutoR
   const filtered = (
     searchQuery ? guides.filter((g) => g.title.toLowerCase().includes(searchQuery.toLowerCase())) : guides
   ).sort((a, b) => (sort === 'alpha' ? a.title.localeCompare(b.title) : b.updatedAt - a.updatedAt));
+
+  const toggleSelecting = () => {
+    setSelecting((value) => !value);
+    setSelectedIds(new Set());
+    setExportFailed(false);
+  };
+
+  const toggleSelected = (guideId: string) =>
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      if (next.has(guideId)) next.delete(guideId);
+      else next.add(guideId);
+      return next;
+    });
+
+  const allSelected = filtered.length > 0 && filtered.every((guide) => selectedIds.has(guide.id));
+
+  const toggleAll = () => setSelectedIds(allSelected ? new Set() : new Set(filtered.map((guide) => guide.id)));
+
+  const exportSelection = async () => {
+    setExportFailed(false);
+    setExporting(true);
+    try {
+      await exportSelectedGuides([...selectedIds]);
+    } catch (err) {
+      logger.error(' Exporting the selected guides failed', err);
+      setExportFailed(true);
+    } finally {
+      setExporting(false);
+    }
+  };
 
   if (loading) {
     return <p className="text-sm py-4 text-purple">{i18n.t('common.loading')}</p>;
@@ -154,14 +198,70 @@ export function LibraryView({ onOpen, searchQuery = '', sort = 'recent', onAutoR
 
   return (
     <div className="flex flex-col gap-2 px-1 pb-4">
+      <div className="flex items-center gap-2 px-1">
+        <button
+          type="button"
+          onClick={toggleSelecting}
+          className={`flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors ${
+            selecting ? 'text-foreground' : 'text-purple hover:text-foreground'
+          }`}
+        >
+          <ListChecks size={13} />
+          {selecting ? i18n.t('common.cancel') : i18n.t('library.select')}
+        </button>
+        {selecting && (
+          <div className="ml-auto flex items-center gap-2">
+            <span className="text-[11px] font-medium text-muted-foreground">
+              {i18n.t('editor.selectedCount', [String(selectedIds.size)])}
+            </span>
+            <button
+              type="button"
+              onClick={toggleAll}
+              className="text-[11px] font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {allSelected ? i18n.t('editor.deselect') : i18n.t('library.selectAll')}
+            </button>
+            {exportFailed && <span className="text-[10.5px] text-destructive">{i18n.t('library.exportFailed')}</span>}
+            <button
+              type="button"
+              disabled={selectedIds.size === 0 || exporting}
+              onClick={() => void exportSelection()}
+              className="flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-[11px] font-semibold text-muted-foreground transition-colors hover:border-violet hover:text-purple disabled:opacity-40 disabled:pointer-events-none"
+            >
+              {exporting ? <Loader2 size={12} className="animate-spin" /> : <Download size={12} />}
+              {i18n.t('library.exportSelected')}
+            </button>
+            <button
+              type="button"
+              onClick={toggleSelecting}
+              aria-label={i18n.t('common.cancel')}
+              className="p-1 rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+            >
+              <X size={13} />
+            </button>
+          </div>
+        )}
+      </div>
       {filtered.map((guide) => {
         const isEmpty = guide.stepIds.length === 0;
+        const selected = selectedIds.has(guide.id);
         return (
           <div
             key={guide.id}
-            className="flex items-start gap-3 px-3.5 py-2.5 rounded-xl cursor-pointer group transition-all bg-card border border-border hover:border-violet hover:shadow-sm"
-            onClick={() => onOpen(guide.id)}
+            className={`flex items-start gap-3 px-3.5 py-2.5 rounded-xl cursor-pointer group transition-all bg-card border hover:shadow-sm ${
+              selected ? 'border-accent ring-2 ring-accent/40' : 'border-border hover:border-violet'
+            }`}
+            onClick={() => (selecting ? toggleSelected(guide.id) : onOpen(guide.id))}
           >
+            {selecting && (
+              <span
+                className={`mt-1 flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-md border ${
+                  selected ? 'border-accent bg-accent text-white' : 'border-border text-transparent'
+                }`}
+              >
+                <Check size={12} />
+              </span>
+            )}
             <div className="w-7 h-7 mt-0.5 rounded-full flex items-center justify-center shrink-0 overflow-hidden">
               <FaviconImg domain={guide.domain} size={20} />
             </div>
@@ -187,51 +287,53 @@ export function LibraryView({ onOpen, searchQuery = '', sort = 'recent', onAutoR
               </div>
             </div>
 
-            <div className="flex items-center gap-0.5 shrink-0">
-              {onAutoReplay && !isEmpty && (
+            {!selecting && (
+              <div className="flex items-center gap-0.5 shrink-0">
+                {onAutoReplay && !isEmpty && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setReplayGuideId(guide.id);
+                        }}
+                        aria-label={i18n.t('replay.auto')}
+                        className="p-1.5 rounded-lg transition-all text-border hover:text-accent"
+                      >
+                        <Play size={13} />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent>{i18n.t('replay.auto')}</TooltipContent>
+                  </Tooltip>
+                )}
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      onClick={(e) => handleStar(e, guide.id)}
+                      className={`p-1.5 rounded-lg transition-all hover:text-foreground ${guide.starred ? 'text-foreground' : 'text-border'}`}
+                    >
+                      <Star size={13} fill={guide.starred ? 'currentColor' : 'none'} />
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent>{guide.starred ? i18n.t('common.unstar') : i18n.t('common.star')}</TooltipContent>
+                </Tooltip>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        setReplayGuideId(guide.id);
+                        setConfirmTrashId(guide.id);
                       }}
-                      aria-label={i18n.t('replay.auto')}
-                      className="p-1.5 rounded-lg transition-all text-border hover:text-accent"
+                      aria-label={i18n.t('library.moveToTrash')}
+                      className="p-1.5 rounded-lg transition-all text-border hover:text-destructive"
                     >
-                      <Play size={13} />
+                      <Trash2 size={13} />
                     </button>
                   </TooltipTrigger>
-                  <TooltipContent>{i18n.t('replay.auto')}</TooltipContent>
+                  <TooltipContent>{i18n.t('library.moveToTrash')}</TooltipContent>
                 </Tooltip>
-              )}
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={(e) => handleStar(e, guide.id)}
-                    className={`p-1.5 rounded-lg transition-all hover:text-foreground ${guide.starred ? 'text-foreground' : 'text-border'}`}
-                  >
-                    <Star size={13} fill={guide.starred ? 'currentColor' : 'none'} />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>{guide.starred ? i18n.t('common.unstar') : i18n.t('common.star')}</TooltipContent>
-              </Tooltip>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setConfirmTrashId(guide.id);
-                    }}
-                    aria-label={i18n.t('library.moveToTrash')}
-                    className="p-1.5 rounded-lg transition-all text-border hover:text-destructive"
-                  >
-                    <Trash2 size={13} />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>{i18n.t('library.moveToTrash')}</TooltipContent>
-              </Tooltip>
-            </div>
+              </div>
+            )}
           </div>
         );
       })}

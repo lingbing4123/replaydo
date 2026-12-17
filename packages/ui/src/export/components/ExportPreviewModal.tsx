@@ -23,6 +23,7 @@ import { useVideoPreview } from '../hooks/use-video-preview';
 import { useVoiceoverReady } from '../hooks/use-voiceover-ready';
 import { ImageQualitySection } from './ImageQualitySection';
 import { StepLayoutSection } from './StepLayoutSection';
+import { StepTextStyleSection } from './StepTextStyleSection';
 import { VideoLoader } from './VideoLoader';
 
 const VideoStepPlayer = lazy(() => import('./VideoStepPlayer').then((m) => ({ default: m.VideoStepPlayer })));
@@ -72,6 +73,11 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
     { key: 'cover', label: i18n.t('exportPreview.cover'), hint: i18n.t('exportPreview.coverHint') },
     { key: 'screenshots', label: i18n.t('exportPreview.screenshots'), hint: i18n.t('exportPreview.screenshotsHint') },
     { key: 'stepUrls', label: i18n.t('exportPreview.stepUrls'), hint: i18n.t('exportPreview.stepUrlsHint') },
+    {
+      key: 'firstLineLink',
+      label: i18n.t('exportPreview.firstLineLink'),
+      hint: i18n.t('exportPreview.firstLineLinkHint'),
+    },
     {
       key: 'stepDescriptions',
       label: i18n.t('exportPreview.stepDescriptions'),
@@ -129,6 +135,11 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
             </div>
 
             <StepLayoutSection value={options.stepLayout} onChange={(stepLayout) => update({ stepLayout })} />
+
+            <StepTextStyleSection
+              value={options.stepTextStyle}
+              onChange={(stepTextStyle) => update({ stepTextStyle })}
+            />
 
             <ImageQualitySection value={options.imageQuality} onChange={(imageQuality) => update({ imageQuality })} />
 

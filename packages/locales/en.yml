@@ -16,6 +16,7 @@ common:
   skip: Skip
   export: Export
   close: Close
+  clear: Clear
   undo: Undo
   star: Star
   unstar: Unstar
@@ -57,6 +58,12 @@ library:
   searchPlaceholder: Search guides…
   recent: "Recent"
   sortLabel: "Sort guides"
+  select: Select
+  selectAll: Select all
+  exportSelected: Export selected
+  exportFailed: "Couldn't export the selected guides"
+  perPage: "Per page: $1"
+  bundleArchiveName: kikimo guides
   emptyTrash: "Empty trash"
   emptyTrashHeading: "Empty the trash?"
   emptyTrashMessage: "Delete all $1 guides in the trash for good. This can't be undone."
@@ -612,6 +619,14 @@ exportPreview:
   stepLayoutHint: "Simple lists each step as \"Step 01: description\" above its image. Numbered keeps the original design with the large step numbers."
   layout_simple: "Simple"
   layout_numbered: "Numbered"
+  stepTextStyle: "Step text style"
+  stepTextStyleHint: "Choose how each step's text is styled in the exported document."
+  textStyle_normal: "Normal"
+  textStyle_h1: "Heading 1"
+  textStyle_h2: "Heading 2"
+  textStyle_h3: "Heading 3"
+  textStyle_h4: "Heading 4"
+  textStyle_h5: "Heading 5"
   voiceover: "Voice-over"
   voiceoverHint: "Read each step aloud. Steps are held until the voice finishes."
   audio: "Audio"
@@ -645,6 +660,8 @@ exportPreview:
   screenshotsHint: "Turn off for a compact text-only document"
   stepUrls: "Step links"
   stepUrlsHint: "Show the page address each step happened on"
+  firstLineLink: "First-line link"
+  firstLineLinkHint: "Put the first step's link on the first line, above the title"
   imageScale: "Screenshot size"
   scale_small: "Small"
   scale_medium: "Medium"
@@ -892,9 +909,11 @@ import:
   title: "Import guide"
   dialogDescription: "Review a guide file before adding it to your library"
   button: "Import"
-  dropHere: "Drop a .mimik file to import"
+  dropHere: "Drop .mimik or .zip files to import"
   reading: "Reading the file"
   confirm: "Add to library"
+  confirmMany: Add $1 guides to library
+  someFailed: $1 file(s) could not be read
   cancel: "Cancel"
   guideMeHint: "Recorded on $1. Guide Me only replays on that site."
   noteRedacted: "Blurred areas were removed by the author and can't be restored."

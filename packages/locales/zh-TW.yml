@@ -16,6 +16,7 @@ common:
   skip: "略過"
   export: "匯出"
   close: "關閉"
+  clear: 清除
   undo: "復原"
   star: "加上星號"
   unstar: "移除星號"
@@ -57,6 +58,12 @@ library:
   searchPlaceholder: "搜尋指南…"
   recent: "最近使用"
   sortLabel: "排序"
+  select: 選擇
+  selectAll: 全選
+  exportSelected: 匯出所選
+  exportFailed: 無法匯出所選指南
+  perPage: 每頁：$1
+  bundleArchiveName: kikimo 指南
   emptyTrash: "清空回收站"
   emptyTrashHeading: "清空回收站？"
   emptyTrashMessage: "回收站裡的 $1 個指南將被永久刪除，無法復原。"
@@ -612,6 +619,14 @@ exportPreview:
   stepLayoutHint: "簡潔模式把每步匯出為「步驟 01：描述」加圖片。編號模式保留原本的大號步驟編號設計。"
   layout_simple: "簡潔"
   layout_numbered: "編號"
+  stepTextStyle: "步驟文字樣式"
+  stepTextStyleHint: "選擇匯出文件中每步文字的樣式。"
+  textStyle_normal: "一般文字"
+  textStyle_h1: "一級標題"
+  textStyle_h2: "二級標題"
+  textStyle_h3: "三級標題"
+  textStyle_h4: "四級標題"
+  textStyle_h5: "五級標題"
   voiceover: "配音"
   voiceoverHint: "朗讀每個步驟。步驟畫面會停留到語音結束。"
   audio: "音訊"
@@ -645,6 +660,8 @@ exportPreview:
   screenshotsHint: "關閉即可產生精簡的純文字文件"
   stepUrls: "步驟連結"
   stepUrlsHint: "顯示每個步驟所在的頁面網址"
+  firstLineLink: "首行連結"
+  firstLineLinkHint: "在標題之前的第一行填入第一個步驟的連結"
   imageScale: "螢幕截圖大小"
   scale_small: "小"
   scale_medium: "中"
@@ -892,9 +909,11 @@ import:
   title: "匯入指南"
   dialogDescription: "將指南檔案加入指南庫前，先檢查內容"
   button: "匯入"
-  dropHere: "拖放 .mimik 檔案以匯入"
+  dropHere: "拖入 .mimik 或 .zip 檔案即可匯入"
   reading: "正在讀取檔案"
   confirm: "加入指南庫"
+  confirmMany: 將 $1 份指南加入資料庫
+  someFailed: 有 $1 個檔案無法讀取
   cancel: "取消"
   guideMeHint: "錄製於 $1。「引導我」只會在該網站上重播。"
   noteRedacted: "模糊的區域已被作者移除，無法還原。"

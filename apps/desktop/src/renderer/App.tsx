@@ -33,7 +33,7 @@ export function App() {
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
   const [permissionsOpen, setPermissionsOpen] = useState(false);
   const [version, setVersion] = useState('');
-  const setImportFile = useFullview((s) => s.setImportFile);
+  const setImportFiles = useFullview((s) => s.setImportFiles);
 
   useEffect(() => {
     const take = () =>
@@ -42,11 +42,11 @@ export function App() {
         setSettingsOpen(false);
         setSheet(null);
         navigate({ page: 'library', category: 'all' });
-        setImportFile(new File([new Uint8Array(opened.bytes)], opened.name));
+        setImportFiles([new File([new Uint8Array(opened.bytes)], opened.name)]);
       });
     take();
     window.mimik.openedFile.onOpen(take);
-  }, [setImportFile]);
+  }, [setImportFiles]);
 
   useEffect(() => {
     void window.mimik.version().then(setVersion);

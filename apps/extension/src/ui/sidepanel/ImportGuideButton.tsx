@@ -1,14 +1,14 @@
 import { BUNDLE_EXTENSION } from '@mimik/core/transfer/schema';
-import { bundleFrom } from '@mimik/ui';
+import { bundlesFrom } from '@mimik/ui';
 import { Upload } from 'lucide-react';
 import { useRef } from 'react';
 import { i18n } from '#imports';
 
 interface ImportGuideButtonProps {
-  onFile: (file: File) => void;
+  onFiles: (files: File[]) => void;
 }
 
-export function ImportGuideButton({ onFile }: ImportGuideButtonProps) {
+export function ImportGuideButton({ onFiles }: ImportGuideButtonProps) {
   const input = useRef<HTMLInputElement>(null);
 
   return (
@@ -16,13 +16,14 @@ export function ImportGuideButton({ onFile }: ImportGuideButtonProps) {
       <input
         ref={input}
         type="file"
-        accept={`.${BUNDLE_EXTENSION}`}
+        multiple
+        accept={`.${BUNDLE_EXTENSION},.zip`}
         className="hidden"
         data-testid="import-file"
         onChange={(event) => {
-          const file = bundleFrom(event.target.files);
+          const files = bundlesFrom(event.target.files);
           event.target.value = '';
-          if (file) onFile(file);
+          if (files.length > 0) onFiles(files);
         }}
       />
       <button

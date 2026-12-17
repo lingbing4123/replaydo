@@ -16,6 +16,7 @@ common:
   skip: "スキップ"
   export: "エクスポート"
   close: "閉じる"
+  clear: クリア
   undo: "元に戻す"
   star: "スターを付ける"
   unstar: "スターを外す"
@@ -57,6 +58,12 @@ library:
   searchPlaceholder: "ガイドを検索…"
   recent: "最近使用"
   sortLabel: "並び替え"
+  select: 選択
+  selectAll: すべて選択
+  exportSelected: 選択したガイドをエクスポート
+  exportFailed: 選択したガイドをエクスポートできませんでした
+  perPage: "1ページあたり: $1"
+  bundleArchiveName: kikimo ガイド
   emptyTrash: "ゴミ箱を空にする"
   emptyTrashHeading: "ゴミ箱を空にしますか？"
   emptyTrashMessage: "ゴミ箱にある$1件のガイドが完全に削除されます。元に戻せません。"
@@ -612,6 +619,14 @@ exportPreview:
   stepLayoutHint: "シンプルは各ステップを「ステップ 01: 説明」＋画像として出力します。番号付きは大きな番号を使う従来のデザインです。"
   layout_simple: "シンプル"
   layout_numbered: "番号付き"
+  stepTextStyle: "ステップの文字スタイル"
+  stepTextStyleHint: "エクスポート文書で各ステップの文字に使うスタイルを選びます。"
+  textStyle_normal: "通常テキスト"
+  textStyle_h1: "見出し 1"
+  textStyle_h2: "見出し 2"
+  textStyle_h3: "見出し 3"
+  textStyle_h4: "見出し 4"
+  textStyle_h5: "見出し 5"
   voiceover: "音声ナレーション"
   voiceoverHint: "各ステップを読み上げます。読み上げが終わるまで、次のステップに進みません。"
   audio: "音声"
@@ -645,6 +660,8 @@ exportPreview:
   screenshotsHint: "オフにすると、テキストのみのコンパクトなドキュメントになります。"
   stepUrls: "ステップのリンク"
   stepUrlsHint: "各ステップを行ったページのアドレスを表示"
+  firstLineLink: "先頭行のリンク"
+  firstLineLinkHint: "タイトルの前の先頭行に最初のステップのリンクを入れます"
   imageScale: "スクリーンショットのサイズ"
   scale_small: "小"
   scale_medium: "中"
@@ -892,9 +909,11 @@ import:
   title: "ガイドをインポート"
   dialogDescription: "ライブラリに追加する前にガイドファイルを確認"
   button: "インポート"
-  dropHere: ".mimikファイルをドロップしてインポート"
+  dropHere: ".mimik または .zip ファイルをドロップしてインポート"
   reading: "ファイルを読み込み中"
   confirm: "ライブラリに追加"
+  confirmMany: ガイド $1 件をライブラリに追加
+  someFailed: $1 件のファイルを読み込めませんでした
   cancel: "キャンセル"
   guideMeHint: "$1で記録されました。ガイドモードはそのサイトでのみ再生できます。"
   noteRedacted: "ぼかした部分は作成者によって削除されており、復元できません。"

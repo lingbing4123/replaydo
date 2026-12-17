@@ -1,7 +1,7 @@
 import { jsPDF } from 'jspdf';
 import { i18n } from '@/core/env';
 import { fitLogo, loadBranding } from '@/core/export/branding';
-import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions } from '@/core/export/options';
+import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions, type StepTextStyle } from '@/core/export/options';
 import { CONTENT_BOTTOM_MM, HEAD_BAND_MM, PAGE_MARGIN_MM, STEP_TOP_MM } from '@/core/export/page';
 import { measurer, needsRaster, rasterize, wrap } from '@/core/export/pdf-text';
 import {
@@ -9,6 +9,7 @@ import {
   clampLines,
   containFit,
   extractDomain,
+  firstStepUrl,
   fitImage,
   formatDate,
   LEAD_FONT_PX,
@@ -71,6 +72,14 @@ const CALLOUT_PAD_X = 5;
 const CALLOUT_PAD_Y = 4;
 const CALLOUT_BAR_W = 2;
 const CALLOUT_RADIUS = 2;
+
+const STEP_HEADING_SIZES: Record<Exclude<StepTextStyle, 'normal'>, number> = {
+  h1: 24,
+  h2: 20,
+  h3: 16,
+  h4: 14,
+  h5: 12,
+};
 
 const INK: [number, number, number] = [30, 27, 75];
 const MUTED: [number, number, number] = [107, 114, 128];
@@ -198,18 +207,31 @@ export async function exportGuideAsPDF(
   const headRight = headLogo ? RIGHT - headLogo.width - 4 : RIGHT;
   const imgWidth = TEXT_COL * IMAGE_SCALE_FACTORS[opts.imageScale];
   const frameRatio = dominantRatio(screenshots);
+  const firstLink = opts.firstLineLink ? firstStepUrl(steps) : null;
+  const drawFirstLink = (y: number): number => {
+    if (!firstLink) return y;
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(...accent);
+    const linkLines = splitFor(doc, firstLink, CONTENT_W, 9, false);
+    linkLines.forEach((line, i) => {
+      doc.textWithLink(line, MARGIN, y + 4 + i * 4.5, { url: firstLink });
+    });
+    return y + 4 + linkLines.length * 4.5;
+  };
   if (opts.cover) {
+    const top = drawFirstLink(MARGIN);
     doc.setFontSize(8);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(...MUTED);
-    doc.text(i18n.t('export.guideLabel'), MARGIN, MARGIN + 4, { charSpace: 0.6 });
+    doc.text(i18n.t('export.guideLabel'), MARGIN, top + 4, { charSpace: 0.6 });
 
     doc.setFontSize(30);
     doc.setTextColor(...INK);
     const titleLines = clampLines(splitFor(doc, guide.title, CONTENT_W * 0.82, 30, true), MAX_TITLE_LINES);
-    writeLines(doc, titleLines, MARGIN, MARGIN + 26, 30, true, INK, TITLE_LINE_H);
+    writeLines(doc, titleLines, MARGIN, top + 26, 30, true, INK, TITLE_LINE_H);
 
-    const titleBottom = MARGIN + 26 + (titleLines.length - 1) * TITLE_LINE_H;
+    const titleBottom = top + 26 + (titleLines.length - 1) * TITLE_LINE_H;
     if (brand.logo && logo) {
       try {
         doc.addImage(brand.logo.dataUrl, 'PNG', RIGHT - logo.width, titleBottom - logo.height, logo.width, logo.height);
@@ -295,6 +317,7 @@ export async function exportGuideAsPDF(
   };
 
   let sy = startStepPage();
+  if (!opts.cover) sy = drawFirstLink(sy) + 2;
 
   if (!opts.cover && guide.description) {
     doc.setFontSize(LEAD_SIZE);
@@ -324,27 +347,31 @@ export async function exportGuideAsPDF(
       imgMax = CONTENT_W * IMAGE_SCALE_FACTORS[opts.imageScale];
       descSize = 12;
     }
+    const headingSize = opts.stepTextStyle === 'normal' ? null : STEP_HEADING_SIZES[opts.stepTextStyle];
+    if (headingSize) descSize = headingSize;
+    const descLineH = headingSize ? descSize * 0.42 : TEXT_LINE_H;
+    const descBaseline = headingSize ? descLineH + 1 : 6;
 
     doc.setFontSize(descSize);
     doc.setFont('helvetica', 'bold');
     const descLines = splitFor(doc, `${stepLabel}${step.description}`, textW, descSize, true);
 
     const screenshot = opts.screenshots ? screenshots.get(step.id) : undefined;
-    const textOverhead = 6 + descLines.length * TEXT_LINE_H + 4;
+    const textOverhead = descBaseline + descLines.length * descLineH + 4;
     const {
       dataUrl: imgDataUrl,
       frame,
       img,
     } = await loadStepImage(screenshot, imgMax, textOverhead, frameRatio, opts.imageQuality);
 
-    const blockH = textOverhead - TEXT_LINE_H + frame.height;
+    const blockH = textOverhead - descLineH + frame.height;
     if (sy + blockH > CONTENT_BOTTOM_MM && sy > STEP_TOP) {
       sy = startStepPage();
     }
     pageSteps[pageSteps.length - 1]!.push(numbers.get(step.id) ?? 0);
 
     if (simple) {
-      writeLines(doc, descLines, MARGIN, sy + 6, descSize, true, INK, TEXT_LINE_H);
+      writeLines(doc, descLines, MARGIN, sy + descBaseline, descSize, true, INK, descLineH);
     } else {
       doc.setFontSize(30);
       doc.setFont('helvetica', 'bold');
@@ -355,11 +382,11 @@ export async function exportGuideAsPDF(
       doc.setLineWidth(0.3);
       doc.line(TEXT_X, sy, RIGHT, sy);
 
-      writeLines(doc, descLines, TEXT_X, sy + 6, 11, true, INK, TEXT_LINE_H);
+      writeLines(doc, descLines, TEXT_X, sy + descBaseline, descSize, true, INK, descLineH);
     }
 
     let ux = textX + widthOf(doc, descLines[descLines.length - 1]!, descSize, true);
-    let uy = sy + 6 + (descLines.length - 1) * 5;
+    let uy = sy + descBaseline + (descLines.length - 1) * descLineH;
 
     const stepCtx = opts.stepUrls ? stepContext(step, 64) : null;
     if (stepCtx) {

@@ -176,4 +176,27 @@ describe('exportGuideAsHTML step layouts', () => {
     expect(html).toContain('>01</div>');
     expect(html).not.toContain('export.stepLabel[01]: Click the button 0');
   });
+
+  it('renders the step text as the chosen heading level', async () => {
+    const html = await exportGuideAsHTML(guide, steps, new Map(), {
+      ...DEFAULT_EXPORT_OPTIONS,
+      stepTextStyle: 'h2',
+    });
+
+    expect(html).toContain('<h2 style="margin:0;font-size:26px;');
+    expect(html).toContain('export.stepLabel[01]: Click the button 0');
+    expect(html).not.toContain('<p style="margin:0;font-size:17px;');
+  });
+
+  it('puts the first step link on the first line by default and can turn it off', async () => {
+    const html = await exportGuideAsHTML(guide, steps, new Map(), DEFAULT_EXPORT_OPTIONS);
+    expect(html).toContain('data-first-link="true"');
+    expect(html.indexOf('data-first-link="true"')).toBeLessThan(html.indexOf('<header'));
+
+    const withoutLink = await exportGuideAsHTML(guide, steps, new Map(), {
+      ...DEFAULT_EXPORT_OPTIONS,
+      firstLineLink: false,
+    });
+    expect(withoutLink).not.toContain('data-first-link="true"');
+  });
 });

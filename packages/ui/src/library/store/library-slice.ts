@@ -1,10 +1,18 @@
 import type { Guide, Screenshot } from '@mimik/core/guides/types';
 import type { StateCreator } from 'zustand';
-import type { GuidePlace, LibraryDisplay, SortKey } from '../types';
+import { PAGE_SIZES } from '../pages';
+import type { GuidePlace, LibraryDisplay, PageSize, SortKey } from '../types';
 
 const DISPLAY_KEY = 'mimik-display';
 const SORT_KEY = 'mimik-library-sort';
+const PAGE_SIZE_KEY = 'mimik-page-size';
+const DEFAULT_PAGE_SIZE: PageSize = 20;
 const SORTS: SortKey[] = ['recent', 'oldest', 'alpha', 'steps'];
+
+function storedPageSize(): PageSize {
+  const stored = Number(localStorage.getItem(PAGE_SIZE_KEY));
+  return PAGE_SIZES.includes(stored as PageSize) ? (stored as PageSize) : DEFAULT_PAGE_SIZE;
+}
 
 export interface LibrarySlice {
   guides: Guide[];
@@ -23,8 +31,18 @@ export interface LibrarySlice {
   page: number;
   pageKey: string;
   setPage: (page: number, pageKey: string) => void;
-  importFile: File | null;
-  setImportFile: (file: File | null) => void;
+  pageSize: PageSize;
+  setPageSize: (pageSize: PageSize) => void;
+  query: string;
+  setQuery: (query: string) => void;
+  importFiles: File[];
+  setImportFiles: (files: File[]) => void;
+  selecting: boolean;
+  setSelecting: (selecting: boolean) => void;
+  selectedIds: Set<string>;
+  setSelectedIds: (ids: Set<string>) => void;
+  toggleSelected: (id: string) => void;
+  clearSelected: () => void;
   counts: { all: number; starred: number; trash: number };
   setCounts: (counts: { all: number; starred: number; trash: number }) => void;
 }
@@ -54,8 +72,27 @@ export const createLibrarySlice: StateCreator<LibrarySlice, [], [], LibrarySlice
   page: 0,
   pageKey: '',
   setPage: (page, pageKey) => set({ page, pageKey }),
-  importFile: null,
-  setImportFile: (importFile) => set({ importFile }),
+  pageSize: storedPageSize(),
+  setPageSize: (pageSize) => {
+    localStorage.setItem(PAGE_SIZE_KEY, String(pageSize));
+    set({ pageSize });
+  },
+  query: '',
+  setQuery: (query) => set({ query }),
+  importFiles: [],
+  setImportFiles: (importFiles) => set({ importFiles }),
+  selecting: false,
+  setSelecting: (selecting) => set({ selecting, selectedIds: new Set() }),
+  selectedIds: new Set(),
+  setSelectedIds: (selectedIds) => set({ selectedIds }),
+  toggleSelected: (id) =>
+    set((s) => {
+      const next = new Set(s.selectedIds);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return { selectedIds: next };
+    }),
+  clearSelected: () => set({ selectedIds: new Set() }),
   counts: { all: 0, starred: 0, trash: 0 },
   setCounts: (counts) => set({ counts }),
 });

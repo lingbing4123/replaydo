@@ -5,6 +5,7 @@ import {
   ExternalHyperlink,
   Footer,
   Header,
+  HeadingLevel,
   ImageRun,
   Packer,
   PageNumber,
@@ -21,8 +22,8 @@ import {
 } from 'docx';
 import { i18n } from '@/core/env';
 import { type Branding, dataUrlToBytes, fitLogo, loadBranding } from '@/core/export/branding';
-import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions } from '@/core/export/options';
-import { blobToArrayBuffer, extractDomain, formatDate, stepContext } from '@/core/export/utils';
+import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions, type StepTextStyle } from '@/core/export/options';
+import { blobToArrayBuffer, extractDomain, firstStepUrl, formatDate, stepContext } from '@/core/export/utils';
 import { actionSteps, calloutAccent, isBlock, stepNumbers, tint } from '@/core/guides/blocks';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
 import { logger } from '@/core/logger';
@@ -59,6 +60,21 @@ const CALLOUT_PAD_Y_MM = 2;
 const INK = '1E1B4B';
 const MUTED = '6B7280';
 const HAIR = 'E5E7EB';
+
+const STEP_HEADINGS: Record<
+  Exclude<StepTextStyle, 'normal'>,
+  { heading: (typeof HeadingLevel)[keyof typeof HeadingLevel]; size: number }
+> = {
+  h1: { heading: HeadingLevel.HEADING_1, size: 48 },
+  h2: { heading: HeadingLevel.HEADING_2, size: 40 },
+  h3: { heading: HeadingLevel.HEADING_3, size: 32 },
+  h4: { heading: HeadingLevel.HEADING_4, size: 28 },
+  h5: { heading: HeadingLevel.HEADING_5, size: 24 },
+};
+
+function stepHeading(style: StepTextStyle) {
+  return style === 'normal' ? null : STEP_HEADINGS[style];
+}
 
 const NONE = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
 const NO_BORDERS = { top: NONE, right: NONE, bottom: NONE, left: NONE };
@@ -269,15 +285,17 @@ async function buildStepFlow(
   const accent = bare(brand.accent);
   const stepNumber = String(number).padStart(2, '0');
   const stepCtx = opts.stepUrls ? stepContext(step, 64) : null;
+  const heading = stepHeading(opts.stepTextStyle);
   const children: Paragraph[] = [
     new Paragraph({
       spacing: { after: 120 },
+      ...(heading ? { heading: heading.heading } : {}),
       children: [
         new TextRun({
           text: `${i18n.t('export.stepLabel', [stepNumber])}: ${step.description}`,
           bold: true,
           color: INK,
-          size: 24,
+          size: heading?.size ?? 24,
           font: DOCX_FONT_FAMILY,
         }),
         ...(stepCtx
@@ -363,12 +381,20 @@ async function buildStepTable(
   const accent = bare(brand.accent);
   const stepNumber = String(number).padStart(2, '0');
   const stepCtx = opts.stepUrls ? stepContext(step, 64) : null;
+  const heading = stepHeading(opts.stepTextStyle);
 
   const textChildren: Paragraph[] = [
     new Paragraph({
       spacing: { after: 140 },
+      ...(heading ? { heading: heading.heading } : {}),
       children: [
-        new TextRun({ text: step.description, bold: true, color: INK, size: 22, font: DOCX_FONT_FAMILY }),
+        new TextRun({
+          text: step.description,
+          bold: true,
+          color: INK,
+          size: heading?.size ?? 22,
+          font: DOCX_FONT_FAMILY,
+        }),
         ...(stepCtx
           ? [
               new TextRun({ text: '   ·   ', color: MUTED, size: 18, font: DOCX_FONT_FAMILY }),
@@ -553,6 +579,29 @@ export async function exportGuideAsDOCX(
           }),
         ]
       : [];
+  const firstLink = opts.firstLineLink ? firstStepUrl(steps) : null;
+  if (firstLink) {
+    const accent = bare(brand.accent);
+    children.unshift(
+      new Paragraph({
+        spacing: { after: 240 },
+        children: [
+          new ExternalHyperlink({
+            link: firstLink,
+            children: [
+              new TextRun({
+                text: firstLink,
+                color: accent,
+                underline: { type: UnderlineType.SINGLE, color: accent },
+                size: 20,
+                font: DOCX_FONT_FAMILY,
+              }),
+            ],
+          }),
+        ],
+      }),
+    );
+  }
   const numbers = stepNumbers(steps);
 
   for (const [i, step] of steps.entries()) {

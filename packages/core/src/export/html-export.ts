@@ -1,12 +1,13 @@
 import { splitAtShortcut } from '@/core/capture/split-at-shortcut';
 import { i18n } from '@/core/env';
 import { fitLogo, loadBranding } from '@/core/export/branding';
-import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions } from '@/core/export/options';
+import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions, type StepTextStyle } from '@/core/export/options';
 import { POPPINS_FONT_FACES } from '@/core/export/poppins';
 import {
   blobToBase64,
   escapeHtml,
   extractDomain,
+  firstStepUrl,
   formatDate,
   LEAD_FONT_PX,
   LEAD_LINE_RATIO,
@@ -25,6 +26,21 @@ import { EXPORT_PICTURES } from './picture';
 
 const LOGO_MAX_WIDTH = 148;
 const LOGO_MAX_HEIGHT = 56;
+
+const STEP_HEADING_PX: Record<Exclude<StepTextStyle, 'normal'>, number> = {
+  h1: 32,
+  h2: 26,
+  h3: 22,
+  h4: 19,
+  h5: 17,
+};
+
+function stepTextHtml(inner: string, style: StepTextStyle): string {
+  if (style === 'normal') {
+    return `<p style="margin:0;font-size:17px;font-weight:700;line-height:1.45;color:#1E1B4B;overflow-wrap:anywhere;">${inner}</p>`;
+  }
+  return `<${style} style="margin:0;font-size:${STEP_HEADING_PX[style]}px;font-weight:700;line-height:1.3;color:#1E1B4B;overflow-wrap:anywhere;">${inner}</${style}>`;
+}
 
 interface EmbeddedImage {
   type: string;
@@ -100,7 +116,7 @@ async function stepSection(
   if (opts.stepLayout === 'simple') {
     return `
       <section data-step="${number}" style="margin-bottom:13mm;">
-        <p style="margin:0;font-size:17px;font-weight:700;line-height:1.45;color:#1E1B4B;overflow-wrap:anywhere;">${i18n.t('export.stepLabel', [stepNumber])}: ${titleHtml(step)}${urlSuffix}</p>
+        ${stepTextHtml(`${i18n.t('export.stepLabel', [stepNumber])}: ${titleHtml(step)}${urlSuffix}`, opts.stepTextStyle)}
         ${imgHtml}
       </section>`;
   }
@@ -109,7 +125,7 @@ async function stepSection(
       <section data-step="${number}" style="display:flex;gap:8mm;margin-bottom:13mm;">
         <div style="flex:0 0 22mm;font-size:34px;font-weight:700;color:${accent};line-height:.9;">${stepNumber}</div>
         <div style="flex:1;min-width:0;border-top:1px solid #1E1B4B;padding-top:6px;">
-          <p style="margin:0;font-size:17px;font-weight:700;line-height:1.45;color:#1E1B4B;overflow-wrap:anywhere;">${titleHtml(step)}${urlSuffix}</p>
+          ${stepTextHtml(`${titleHtml(step)}${urlSuffix}`, opts.stepTextStyle)}
           ${imgHtml}
         </div>
       </section>`;
@@ -209,6 +225,11 @@ export async function exportGuideAsHTML(
     ${logoHtml}
   </header>`;
 
+  const firstLink = opts.firstLineLink ? firstStepUrl(steps) : null;
+  const firstLinkHtml = firstLink
+    ? `<p data-first-link="true" style="margin-bottom:24px;font-size:13px;line-height:1.5;overflow-wrap:anywhere;"><a href="${escapeHtml(firstLink)}" target="_blank" rel="noopener" style="color:${accent};">${escapeHtml(firstLink)}</a></p>`
+    : '';
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -224,6 +245,7 @@ export async function exportGuideAsHTML(
   </style>
 </head>
 <body>
+  ${firstLinkHtml}
   ${headerHtml}
   ${leadHtml}
 

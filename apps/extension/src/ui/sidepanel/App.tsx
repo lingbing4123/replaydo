@@ -45,7 +45,7 @@ export function App() {
   const [view, setView] = useState<View>({ name: 'library' });
   const [search, setSearch] = useState('');
   const [librarySort, setLibrarySort] = useState<'recent' | 'alpha'>('recent');
-  const [importFile, setImportFile] = useState<File | null>(null);
+  const [importFiles, setImportFiles] = useState<File[]>([]);
   const [activeUrl, setActiveUrl] = useState<string>();
   const [voice, setVoice] = useState<PanelVoiceUpdate>({ type: 'VOICE_UPDATE', phase: 'idle' });
   const [aiFailure, setAiFailure] = useState<PanelAiUpdate | null>(null);
@@ -310,7 +310,7 @@ export function App() {
               onChange={setLibrarySort}
             />
             <div className="ml-auto shrink-0">
-              <ImportGuideButton onFile={setImportFile} />
+              <ImportGuideButton onFiles={setImportFiles} />
             </div>
           </div>
 
@@ -326,13 +326,14 @@ export function App() {
             }}
           />
 
-          {importFile && (
+          {importFiles.length > 0 && (
             <ImportGuideModal
-              file={importFile}
-              onClose={() => setImportFile(null)}
-              onImported={(guideId) => {
-                setImportFile(null);
-                setView({ name: 'editor', guideId });
+              files={importFiles}
+              onClose={() => setImportFiles([])}
+              onImported={(guideIds) => {
+                setImportFiles([]);
+                const [first] = guideIds;
+                if (first) setView({ name: 'editor', guideId: first });
               }}
             />
           )}

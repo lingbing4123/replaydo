@@ -1,3 +1,7 @@
+import type { PAGE_SIZES } from './pages';
+
+export type PageSize = (typeof PAGE_SIZES)[number];
+
 export type SortKey = 'recent' | 'oldest' | 'alpha' | 'steps';
 
 export type LibraryCategory = 'all' | 'recent' | 'starred' | 'trash';

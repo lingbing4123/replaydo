@@ -16,6 +16,7 @@ common:
   skip: Passer
   export: Exporter
   close: Fermer
+  clear: Effacer
   undo: Annuler
   star: "Ajouter aux favoris"
   unstar: Retirer des favoris
@@ -57,6 +58,12 @@ library:
   searchPlaceholder: "Rechercher des guides…"
   recent: "Récentes"
   sortLabel: "Trier les guides"
+  select: Sélectionner
+  selectAll: Tout sélectionner
+  exportSelected: Exporter la sélection
+  exportFailed: "Impossible d'exporter les guides sélectionnés"
+  perPage: "Par page : $1"
+  bundleArchiveName: guides kikimo
   emptyTrash: "Vider la corbeille"
   emptyTrashHeading: "Vider la corbeille ?"
   emptyTrashMessage: "Les $1 guides de la corbeille seront supprimés définitivement. Action irréversible."
@@ -612,6 +619,14 @@ exportPreview:
   stepLayoutHint: "Simple liste chaque étape sous la forme « Étape 01 : description » au-dessus de son image. Numéroté conserve le design d'origine avec les grands numéros."
   layout_simple: "Simple"
   layout_numbered: "Numéroté"
+  stepTextStyle: "Style du texte des étapes"
+  stepTextStyleHint: "Choisissez le style du texte de chaque étape dans le document exporté."
+  textStyle_normal: "Texte normal"
+  textStyle_h1: "Titre 1"
+  textStyle_h2: "Titre 2"
+  textStyle_h3: "Titre 3"
+  textStyle_h4: "Titre 4"
+  textStyle_h5: "Titre 5"
   voiceover: "Voix off"
   voiceoverHint: "Lit chaque étape à voix haute. Chaque étape reste à l'écran jusqu'à la fin de la voix."
   audio: "Audio"
@@ -645,6 +660,8 @@ exportPreview:
   screenshotsHint: "Désactivez pour un document compact, texte seul"
   stepUrls: "Liens des étapes"
   stepUrlsHint: "Affiche l'adresse de la page de chaque étape"
+  firstLineLink: "Lien sur la première ligne"
+  firstLineLinkHint: "Place le lien de la première étape sur la première ligne, au-dessus du titre"
   imageScale: "Taille des captures"
   scale_small: "Petite"
   scale_medium: "Moyenne"
@@ -892,9 +909,11 @@ import:
   title: "Importer un guide"
   dialogDescription: "Vérifiez un fichier de guide avant de l'ajouter à votre bibliothèque"
   button: "Importer"
-  dropHere: "Déposez un fichier .mimik pour l'importer"
+  dropHere: "Déposez des fichiers .mimik ou .zip pour importer"
   reading: "Lecture du fichier"
   confirm: "Ajouter à la bibliothèque"
+  confirmMany: Ajouter $1 guides à la bibliothèque
+  someFailed: $1 fichier(s) illisible(s)
   cancel: "Annuler"
   guideMeHint: "Enregistré sur $1. « Guidez-moi » ne le rejoue que sur ce site."
   noteRedacted: "Les zones floutées ont été supprimées par l'auteur et ne peuvent pas être récupérées."

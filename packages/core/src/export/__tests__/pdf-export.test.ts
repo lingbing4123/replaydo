@@ -198,7 +198,7 @@ describe('exportGuideAsPDF pagination', () => {
 
   it('keeps a single tall step on one page rather than looping onto blank pages', async () => {
     const steps = [makeStep(0)];
-    await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false }));
+    await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false, firstLineLink: false }));
 
     expect(count('addPage')).toBe(0);
   });
@@ -286,6 +286,14 @@ describe('exportGuideAsPDF screenshots', () => {
     expect(texts()).toContain('01');
   });
 
+  it('draws the step text at the chosen heading size', async () => {
+    const steps = [makeStep(0)];
+    await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false, stepTextStyle: 'h2' }));
+
+    const sizes = state.calls.filter((c) => c.m === 'setFontSize').map((c) => c.a[0]);
+    expect(sizes).toContain(20);
+  });
+
   it('writes invisible alt text alongside the image', async () => {
     const steps = [makeStep(0)];
     const shots = shotsFor(steps);
@@ -316,10 +324,33 @@ describe('exportGuideAsPDF step urls', () => {
 
   it('omits the url when the option is off', async () => {
     const steps = [makeStep(0)];
-    await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false, stepUrls: false }));
+    await exportGuideAsPDF(
+      guide,
+      steps,
+      shotsFor(steps),
+      opts({ cover: false, stepUrls: false, firstLineLink: false }),
+    );
 
     const links = state.calls.filter((c) => c.m === 'textWithLink');
     expect(links.some((c) => (c.a[3] as { url?: string })?.url === 'https://example.com/settings')).toBe(false);
+  });
+
+  it('draws the first step link on the first line by default and can turn it off', async () => {
+    const steps = [makeStep(0)];
+    await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false, stepUrls: false }));
+
+    const links = state.calls.filter((c) => c.m === 'textWithLink');
+    expect(links.some((c) => (c.a[3] as { url?: string })?.url === 'https://example.com/settings')).toBe(true);
+
+    state.calls = [];
+    await exportGuideAsPDF(
+      guide,
+      steps,
+      shotsFor(steps),
+      opts({ cover: false, stepUrls: false, firstLineLink: false }),
+    );
+    const after = state.calls.filter((c) => c.m === 'textWithLink');
+    expect(after.some((c) => (c.a[3] as { url?: string })?.url === 'https://example.com/settings')).toBe(false);
   });
 
   it('wraps a long url onto its own line instead of running off the page', async () => {

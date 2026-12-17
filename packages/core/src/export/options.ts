@@ -37,6 +37,10 @@ export type StepLayout = 'simple' | 'numbered';
 
 export const STEP_LAYOUTS: StepLayout[] = ['simple', 'numbered'];
 
+export type StepTextStyle = 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5';
+
+export const STEP_TEXT_STYLES: StepTextStyle[] = ['normal', 'h1', 'h2', 'h3', 'h4', 'h5'];
+
 export type ImageQuality = 'high' | 'medium' | 'low';
 
 export const IMAGE_QUALITIES: ImageQuality[] = ['high', 'medium', 'low'];
@@ -49,6 +53,8 @@ export interface ExportOptions {
   stepDescriptions: boolean;
   stepNumbers: boolean;
   stepLayout: StepLayout;
+  stepTextStyle: StepTextStyle;
+  firstLineLink: boolean;
   imageQuality: ImageQuality;
   resolution: VideoResolution;
   gifQuality: GifQuality;
@@ -65,6 +71,8 @@ export const DEFAULT_EXPORT_OPTIONS: ExportOptions = {
   stepDescriptions: true,
   stepNumbers: false,
   stepLayout: 'simple',
+  stepTextStyle: 'normal',
+  firstLineLink: true,
   imageQuality: 'medium',
   resolution: '720p',
   gifQuality: 'medium',
@@ -89,6 +97,10 @@ export function normaliseExportOptions(value: unknown): ExportOptions {
     stepLayout: STEP_LAYOUTS.includes(raw.stepLayout as StepLayout)
       ? (raw.stepLayout as StepLayout)
       : DEFAULT_EXPORT_OPTIONS.stepLayout,
+    stepTextStyle: STEP_TEXT_STYLES.includes(raw.stepTextStyle as StepTextStyle)
+      ? (raw.stepTextStyle as StepTextStyle)
+      : DEFAULT_EXPORT_OPTIONS.stepTextStyle,
+    firstLineLink: bool(raw.firstLineLink, DEFAULT_EXPORT_OPTIONS.firstLineLink),
     imageQuality: IMAGE_QUALITIES.includes(raw.imageQuality as ImageQuality)
       ? (raw.imageQuality as ImageQuality)
       : DEFAULT_EXPORT_OPTIONS.imageQuality,

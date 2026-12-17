@@ -16,6 +16,7 @@ common:
   skip: "건너뛰기"
   export: "내보내기"
   close: "닫기"
+  clear: 지우기
   undo: "실행 취소"
   star: "별표 표시"
   unstar: "별표 해제"
@@ -57,6 +58,12 @@ library:
   searchPlaceholder: "가이드 검색…"
   recent: "최근 사용"
   sortLabel: "정렬"
+  select: 선택
+  selectAll: 모두 선택
+  exportSelected: 선택한 가이드 내보내기
+  exportFailed: 선택한 가이드를 내보내지 못했습니다
+  perPage: "페이지당: $1"
+  bundleArchiveName: kikimo 가이드
   emptyTrash: "휴지통 비우기"
   emptyTrashHeading: "휴지통을 비울까요?"
   emptyTrashMessage: "휴지통의 가이드 $1개가 완전히 삭제되며 되돌릴 수 없어요."
@@ -612,6 +619,14 @@ exportPreview:
   stepLayoutHint: "간단하게는 각 단계를 \"단계 01: 설명\" + 이미지로 내보내요. 번호는 큰 번호를 쓰는 기존 디자인이에요."
   layout_simple: "간단하게"
   layout_numbered: "번호"
+  stepTextStyle: "단계 텍스트 스타일"
+  stepTextStyleHint: "내보낸 문서에서 각 단계 텍스트의 스타일을 선택해요."
+  textStyle_normal: "일반 텍스트"
+  textStyle_h1: "제목 1"
+  textStyle_h2: "제목 2"
+  textStyle_h3: "제목 3"
+  textStyle_h4: "제목 4"
+  textStyle_h5: "제목 5"
   voiceover: "내레이션"
   voiceoverHint: "각 단계를 소리 내어 읽어요. 음성이 끝날 때까지 단계가 유지돼요."
   audio: "오디오"
@@ -645,6 +660,8 @@ exportPreview:
   screenshotsHint: "끄면 텍스트만 있는 간결한 문서가 돼요"
   stepUrls: "단계 링크"
   stepUrlsHint: "각 단계가 진행된 페이지 주소를 표시해요"
+  firstLineLink: "첫 줄 링크"
+  firstLineLinkHint: "제목 앞 첫 줄에 첫 단계의 링크를 넣어요"
   imageScale: "스크린샷 크기"
   scale_small: "작게"
   scale_medium: "보통"
@@ -892,9 +909,11 @@ import:
   title: "가이드 가져오기"
   dialogDescription: "라이브러리에 추가하기 전에 가이드 파일을 확인해 보세요"
   button: "가져오기"
-  dropHere: "가져올 .mimik 파일을 끌어다 놓아 주세요"
+  dropHere: ".mimik 또는 .zip 파일을 끌어다 놓아 가져오기"
   reading: "파일 읽는 중"
   confirm: "라이브러리에 추가"
+  confirmMany: 가이드 $1개를 라이브러리에 추가
+  someFailed: $1개 파일을 읽을 수 없습니다
   cancel: "취소"
   guideMeHint: "$1에서 녹화했어요. 따라하기는 이 사이트에서만 실행돼요."
   noteRedacted: "흐림 효과를 적용한 영역은 작성자가 지워서 복원할 수 없어요."

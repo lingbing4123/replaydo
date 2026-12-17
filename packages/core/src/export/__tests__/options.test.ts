@@ -30,6 +30,8 @@ describe('normaliseExportOptions', () => {
       stepDescriptions: DEFAULT_EXPORT_OPTIONS.stepDescriptions,
       stepNumbers: DEFAULT_EXPORT_OPTIONS.stepNumbers,
       stepLayout: DEFAULT_EXPORT_OPTIONS.stepLayout,
+      stepTextStyle: DEFAULT_EXPORT_OPTIONS.stepTextStyle,
+      firstLineLink: DEFAULT_EXPORT_OPTIONS.firstLineLink,
       imageQuality: DEFAULT_EXPORT_OPTIONS.imageQuality,
       resolution: DEFAULT_EXPORT_OPTIONS.resolution,
       gifQuality: DEFAULT_EXPORT_OPTIONS.gifQuality,
@@ -55,6 +57,18 @@ describe('normaliseExportOptions', () => {
     expect(normaliseExportOptions({}).stepLayout).toBe('simple');
     expect(normaliseExportOptions({ stepLayout: 'fancy' }).stepLayout).toBe('simple');
     expect(normaliseExportOptions({ stepLayout: 'numbered' }).stepLayout).toBe('numbered');
+  });
+
+  it('defaults the step text style to normal and rejects unknown levels', () => {
+    expect(normaliseExportOptions({}).stepTextStyle).toBe('normal');
+    expect(normaliseExportOptions({ stepTextStyle: 'h6' }).stepTextStyle).toBe('normal');
+    expect(normaliseExportOptions({ stepTextStyle: 'h3' }).stepTextStyle).toBe('h3');
+  });
+
+  it('keeps the first-line link on unless it is explicitly turned off', () => {
+    expect(normaliseExportOptions({}).firstLineLink).toBe(true);
+    expect(normaliseExportOptions({ firstLineLink: 'no' }).firstLineLink).toBe(true);
+    expect(normaliseExportOptions({ firstLineLink: false }).firstLineLink).toBe(false);
   });
 
   it('keeps typed text stripped unless it is explicitly turned off', () => {

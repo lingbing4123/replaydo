@@ -58,7 +58,22 @@ describe('exportGuideAsMarkdown', () => {
     const screenshots = new Map<string, Screenshot>();
 
     const md = await exportGuideAsMarkdown(guide, steps, screenshots);
-    expect(md).toMatch(/^# My Guide\n/);
+    expect(md.split('\n')[0]).toBe('<https://example.com>');
+    expect(md).toMatch(/\n# My Guide\n/);
+  });
+
+  it('puts the first step link on the first line by default and can turn it off', async () => {
+    const guide = makeGuide({ title: 'My Guide' });
+    const steps = [makeStep({ url: 'https://example.com/start' })];
+
+    const withLink = await exportGuideAsMarkdown(guide, steps, new Map());
+    expect(withLink.split('\n')[0]).toBe('<https://example.com/start>');
+
+    const withoutLink = await exportGuideAsMarkdown(guide, steps, new Map(), {
+      ...DEFAULT_EXPORT_OPTIONS,
+      firstLineLink: false,
+    });
+    expect(withoutLink.split('\n')[0]).toBe('# My Guide');
   });
 
   it('includes metadata line with step count and created date', async () => {
@@ -99,6 +114,18 @@ describe('exportGuideAsMarkdown', () => {
     });
     expect(md).toContain('## export.stepLabel[01]: First action');
     expect(md).toContain('## export.stepLabel[02]: Second action');
+    expect(md).not.toContain('**export.stepLabel');
+  });
+
+  it('uses the chosen heading level for the step text', async () => {
+    const guide = makeGuide();
+    const steps = [makeStep({ index: 0, description: 'First action' })];
+
+    const md = await exportGuideAsMarkdown(guide, steps, new Map(), {
+      ...DEFAULT_EXPORT_OPTIONS,
+      stepTextStyle: 'h3',
+    });
+    expect(md).toContain('### export.stepLabel[01]: First action');
     expect(md).not.toContain('**export.stepLabel');
   });
 
@@ -160,7 +187,10 @@ describe('exportGuideAsMarkdown', () => {
     const steps = [makeStep()];
     const screenshots = new Map<string, Screenshot>();
 
-    const md = await exportGuideAsMarkdown(guide, steps, screenshots);
+    const md = await exportGuideAsMarkdown(guide, steps, screenshots, {
+      ...DEFAULT_EXPORT_OPTIONS,
+      firstLineLink: false,
+    });
     const lines = md.split('\n');
     expect(lines[1]).toBe('');
     expect(lines[2]!.startsWith('*')).toBe(true);

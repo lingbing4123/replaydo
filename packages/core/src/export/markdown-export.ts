@@ -1,6 +1,6 @@
 import { i18n } from '@/core/env';
 import { type ExportOptions, loadExportOptions } from '@/core/export/options';
-import { blobToBase64, extractDomain, formatDate } from '@/core/export/utils';
+import { blobToBase64, extractDomain, firstStepUrl, formatDate } from '@/core/export/utils';
 import { actionSteps, isBlock, stepNumbers, variantLabel } from '@/core/guides/blocks';
 import { sanitizeGuideTitle } from '@/core/guides/title';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
@@ -30,7 +30,10 @@ export async function exportGuideAsMarkdown(
     ...(domain ? [i18n.t('export.sourceLabel', [domain])] : []),
   ].join(' · ');
 
-  const lines: string[] = [`# ${sanitizeGuideTitle(guide.title)}`, ''];
+  const lines: string[] = [];
+  const firstLink = opts.firstLineLink ? firstStepUrl(steps) : null;
+  if (firstLink) lines.push(`<${firstLink}>`, '');
+  lines.push(`# ${sanitizeGuideTitle(guide.title)}`, '');
   if (guide.description) lines.push(guide.description, '');
   lines.push(`*${meta}*`, '', '---', '');
 
@@ -42,7 +45,12 @@ export async function exportGuideAsMarkdown(
 
     const num = String(numbers.get(step.id) ?? 0).padStart(2, '0');
     const label = i18n.t('export.stepLabel', [num]);
-    lines.push(numbered ? `## ${label}: ${step.description}` : `**${label}: ${step.description}**`, '');
+    const text = `${label}: ${step.description}`;
+    if (opts.stepTextStyle !== 'normal') {
+      lines.push(`${'#'.repeat(Number(opts.stepTextStyle.slice(1)))} ${text}`, '');
+    } else {
+      lines.push(numbered ? `## ${text}` : `**${text}**`, '');
+    }
 
     const screenshot = screenshots.get(step.id);
     if (screenshot) {

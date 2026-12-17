@@ -16,6 +16,7 @@ common:
   skip: Überspringen
   export: Exportieren
   close: Schließen
+  clear: Leeren
   undo: Rückgängig
   star: Favorisieren
   unstar: Favorit entfernen
@@ -57,6 +58,12 @@ library:
   searchPlaceholder: Anleitungen durchsuchen…
   recent: "Zuletzt verwendet"
   sortLabel: "Guides sortieren"
+  select: Auswählen
+  selectAll: Alle auswählen
+  exportSelected: Ausgewählte exportieren
+  exportFailed: Die ausgewählten Anleitungen konnten nicht exportiert werden
+  perPage: "Pro Seite: $1"
+  bundleArchiveName: kikimo Anleitungen
   emptyTrash: "Papierkorb leeren"
   emptyTrashHeading: "Papierkorb leeren?"
   emptyTrashMessage: "Alle $1 Anleitungen im Papierkorb werden endgültig gelöscht. Das lässt sich nicht rückgängig machen."
@@ -542,6 +549,14 @@ exportPreview:
   stepLayoutHint: "Einfach listet jeden Schritt als „Schritt 01: Beschreibung\" über dem Bild auf. Nummeriert behält das ursprüngliche Design mit den großen Nummern."
   layout_simple: "Einfach"
   layout_numbered: "Nummeriert"
+  stepTextStyle: "Textstil der Schritte"
+  stepTextStyleHint: "Legt fest, wie der Text jedes Schritts im exportierten Dokument gestaltet wird."
+  textStyle_normal: "Normaler Text"
+  textStyle_h1: "Überschrift 1"
+  textStyle_h2: "Überschrift 2"
+  textStyle_h3: "Überschrift 3"
+  textStyle_h4: "Überschrift 4"
+  textStyle_h5: "Überschrift 5"
   voiceover: "Voiceover"
   voiceoverHint: "Liest jeden Schritt vor. Ein Schritt bleibt stehen, bis die Stimme endet."
   audio: "Audio"
@@ -575,6 +590,8 @@ exportPreview:
   screenshotsHint: "Ausschalten für ein kompaktes Nur-Text-Dokument"
   stepUrls: "Schritt-Links"
   stepUrlsHint: "Die Seitenadresse jedes Schritts anzeigen"
+  firstLineLink: "Link in der ersten Zeile"
+  firstLineLinkHint: "Setzt den Link des ersten Schritts in die erste Zeile über dem Titel"
   imageScale: "Screenshot-Größe"
   scale_small: "Klein"
   scale_medium: "Mittel"
@@ -892,9 +909,11 @@ import:
   title: "Anleitung importieren"
   dialogDescription: "Prüfe eine Anleitungsdatei, bevor du sie zur Bibliothek hinzufügst"
   button: "Importieren"
-  dropHere: "Eine .mimik-Datei hier ablegen"
+  dropHere: ".mimik- oder .zip-Dateien zum Importieren ablegen"
   reading: "Datei wird gelesen"
   confirm: "Zur Bibliothek hinzufügen"
+  confirmMany: Füge $1 Anleitungen zur Bibliothek hinzu
+  someFailed: $1 Datei(en) konnten nicht gelesen werden
   cancel: "Abbrechen"
   guideMeHint: "Aufgenommen auf $1. „Anleiten“ spielt sie nur dort ab."
   noteRedacted: "Unkenntlich gemachte Bereiche wurden vom Ersteller entfernt und lassen sich nicht wiederherstellen."

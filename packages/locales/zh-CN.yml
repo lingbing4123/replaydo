@@ -16,6 +16,7 @@ common:
   skip: 跳过
   export: 导出
   close: 关闭
+  clear: 清除
   undo: 撤销
   star: 收藏
   unstar: 取消收藏
@@ -57,6 +58,12 @@ library:
   searchPlaceholder: 搜索指南…
   recent: "最近使用"
   sortLabel: "排序"
+  select: 选择
+  selectAll: 全选
+  exportSelected: 导出所选
+  exportFailed: 无法导出所选指南
+  perPage: 每页：$1
+  bundleArchiveName: kikimo 指南
   emptyTrash: "清空回收站"
   emptyTrashHeading: "清空回收站？"
   emptyTrashMessage: "回收站里的 $1 个指南将被永久删除，无法恢复。"
@@ -612,6 +619,14 @@ exportPreview:
   stepLayoutHint: "简洁模式把每步导出为“步骤 01：描述”加图片。编号模式保留原有的大号步骤编号设计。"
   layout_simple: "简洁"
   layout_numbered: "编号"
+  stepTextStyle: "步骤文本样式"
+  stepTextStyleHint: "选择导出文档中每步文本的样式。"
+  textStyle_normal: "普通文本"
+  textStyle_h1: "一级标题"
+  textStyle_h2: "二级标题"
+  textStyle_h3: "三级标题"
+  textStyle_h4: "四级标题"
+  textStyle_h5: "五级标题"
   voiceover: "配音"
   voiceoverHint: "朗读每个步骤，画面会保持到语音结束。"
   audio: "音频"
@@ -645,6 +660,8 @@ exportPreview:
   screenshotsHint: "关闭后将生成更紧凑的纯文字文档"
   stepUrls: "步骤链接"
   stepUrlsHint: "显示每个步骤发生的页面地址"
+  firstLineLink: "首行链接"
+  firstLineLinkHint: "在标题之前的第一行填入第一个步骤的链接"
   imageScale: "截图大小"
   scale_small: "小"
   scale_medium: "中"
@@ -892,9 +909,11 @@ import:
   title: "导入指南"
   dialogDescription: "将指南文件添加到资料库前，请先查看"
   button: "导入"
-  dropHere: "拖入 .mimik 文件即可导入"
+  dropHere: "拖入 .mimik 或 .zip 文件即可导入"
   reading: "正在读取文件"
   confirm: "添加到资料库"
+  confirmMany: 将 $1 份指南添加到资料库
+  someFailed: 有 $1 个文件无法读取
   cancel: "取消"
   guideMeHint: "录制于 $1。“引导我”只能在该网站上回放。"
   noteRedacted: "模糊区域已被作者移除，无法恢复。"
