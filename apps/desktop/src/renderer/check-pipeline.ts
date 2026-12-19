@@ -31,7 +31,7 @@ window.mimik.onRequest('mimik:check:screenshotSrc', async (payload) => {
 window.mimik.onRequest('mimik:check:screenshotIds', () => allScreenshotIds());
 
 window.mimik.onRequest('mimik:check:defaultLogo', () =>
-  fetch(assetUrl('/mimik-mark.png'))
+  fetch(assetUrl('/replaydo-mark.png'))
     .then((response) => response.ok)
     .catch(() => false),
 );

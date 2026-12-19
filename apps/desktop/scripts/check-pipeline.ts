@@ -548,7 +548,7 @@ app.whenReady().then(async () => {
   results.push({
     name: 'exports can load the default logo',
     ok: defaultLogo === true,
-    detail: defaultLogo ? 'mimik-mark.png served beside the page' : 'mimik-mark.png did not load',
+    detail: defaultLogo ? 'replaydo-mark.png served beside the page' : 'replaydo-mark.png did not load',
   });
 
   await ask(win.webContents, 'mimik:check:cleanup', [guideId, activeGuide], 30_000);

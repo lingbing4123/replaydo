@@ -26,7 +26,7 @@ exactly as the extension does. The preload exposes `window.mimik` with context i
   seven, `get-windows` carries both Mac architectures), and `asarUnpack` lifts them all out of the
   asar where Gatekeeper can see them. macOS walks every code item in a bundle and rejects the whole
   app when it meets one it cannot evaluate, so a Windows DLL or an arm64 binary inside an Intel
-  build makes a correctly signed, notarised app refuse to open with "Apple could not verify Mimik is
+  build makes a correctly signed, notarised app refuse to open with "Apple could not verify Replaydo is
   free of malware". `scripts/foreign-binaries.cjs` classifies by Mach-O, PE and ELF magic rather
   than by path, because upstream directory names lie: `uiohook-napi/prebuilds/linux-arm64` holds an
   x86-64 binary. Run it directly to check a packed app, which is what the macOS release does before

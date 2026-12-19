@@ -3,7 +3,7 @@ import { useCardOnIcon } from '@/ui/shared/hooks/use-card-on-icon';
 import { useRecordingCard } from '@/ui/shared/hooks/use-recording-card';
 import { requestMicrophoneAccess } from '@/ui/shared/lib/request-microphone-access';
 import { validateApiKey } from '@/ui/shared/lib/validate-api-key';
-import { openMimik } from './lib/open-mimik';
+import { openReplaydo } from './lib/open-replaydo';
 import { BlurRow } from './steps/BlurRow';
 import { PinCard } from './steps/PinCard';
 import { RecordingStep } from './steps/RecordingStep';
@@ -20,7 +20,7 @@ export function OnboardingApp() {
       extraRows={<BlurRow />}
       extraStep={(nav) => <RecordingStep {...nav} />}
       readyAside={<PinCard />}
-      onFinish={() => void openMimik(card)}
+      onFinish={() => void openReplaydo(card)}
     />
   );
 }

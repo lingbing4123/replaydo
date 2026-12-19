@@ -86,10 +86,10 @@ describe('loadBranding', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it('reaches for the packaged Mimik fallback when no logo is stored', async () => {
+  it('reaches for the packaged replaydo fallback when no logo is stored', async () => {
     await loadBranding();
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(String(vi.mocked(fetch).mock.calls[0]![0])).toContain('mimik-mark.png');
+    expect(String(vi.mocked(fetch).mock.calls[0]![0])).toContain('replaydo-mark.png');
   });
 });
 

@@ -1,6 +1,6 @@
-# Mimik
+# Replaydo
 
-Mimik records a workflow and turns each action into a step: a screenshot, the element acted on and
+Replaydo records a workflow and turns each action into a step: a screenshot, the element acted on and
 a description. The guide can then be edited, replayed on a live page (Guide Me) or exported. There
 are two surfaces with one codebase, a Chrome extension and an Electron desktop app for Windows and
 macOS.

@@ -7,7 +7,7 @@ import { navigate } from '../../navigation/lib/navigate';
 import { useFullview } from '../../stores/use-fullview';
 import type { LibraryCategory } from '../types';
 import { CardMenu } from './CardMenu';
-import { MimikEyes } from './MimikEyes';
+import { ReplaydoEyes } from './ReplaydoEyes';
 
 interface GuideGridViewProps {
   columns: number;
@@ -77,7 +77,7 @@ export function GuideGridView({
                   readOnly
                 />
               ) : (
-                <MimikEyes />
+                <ReplaydoEyes />
               )}
               {guide.starred && (
                 <span className="absolute right-2 top-2 flex items-center justify-center w-[26px] h-[26px] rounded-lg bg-card/90 shadow-sm text-foreground">

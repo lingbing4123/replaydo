@@ -7,7 +7,7 @@ export default defineConfig({
   imports: false,
   i18n: { localesDir: '../../packages/locales' },
   webExt: {
-    chromiumArgs: ['--user-data-dir=/tmp/mimik-dev-profile', '--window-size=1280,800', '--window-position=0,0', '--force-device-scale-factor=1.25'],
+    chromiumArgs: ['--user-data-dir=/tmp/replaydo-dev-profile', '--window-size=1280,800', '--window-position=0,0', '--force-device-scale-factor=1.25'],
   },
   zip: {
     sourcesRoot: '../..',

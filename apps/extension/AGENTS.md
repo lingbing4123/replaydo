@@ -40,7 +40,7 @@ Guide changes cross contexts on the `mimik-guides` BroadcastChannel. The message
 ## Things that break quietly
 
 - Every overlay drawn into a page is built by `createOverlayRoot`: a closed shadow root carrying
-  `data-mimik-ignore`. Without the attribute, Mimik records and blurs its own UI.
+  `data-mimik-ignore`. Without the attribute, Replaydo records and blurs its own UI.
 - `BlurManager.start()` re-checks `active` after every `await` before mounting the panel.
 - A `vi.mock` path must name the file the function lives in, not its folder. A stale path mocks
   nothing and does not fail.

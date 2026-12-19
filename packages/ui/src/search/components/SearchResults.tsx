@@ -4,7 +4,7 @@ import { CornerDownLeft } from 'lucide-react';
 import { FaviconImg } from '../../common/components/FaviconImg';
 import { formatDateShort } from '../../common/lib/format-date-short';
 import { ScreenshotView } from '../../guide/components/ScreenshotView';
-import { MimikEyes } from '../../library/components/MimikEyes';
+import { ReplaydoEyes } from '../../library/components/ReplaydoEyes';
 import type { GuidePlace } from '../../library/types';
 import { MatchText } from './MatchText';
 
@@ -46,7 +46,7 @@ export function SearchResults({ guides, thumbnails, places, query, selected, onS
                   readOnly
                 />
               ) : (
-                <MimikEyes />
+                <ReplaydoEyes />
               )}
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">

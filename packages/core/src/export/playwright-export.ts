@@ -169,7 +169,7 @@ function screenshotSuffix(number: number): string {
 const TS_HIGHLIGHT_HELPERS = `async function highlight(locator: Locator) {
   await locator.evaluate((el) => {
     const ring = document.createElement('div');
-    ring.setAttribute('data-mimik-highlight', '');
+    ring.setAttribute('data-replaydo-highlight', '');
     const rect = el.getBoundingClientRect();
     const width = Math.max(rect.width, ${MIN_TARGET_RING_PX});
     const height = Math.max(rect.height, ${MIN_TARGET_RING_PX});
@@ -191,14 +191,14 @@ const TS_HIGHLIGHT_HELPERS = `async function highlight(locator: Locator) {
 
 async function clearHighlight(locator: Locator) {
   await locator.evaluate(() => {
-    document.querySelectorAll('[data-mimik-highlight]').forEach((node) => node.remove());
+    document.querySelectorAll('[data-replaydo-highlight]').forEach((node) => node.remove());
   });
 }`;
 
 const PY_HIGHLIGHT_HELPERS = `def highlight(locator):
     locator.evaluate("""(el) => {
       const ring = document.createElement('div');
-      ring.setAttribute('data-mimik-highlight', '');
+      ring.setAttribute('data-replaydo-highlight', '');
       const rect = el.getBoundingClientRect();
       const width = Math.max(rect.width, ${MIN_TARGET_RING_PX});
       const height = Math.max(rect.height, ${MIN_TARGET_RING_PX});
@@ -220,7 +220,7 @@ const PY_HIGHLIGHT_HELPERS = `def highlight(locator):
 
 def clear_highlight(locator):
     locator.evaluate("""() => {
-      document.querySelectorAll('[data-mimik-highlight]').forEach((node) => node.remove());
+      document.querySelectorAll('[data-replaydo-highlight]').forEach((node) => node.remove());
     }""")`;
 
 function tsAssertion(step: Step, name: string): string[] {

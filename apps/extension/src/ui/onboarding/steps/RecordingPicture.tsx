@@ -43,7 +43,7 @@ export function RecordingPicture({ card }: { card: boolean }) {
 
       {card && (
         <div
-          className="absolute right-[6%] bottom-[8%] flex w-[42%] flex-col gap-[7px] rounded-[6px] p-[6%] shadow-[0_6px_16px_rgba(30,27,75,0.3)] animate-[mimik-float_3.6s_ease-in-out_infinite] motion-reduce:animate-none"
+          className="absolute right-[6%] bottom-[8%] flex w-[42%] flex-col gap-[7px] rounded-[6px] p-[6%] shadow-[0_6px_16px_rgba(30,27,75,0.3)] animate-[replaydo-float_3.6s_ease-in-out_infinite] motion-reduce:animate-none"
           style={{ backgroundColor: NAVY }}
         >
           <div className="flex items-center gap-[5%]">

@@ -9,7 +9,7 @@ come from npm packages. Do not add them here.
   over a blocking zbus connection with a 300 ms timeout per call. `turn_on_accessibility` switches
   the bus on when a capture is armed, because some toolkits only join it once it is on, and leaves a
   marker file so a crashed run can be undone at the next launch. `restore_accessibility` switches it
-  back off when the capture ends or Mimik quits, unless it was already on, someone else changed it
+  back off when the capture ends or Replaydo quits, unless it was already on, someone else changed it
   meanwhile or a screen reader is running (`keeps_bus_on`). Both run in order on one thread of their
   own, never on Electron's main thread. A restore cancels a turn-on that has not started yet, and
   `settle_accessibility` waits for that thread at quit.

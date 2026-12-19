@@ -4,7 +4,7 @@ import { normalizeHex } from '@/core/screenshot/color';
 import { DEFAULT_TARGET_COLOR, TARGET_COLORS } from '@/core/screenshot/types';
 
 const BRAND_LOGO_MAX_WIDTH = 320;
-const FALLBACK_LOGO_PATH = '/mimik-mark.png';
+const FALLBACK_LOGO_PATH = '/replaydo-mark.png';
 
 export const DEFAULT_BRAND_COLOR = '#1E1B4B';
 

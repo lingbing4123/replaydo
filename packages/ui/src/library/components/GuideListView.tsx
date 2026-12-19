@@ -8,7 +8,7 @@ import { navigate } from '../../navigation/lib/navigate';
 import { useFullview } from '../../stores/use-fullview';
 import type { LibraryCategory } from '../types';
 import { CardMenu } from './CardMenu';
-import { MimikEyes } from './MimikEyes';
+import { ReplaydoEyes } from './ReplaydoEyes';
 
 interface GuideListViewProps {
   category: LibraryCategory;
@@ -71,7 +71,7 @@ export function GuideListView({
                   readOnly
                 />
               ) : (
-                <MimikEyes />
+                <ReplaydoEyes />
               )}
             </div>
             <div className="flex-1 min-w-0 flex flex-col gap-1">
