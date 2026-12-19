@@ -661,6 +661,7 @@ exportPreview:
   quality_high: "Hoch"
   quality_medium: "Mittel"
   quality_low: "Niedrig"
+  exportSettings: "Exporteinstellungen"
 videoPlayer:
   stepCount: "$1 Schritte"
   previousStep: "Vorheriger Schritt"

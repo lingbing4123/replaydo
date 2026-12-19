@@ -731,6 +731,7 @@ exportPreview:
   quality_high: "高"
   quality_medium: "中"
   quality_low: "低"
+  exportSettings: "エクスポート設定"
 videoPlayer:
   stepCount: "$1ステップ"
   previousStep: "前のステップ"

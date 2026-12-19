@@ -731,6 +731,7 @@ exportPreview:
   quality_high: "높음"
   quality_medium: "보통"
   quality_low: "낮음"
+  exportSettings: "내보내기 설정"
 videoPlayer:
   stepCount: "단계 $1개"
   previousStep: "이전 단계"
