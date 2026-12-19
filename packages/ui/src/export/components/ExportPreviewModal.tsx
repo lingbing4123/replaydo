@@ -135,35 +135,6 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
 
         <div className="flex h-[74vh] min-h-[420px]">
           <div className="w-[268px] shrink-0 border-r border-border p-4 space-y-4 overflow-y-auto">
-            <div className="pb-3 border-b border-border">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="text-[12px] font-semibold text-foreground">
-                  {i18n.t('exportPreview.exportSettings')}
-                </span>
-                <span className="h-px flex-1 bg-border" />
-              </div>
-              <div className="space-y-1.5">
-                {formats.map(({ key, icon: Icon, label }) => {
-                  const cancellable = doc.running === key && (key === 'video' || key === 'gif');
-                  return (
-                    <Button
-                      key={key}
-                      size="sm"
-                      variant="ghost"
-                      disabled={doc.running !== null && !cancellable}
-                      onClick={() => (cancellable ? doc.cancel() : doc.run(key))}
-                      className="w-full justify-start gap-2 border border-border hover:border-accent"
-                    >
-                      {doc.running === key ? <Loader2 size={14} className="animate-spin" /> : <Icon size={14} />}
-                      {cancellable
-                        ? i18n.t('exportMenu.cancelProgress', [String(Math.round(doc.progress * 100))])
-                        : i18n.t('exportPreview.download', [label])}
-                    </Button>
-                  );
-                })}
-              </div>
-            </div>
-
             <div className="space-y-3">
               {toggles.map(({ key, label, hint }) => (
                 <div key={key} className="flex items-start justify-between gap-3">
@@ -366,29 +337,88 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
                 </p>
               )}
             </div>
+
+            <div className="pt-3 border-t border-border">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-[12px] font-semibold text-foreground">
+                  {i18n.t('exportPreview.exportSettings')}
+                </span>
+                <span className="h-px flex-1 bg-border" />
+              </div>
+              <div className="space-y-1.5">
+                {formats.map(({ key, icon: Icon, label }) => {
+                  const cancellable = doc.running === key && (key === 'video' || key === 'gif');
+                  return (
+                    <Button
+                      key={key}
+                      size="sm"
+                      variant="ghost"
+                      disabled={doc.running !== null && !cancellable}
+                      onClick={() => (cancellable ? doc.cancel() : doc.run(key))}
+                      className="w-full justify-start gap-2 border border-border hover:border-accent"
+                    >
+                      {doc.running === key ? <Loader2 size={14} className="animate-spin" /> : <Icon size={14} />}
+                      {cancellable
+                        ? i18n.t('exportMenu.cancelProgress', [String(Math.round(doc.progress * 100))])
+                        : i18n.t('exportPreview.download', [label])}
+                    </Button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           <div className="flex-1 flex flex-col overflow-hidden">
-            {video.supported && (
-              <div className="shrink-0 flex items-center gap-1.5 px-3 py-2 border-b border-border">
-                {modes.map(({ key, icon: Icon, label }) => (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={mode === key}
-                    onClick={() => setMode(key)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[11px] transition-colors ${
-                      mode === key
-                        ? 'border-chip-on-border bg-tab-on text-chip-on-foreground'
-                        : 'border-chip-border bg-chip text-muted-foreground hover:border-chip-hover-border hover:bg-chip-hover hover:text-foreground'
-                    }`}
-                  >
-                    <Icon size={13} />
-                    {label}
-                  </button>
-                ))}
+            <div className="shrink-0 border-b border-border">
+              <div className="flex flex-wrap items-center gap-1.5 px-3 py-2">
+                {video.supported &&
+                  modes.map(({ key, icon: Icon, label }) => (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={mode === key}
+                      onClick={() => setMode(key)}
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[11px] transition-colors ${
+                        mode === key
+                          ? 'border-chip-on-border bg-tab-on text-chip-on-foreground'
+                          : 'border-chip-border bg-chip text-muted-foreground hover:border-chip-hover-border hover:bg-chip-hover hover:text-foreground'
+                      }`}
+                    >
+                      <Icon size={13} />
+                      {label}
+                    </button>
+                  ))}
+                {video.supported && <span className="mx-1 h-4 w-px bg-border" />}
+                {formats.map(({ key, icon: Icon, label }) => {
+                  const cancellable = doc.running === key && (key === 'video' || key === 'gif');
+                  return (
+                    <Button
+                      key={key}
+                      size="sm"
+                      variant="ghost"
+                      disabled={doc.running !== null && !cancellable}
+                      onClick={() => (cancellable ? doc.cancel() : doc.run(key))}
+                      className="h-7 gap-1 border border-border px-2 text-[11px] hover:border-accent"
+                    >
+                      {doc.running === key ? <Loader2 size={12} className="animate-spin" /> : <Icon size={12} />}
+                      {cancellable
+                        ? i18n.t('exportMenu.cancelProgress', [String(Math.round(doc.progress * 100))])
+                        : label}
+                    </Button>
+                  );
+                })}
               </div>
-            )}
+              {typedStepCount > 0 && (
+                <p className="flex items-start gap-1.5 px-3 pb-2 text-[10px] leading-snug text-foreground">
+                  <TriangleAlert size={12} className="shrink-0 mt-px text-accent" />
+                  <span>
+                    {typedStepCount === 1
+                      ? i18n.t('exportPreview.bundleTypedWarning', [String(typedStepCount)])
+                      : i18n.t('exportPreview.bundleTypedWarningPlural', [String(typedStepCount)])}
+                  </span>
+                </p>
+              )}
+            </div>
 
             <div className={`flex-1 relative overflow-hidden ${mode === 'document' ? 'bg-[#3F3F46]' : 'bg-secondary'}`}>
               {mode === 'document' ? (

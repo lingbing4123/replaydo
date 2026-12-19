@@ -524,7 +524,7 @@ app.whenReady().then(async () => {
   splash.destroy();
   check(
     'the loading screen draws the mascot, the name and the bar',
-    splashed.word === 'Mimik' && (splashed.paths ?? 0) >= 5 && splashed.meter === true,
+    splashed.word === 'replaydo' && (splashed.paths ?? 0) >= 5 && splashed.meter === true,
     `wordmark ${splashed.word}, ${splashed.paths} mascot paths, bar ${splashed.meter}`,
   );
 

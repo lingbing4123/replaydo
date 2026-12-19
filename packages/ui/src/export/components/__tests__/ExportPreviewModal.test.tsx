@@ -367,7 +367,7 @@ describe('ExportPreviewModal video progress', () => {
     exportGuideAsVideo.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
 
     fireEvent.click(screen.getByRole('button', { name: 'exportPreview.download[exportMenu.video]' }));
-    const cancel = await screen.findByRole('button', { name: /exportMenu\.cancelProgress/ });
+    const cancel = (await screen.findAllByRole('button', { name: /exportMenu\.cancelProgress/ }))[0]!;
     fireEvent.click(cancel);
     await act(async () => finish({ blob: new Blob(['video']), extension: 'mp4', chapters: [] }));
 
