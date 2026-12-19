@@ -70,8 +70,8 @@ jobs:
           ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
-          app=$(find apps/desktop/dist -maxdepth 2 -name 'Mimik.app' -print -quit)
-          if [ -z "$app" ]; then echo "No Mimik.app in apps/desktop/dist"; exit 1; fi
+          app=$(find apps/desktop/dist -maxdepth 2 -name 'replaydo.app' -print -quit)
+          if [ -z "$app" ]; then echo "No replaydo.app in apps/desktop/dist"; exit 1; fi
           node apps/desktop/scripts/foreign-binaries.cjs "$app" darwin "$ARCH"
 
           loose=$(/bin/ls "$app/Contents" | grep -vxE '_CodeSignature|CodeResources|Frameworks|Info\.plist|MacOS|PkgInfo|Resources|Library|XPCServices|PlugIns|Helpers|version\.plist|embedded\.provisionprofile' || true)
@@ -83,6 +83,6 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: mimik-macos-${{ matrix.arch }}
+          name: replaydo-macos-${{ matrix.arch }}
           path: apps/desktop/dist/*.dmg
           if-no-files-found: error

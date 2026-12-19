@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest something Mimik should do
+description: Suggest something Replaydo should do
 title: "[Feature] "
 labels: [enhancement]
 body:
@@ -33,7 +33,7 @@ body:
     id: problem
     attributes:
       label: The problem
-      description: What are you trying to do that Mimik makes hard today?
+      description: What are you trying to do that Replaydo makes hard today?
     validations:
       required: true
 

@@ -24,7 +24,7 @@ Closes #
 
 ## Both apps
 
-<!-- Mimik is one codebase with two apps: the browser extension and the desktop app. -->
+<!-- Replaydo is one codebase with two apps: the browser extension and the desktop app. -->
 
 - [ ] This change applies to: extension / desktop / both <!-- delete the ones that don't apply -->
 - [ ] If it applies to both, it lives in `packages/core` or `packages/ui`, or the other app got the same change
@@ -39,7 +39,7 @@ Closes #
 
 ## Screenshots
 
-<!-- Required for any UI change. Mimik is a visual tool and a green test run
+<!-- Required for any UI change. Replaydo is a visual tool and a green test run
      does not show whether a guide still looks right. -->
 
 ## Checklist

@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Mimik does not work
+description: Something in Replaydo does not work
 title: "[Bug] "
 labels: [bug]
 body:
@@ -14,7 +14,7 @@ body:
           required: true
         - label: I can reproduce it on the latest version.
           required: false
-        - label: "Extension only: I can reproduce it in a clean browser profile with Mimik as the only extension."
+        - label: "Extension only: I can reproduce it in a clean browser profile with Replaydo as the only extension."
           required: false
 
   - type: markdown
@@ -86,7 +86,7 @@ body:
       description: The desktop app shows its version in the tray menu.
       render: text
       placeholder: |
-        - Mimik version: 1.3.0
+        - Replaydo version: 1.3.0
         - OS: macOS 15, Windows 11, Ubuntu 26.04
         - Browser, for the extension: Chrome 140 / Firefox 145 / Edge 140
         - Desktop app installed from: installer / Microsoft Store / Homebrew / AppImage / deb / rpm
@@ -99,9 +99,9 @@ body:
     attributes:
       label: Console errors
       description: >
-        Extension in Chrome: chrome://extensions, Mimik, "service worker", Console.
+        Extension in Chrome: chrome://extensions, Replaydo, "service worker", Console.
         Extension in Firefox: about:debugging, Inspect. Paste anything red.
-        Desktop app: paste any error message Mimik showed, word for word.
+        Desktop app: paste any error message Replaydo showed, word for word.
       render: text
 
   - type: textarea
