@@ -1,5 +1,5 @@
 {
-  "name": "kikimo",
+  "name": "replaydo",
   "version": "2.0.0",
   "description": "",
   "keywords": [],
@@ -7,11 +7,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingbing4123/kikimo.git"
+    "url": "git+https://github.com/lingbing4123/replaydo.git"
   },
-  "homepage": "https://github.com/lingbing4123/kikimo",
+  "homepage": "https://github.com/lingbing4123/replaydo",
   "bugs": {
-    "url": "https://github.com/lingbing4123/kikimo/issues"
+    "url": "https://github.com/lingbing4123/replaydo/issues"
   },
   "scripts": {
     "dev": "wxt",

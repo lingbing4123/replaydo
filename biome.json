@@ -113,12 +113,7 @@
               "options": {
                 "patterns": [
                   {
-                    "group": [
-                      "@mimik/ui/**",
-                      "!@mimik/ui/env",
-                      "!@mimik/ui/global.css",
-                      "!@mimik/ui/common/lib/mascot-shapes"
-                    ],
+                    "group": ["@mimik/ui/**", "!@mimik/ui/env", "!@mimik/ui/global.css"],
                     "message": "Import from '@mimik/ui'. Add the export to packages/ui/src/index.ts if it is missing."
                   }
                 ]

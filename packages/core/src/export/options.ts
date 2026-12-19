@@ -61,6 +61,7 @@ export interface ExportOptions {
   bundleStripInputs: boolean;
   bundleUrls: BundleUrlMode;
   voiceover: boolean;
+  playwrightScreenshots: boolean;
 }
 
 export const DEFAULT_EXPORT_OPTIONS: ExportOptions = {
@@ -79,6 +80,7 @@ export const DEFAULT_EXPORT_OPTIONS: ExportOptions = {
   bundleStripInputs: true,
   bundleUrls: 'path',
   voiceover: false,
+  playwrightScreenshots: false,
 };
 
 const bool = (value: unknown, fallback: boolean) => (typeof value === 'boolean' ? value : fallback);
@@ -113,6 +115,7 @@ export function normaliseExportOptions(value: unknown): ExportOptions {
       ? (raw.bundleUrls as BundleUrlMode)
       : DEFAULT_EXPORT_OPTIONS.bundleUrls,
     voiceover: bool(raw.voiceover, DEFAULT_EXPORT_OPTIONS.voiceover),
+    playwrightScreenshots: bool(raw.playwrightScreenshots, DEFAULT_EXPORT_OPTIONS.playwrightScreenshots),
   };
 }
 

@@ -82,6 +82,15 @@ describe('captureMachine', () => {
     expect(actor.getSnapshot().context.currentUrl).toBe('https://app.dev/dashboard');
   });
 
+  it('keeps the reference guide id while recording and clears it on stop', () => {
+    const actor = startActor();
+    actor.send({ type: 'START_RECORDING', url: 'https://app.dev/dashboard', referenceGuideId: 'ref-1' });
+    expect(actor.getSnapshot().context.referenceGuideId).toBe('ref-1');
+
+    actor.send({ type: 'STOP_RECORDING' });
+    expect(actor.getSnapshot().context.referenceGuideId).toBeNull();
+  });
+
   it('defaults currentUrl to empty string when url is omitted', () => {
     const actor = startActor();
     actor.send({ type: 'START_RECORDING' });

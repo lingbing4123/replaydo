@@ -13,7 +13,18 @@ import { paginatePreview } from '@mimik/core/export/preview';
 import type { VoiceoverSkip } from '@mimik/core/export/video-export';
 import { STEP_SECONDS } from '@mimik/core/export/video-support';
 import type { Guide, Screenshot, Step } from '@mimik/core/guides/types';
-import { FileCode, FileDown, FileImage, FileText, Loader2, Package, TriangleAlert, Video, Volume2 } from 'lucide-react';
+import {
+  FileCode,
+  FileDown,
+  FileImage,
+  FileSpreadsheet,
+  FileText,
+  Loader2,
+  Package,
+  TriangleAlert,
+  Video,
+  Volume2,
+} from 'lucide-react';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Switch } from '../../common/components/Switch';
 import { Button } from '../../components/ui/button';
@@ -79,6 +90,11 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
       hint: i18n.t('exportPreview.firstLineLinkHint'),
     },
     {
+      key: 'playwrightScreenshots',
+      label: i18n.t('exportPreview.playwrightScreenshots'),
+      hint: i18n.t('exportPreview.playwrightScreenshotsHint'),
+    },
+    {
       key: 'stepDescriptions',
       label: i18n.t('exportPreview.stepDescriptions'),
       hint: i18n.t('exportPreview.stepDescriptionsHint'),
@@ -96,9 +112,12 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
     { key: 'docx', icon: FileText, label: i18n.t('exportMenu.docx') },
     { key: 'html', icon: FileCode, label: i18n.t('exportMenu.html') },
     { key: 'markdown', icon: FileText, label: i18n.t('exportMenu.markdown') },
+    { key: 'csv', icon: FileSpreadsheet, label: i18n.t('exportMenu.csv') },
+    { key: 'playwright-ts', icon: FileCode, label: i18n.t('exportMenu.playwrightTs') },
+    { key: 'playwright-python', icon: FileCode, label: i18n.t('exportMenu.playwrightPython') },
     { key: 'gif', icon: FileImage, label: i18n.t('exportMenu.gif') },
     ...(video.supported ? [{ key: 'video' as const, icon: Video, label: i18n.t('exportMenu.video') }] : []),
-    { key: 'bundle', icon: Package, label: i18n.t('exportMenu.bundle') },
+    { key: 'replaydo', icon: Package, label: i18n.t('exportMenu.replaydo') },
   ];
 
   return (

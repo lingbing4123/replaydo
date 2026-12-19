@@ -1,6 +1,15 @@
 import { isLive } from '@mimik/core/capture/is-live';
 import { logger } from '@mimik/core/logger';
-import { Button, ImportGuideModal, Input, Segmented, TooltipProvider, UpdateNotice, VoiceNotice } from '@mimik/ui';
+import {
+  Button,
+  ImportGuideModal,
+  Input,
+  MascotIcon,
+  Segmented,
+  TooltipProvider,
+  UpdateNotice,
+  VoiceNotice,
+} from '@mimik/ui';
 import { ArrowDownWideNarrow, Globe, LayoutDashboard, Search, Settings, Video } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { browser, i18n } from '#imports';
@@ -27,7 +36,6 @@ import { GuideMeView } from './GuideMeView';
 import { ImportGuideButton } from './ImportGuideButton';
 import { LibraryView } from './LibraryView';
 import { openDashboard } from './lib/open-dashboard';
-import { MascotIcon } from './MascotIcon';
 import { RecordingView } from './RecordingView';
 
 type View =
@@ -52,6 +60,7 @@ export function App() {
   const [voiceStarted, setVoiceStarted] = useState(false);
   const [paused, setPaused] = useState(false);
   const [pauseReason, setPauseReason] = useState<PauseReason | null>(null);
+  const [referenceGuideId, setReferenceGuideId] = useState<string | null>(null);
 
   useEffect(() => {
     let wasLive = false;
@@ -73,6 +82,7 @@ export function App() {
         const isPaused = update.state === CaptureState.PAUSED;
         setPaused(isPaused);
         setPauseReason(isPaused ? (update.pauseReason ?? null) : null);
+        setReferenceGuideId(update.referenceGuideId ?? null);
         if (live && !wasLive) setAiFailure(null);
         if (!live && wasLive) setView((prev) => (prev.name === 'recording' ? { name: 'library' } : prev));
         wasLive = live;
@@ -150,6 +160,22 @@ export function App() {
     }
   }, []);
 
+  const startReferenceRecording = useCallback(async (referenceGuideId: string): Promise<boolean> => {
+    if (!(await requestHostPermissions())) return false;
+    const tab = await getActiveTab();
+    const url = tab?.url || tab?.pendingUrl || '';
+    if (!isRecordableUrl(url)) return false;
+    try {
+      const res = await sendMessage('startRecording', { url, referenceGuideId });
+      setReferenceGuideId(referenceGuideId);
+      if (res.guideId) setView({ name: 'recording', guideId: res.guideId });
+      return true;
+    } catch (err) {
+      logger.error(' START_RECORDING (reference) error', err);
+      return false;
+    }
+  }, []);
+
   const handleStopRecording = useCallback(async () => {
     try {
       const res = await sendMessage('stopRecording', undefined);
@@ -176,6 +202,7 @@ export function App() {
       return (
         <RecordingView
           guideId={view.guideId}
+          referenceGuideId={referenceGuideId}
           onStop={handleStopRecording}
           onDiscard={handleDiscardRecording}
           voice={voice}
@@ -215,6 +242,7 @@ export function App() {
           guideId={view.guideId}
           onBack={() => setView({ name: 'library' })}
           onGuideMe={(id) => setView({ name: 'guideme', guideId: id })}
+          onReferenceRecord={startReferenceRecording}
         />
       );
     }
@@ -319,6 +347,7 @@ export function App() {
             isAlive={isAlive}
             searchQuery={search}
             sort={librarySort}
+            onReferenceRecord={startReferenceRecording}
             onAutoReplay={(guideId, overrides) => {
               void sendMessage('startReplay', { guideId, ...(overrides ? { overrides } : {}) }).then((result) => {
                 if (result.started) setView({ name: 'guideme', guideId });

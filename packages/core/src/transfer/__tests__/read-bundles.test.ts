@@ -26,8 +26,27 @@ describe('reading one picked batch', () => {
     expect(readBundle).toHaveBeenCalledWith(file);
   });
 
+  it('reads a lone replaydo file', async () => {
+    const file = new File(['single'], 'report.replaydo');
+
+    const result = await readBundles([file]);
+
+    expect(result.rejected).toBe(0);
+    expect(result.bundles).toHaveLength(1);
+    expect(readBundle).toHaveBeenCalledWith(file);
+  });
+
   it('reads every bundle inside an archive', async () => {
     const file = archive({ 'first.mimik': 'one', 'second.mimik': 'two', 'notes.txt': 'ignored' });
+
+    const result = await readBundles([file]);
+
+    expect(result.rejected).toBe(0);
+    expect(result.bundles).toHaveLength(2);
+  });
+
+  it('reads replaydo files inside an archive', async () => {
+    const file = archive({ 'first.replaydo': 'one', 'second.replaydo': 'two', 'notes.txt': 'ignored' });
 
     const result = await readBundles([file]);
 

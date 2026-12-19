@@ -52,10 +52,17 @@ export interface CardPrint {
   aim: CardAim | null;
 }
 
+export interface CardReferenceStep {
+  number: number;
+  title: string;
+  src?: string | null;
+}
+
 export interface CardView {
   state: CaptureStateValue;
   pauseReason: PauseReason | null;
   step: CardStep | null;
+  referenceStep?: CardReferenceStep | null;
   busy: boolean;
   progress: CardProgress;
   print: CardPrint;

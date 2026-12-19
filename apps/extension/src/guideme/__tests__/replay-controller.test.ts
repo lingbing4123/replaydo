@@ -307,4 +307,22 @@ describe('ReplayController', () => {
     expect(keys).toEqual(['Enter']);
     expect(sent('guideMeStepCompleted')).toHaveLength(1);
   });
+
+  it('reports a step whose assertion does not pass', async () => {
+    painted<HTMLButtonElement>('<button data-testid="save">Save</button>');
+
+    await start(step({ assertion: { kind: 'text-equals', value: 'Done' } }));
+
+    expect(sent('replayStepFailed')).toEqual([['replayStepFailed', { stepIndex: 0, reason: 'assertion-failed' }]]);
+    expect(sent('guideMeStepCompleted')).toHaveLength(0);
+  });
+
+  it('completes a step whose assertion passes', async () => {
+    painted<HTMLButtonElement>('<button data-testid="save">Save</button>');
+
+    await start(step({ assertion: { kind: 'text-equals', value: 'Save' } }));
+
+    expect(sent('replayStepFailed')).toHaveLength(0);
+    expect(sent('guideMeStepCompleted')).toHaveLength(1);
+  });
 });

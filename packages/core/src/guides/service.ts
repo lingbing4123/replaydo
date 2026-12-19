@@ -13,6 +13,8 @@ export const getTrashedGuides: GuideStore['getTrashedGuides'] = (...args) => sto
 export const updateGuideTitle: GuideStore['updateGuideTitle'] = (...args) => store.updateGuideTitle(...args);
 export const updateGuideDescription: GuideStore['updateGuideDescription'] = (...args) =>
   store.updateGuideDescription(...args);
+export const updateGuideCaseMeta: GuideStore['updateGuideCaseMeta'] = (...args) => store.updateGuideCaseMeta(...args);
+export const getGuideTagOptions: GuideStore['getGuideTagOptions'] = (...args) => store.getGuideTagOptions(...args);
 export const addStepToGuide: GuideStore['addStepToGuide'] = (...args) => store.addStepToGuide(...args);
 export const toggleStar: GuideStore['toggleStar'] = (...args) => store.toggleStar(...args);
 export const softDeleteGuide: GuideStore['softDeleteGuide'] = (...args) => store.softDeleteGuide(...args);
@@ -37,11 +39,17 @@ export const updateStepInputValue: GuideStore['updateStepInputValue'] = (...args
 export const markReplayUnconfirmed: GuideStore['markReplayUnconfirmed'] = (...args) =>
   store.markReplayUnconfirmed(...args);
 export const setStepSkipRule: GuideStore['setStepSkipRule'] = (...args) => store.setStepSkipRule(...args);
+export const setStepAssertion: GuideStore['setStepAssertion'] = (...args) => store.setStepAssertion(...args);
 export const updateStepCapture: GuideStore['updateStepCapture'] = (...args) => store.updateStepCapture(...args);
 export const getStepsForGuide: GuideStore['getStepsForGuide'] = (...args) => store.getStepsForGuide(...args);
 export const findExistingStepIds: GuideStore['findExistingStepIds'] = (...args) => store.findExistingStepIds(...args);
 export const deleteSteps: GuideStore['deleteSteps'] = (...args) => store.deleteSteps(...args);
 export const deleteStep: GuideStore['deleteStep'] = (...args) => store.deleteStep(...args);
+export const mergeSteps: GuideStore['mergeSteps'] = (...args) => store.mergeSteps(...args);
+export const splitStep: GuideStore['splitStep'] = (...args) => store.splitStep(...args);
+export const clearSnapshots: GuideStore['clearSnapshots'] = (...args) => store.clearSnapshots(...args);
+export const clearTranscripts: GuideStore['clearTranscripts'] = (...args) => store.clearTranscripts(...args);
+export const clearVoiceClips: GuideStore['clearVoiceClips'] = (...args) => store.clearVoiceClips(...args);
 export const replaceGuideHost: GuideStore['replaceGuideHost'] = (...args) => store.replaceGuideHost(...args);
 export const getGuideDomain: GuideStore['getGuideDomain'] = (...args) => store.getGuideDomain(...args);
 export const allScreenshotIds: GuideStore['allScreenshotIds'] = (...args) => store.allScreenshotIds(...args);

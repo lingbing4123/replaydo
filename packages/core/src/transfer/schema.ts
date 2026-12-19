@@ -6,6 +6,7 @@ import type {
   ElementMeta,
   ScreenshotBounds,
   Step,
+  StepAssertion,
   StepFrame,
   StepSkipRule,
 } from '@/core/guides/types';
@@ -14,7 +15,9 @@ import type { Annotation, ScreenshotEdits } from '@/core/screenshot/types';
 
 export const BUNDLE_VERSION = 1;
 
+export const REPLAYDO_EXTENSION = 'replaydo';
 export const BUNDLE_EXTENSION = 'mimik';
+export const BUNDLE_EXTENSIONS = [REPLAYDO_EXTENSION, BUNDLE_EXTENSION] as const;
 export const BUNDLE_MIME = 'application/zip';
 export const MANIFEST_PATH = 'manifest.json';
 export const SCREENSHOT_DIR = 'screenshots';
@@ -44,6 +47,8 @@ export interface BundleManifest {
   guide: {
     title: string;
     description?: string;
+    tags?: string[];
+    caseMeta?: { caseId?: string; precondition?: string; expected?: string };
     createdAt: number;
   };
   sourceDomain: string | null;
@@ -125,6 +130,7 @@ const DESCRIPTION_SOURCES: DescriptionSource[] = ['narration', 'ai', 'heuristic'
 const BLOCK_TYPES: BlockType[] = ['heading', 'callout'];
 const CALLOUT_VARIANTS: CalloutVariant[] = ['info', 'warning', 'error', 'success', 'custom'];
 const SKIP_MODES: StepSkipRule['mode'][] = ['manual', 'auto-detect'];
+const ASSERTION_KINDS: StepAssertion['kind'][] = ['exists', 'text-equals', 'text-contains', 'value-equals'];
 const MAX_REASON_LENGTH = 80;
 const MAX_ACTION_LENGTH = 2000;
 
@@ -220,6 +226,8 @@ function parseStep(value: unknown, index: number, stripInputValues: boolean): Bu
 
   const skipRule = parseSkipRule(value.skipRule);
   if (skipRule) step.skipRule = skipRule;
+  const assertion = parseAssertion(value.assertion);
+  if (assertion) step.assertion = assertion;
   const frame = parseFrame(value.frame);
   if (frame) step.frame = frame;
 
@@ -241,6 +249,14 @@ function parseSkipRule(value: unknown): StepSkipRule | undefined {
   };
 }
 
+function parseAssertion(value: unknown): StepAssertion | undefined {
+  if (!isObject(value)) return undefined;
+  const kind = oneOf(value.kind, ASSERTION_KINDS);
+  if (!kind) return undefined;
+  const expected = str(value.value);
+  return { kind, ...(expected !== undefined ? { value: expected } : {}) };
+}
+
 function parseFrame(value: unknown): StepFrame | undefined {
   if (!isObject(value)) return undefined;
   const id = num(value.id);
@@ -249,7 +265,7 @@ function parseFrame(value: unknown): StepFrame | undefined {
   return { id, url };
 }
 
-function parseElementMeta(value: unknown): ElementMeta | null {
+export function parseElementMeta(value: unknown): ElementMeta | null {
   if (!isObject(value)) return null;
   const tag = str(value.tag);
   const cssSelector = str(value.cssSelector);
@@ -345,12 +361,30 @@ export function parseManifest(raw: unknown): BundleManifest {
     .map(parseScreenshot)
     .filter((shot): shot is BundleScreenshot => shot !== null && stepIds.has(shot.stepId));
 
+  const guideTitle = str(guide.title)?.trim() || i18n.t('guide.untitled');
+  const guideTags = Array.isArray(guide.tags)
+    ? guide.tags
+        .map((tag) => str(tag)?.trim())
+        .filter((tag): tag is string => !!tag)
+        .slice(0, 2)
+    : undefined;
+  const rawCase = isObject(guide.caseMeta) ? guide.caseMeta : null;
+  const caseMeta = rawCase
+    ? {
+        ...(str(rawCase.caseId)?.trim() ? { caseId: str(rawCase.caseId)!.trim() } : {}),
+        ...(str(rawCase.precondition)?.trim() ? { precondition: str(rawCase.precondition)!.trim() } : {}),
+        ...(str(rawCase.expected)?.trim() ? { expected: str(rawCase.expected)!.trim() } : {}),
+      }
+    : undefined;
+
   return {
     version,
     exportedAt: num(raw.exportedAt) ?? Date.now(),
     guide: {
-      title: str(guide.title)?.trim() || i18n.t('guide.untitled'),
+      title: guideTitle,
       ...(str(guide.description) ? { description: str(guide.description) } : {}),
+      ...(guideTags && guideTags.length > 0 ? { tags: guideTags } : {}),
+      ...(caseMeta && Object.keys(caseMeta).length > 0 ? { caseMeta } : {}),
       createdAt: num(guide.createdAt) ?? Date.now(),
     },
     sourceDomain: str(raw.sourceDomain) ?? null,

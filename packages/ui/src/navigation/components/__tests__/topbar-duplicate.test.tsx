@@ -9,6 +9,8 @@ const navigate = vi.fn();
 vi.mock('@mimik/core/guides/service', () => ({
   createSnapshot: vi.fn().mockResolvedValue(null),
   duplicateGuide: (...args: unknown[]) => duplicateGuide(...args),
+  getGuideTagOptions: async () => [],
+  onGuidesChanged: () => () => {},
 }));
 
 vi.mock('../../lib/navigate', () => ({
@@ -33,6 +35,10 @@ const storeState = {
   transcriptOpen: false,
   setTranscriptOpen: vi.fn(),
   hasTranscript: false,
+  primaryTagFilter: null,
+  setPrimaryTagFilter: vi.fn(),
+  secondaryTagFilter: null,
+  setSecondaryTagFilter: vi.fn(),
 };
 
 vi.mock('../../../stores/use-fullview', () => ({

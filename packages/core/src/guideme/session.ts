@@ -6,6 +6,7 @@ export type ReplayStatus = 'running' | 'paused' | 'manual';
 export interface ReplayFailure {
   stepIndex: number;
   reason: string;
+  screenshot?: string;
 }
 
 export interface ReplayState {

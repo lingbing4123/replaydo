@@ -71,4 +71,15 @@ describe('getStateUpdate', () => {
     expect(update.pauseReason).toBeNull();
     expect(update.currentGuideId).toBeNull();
   });
+
+  it('carries the reference guide id while recording', async () => {
+    const actor = createActor(captureMachine);
+    actor.start();
+    actor.send({ type: 'START_RECORDING', url: 'https://example.com', referenceGuideId: 'ref-1' });
+    const snapshot = JSON.parse(JSON.stringify(actor.getPersistedSnapshot()));
+
+    const { getStateUpdate } = await loadActor(snapshot);
+
+    expect(getStateUpdate().referenceGuideId).toBe('ref-1');
+  });
 });

@@ -68,10 +68,10 @@ let pendingStart: (() => void) | null = captureWasHeld()
   ? () => mainWindow?.webContents.send('mimik:capture:openSheet')
   : null;
 
-const BUNDLE_SUFFIX = '.mimik';
+const BUNDLE_SUFFIXES = ['.replaydo', '.mimik'];
 
 function bundleArg(argv: string[]): string | null {
-  return argv.find((arg) => arg.toLowerCase().endsWith(BUNDLE_SUFFIX)) ?? null;
+  return argv.find((arg) => BUNDLE_SUFFIXES.some((suffix) => arg.toLowerCase().endsWith(suffix))) ?? null;
 }
 
 let openedFile = bundleArg(process.argv);
@@ -92,7 +92,7 @@ function warmScreenCapture(): void {
   void grabDisplay(screen.getCursorScreenPoint()).catch(() => undefined);
 }
 
-const EXTENSION_URL = 'https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha';
+const EXTENSION_URL = 'https://github.com/lingbing4123/replaydo';
 
 async function explainWayland(): Promise<void> {
   const { response } = await dialog.showMessageBox({
@@ -160,7 +160,7 @@ function refreshTray(): void {
   if (!tray) return;
   const recording = isLive(capture.getSnapshot().value);
   tray.setImage(trayIcon(recording));
-  tray.setToolTip(recording ? mainI18n.t('desktop.trayRecording') : 'kikimo');
+  tray.setToolTip(recording ? mainI18n.t('desktop.trayRecording') : 'replaydo');
 }
 
 function showWindow(): void {
@@ -222,7 +222,7 @@ function closeSplash(then: () => void): void {
   setTimeout(close, Math.max(0, SPLASH_MIN_MS - (Date.now() - splashShownAt)));
 }
 
-const RELEASE_NOTES_URL = 'https://github.com/lingbing4123/kikimo/releases/tag/desktop-v';
+const RELEASE_NOTES_URL = 'https://github.com/lingbing4123/replaydo/releases/tag/desktop-v';
 let updater: ReturnType<typeof createUpdater> | null = null;
 let updateWindow: BrowserWindow | null = null;
 let updatePromptDue = false;
@@ -358,7 +358,7 @@ function refreshTrayMenu(): void {
 
 function createTray(): void {
   tray = new Tray(trayIcon(false));
-  tray.setToolTip('kikimo');
+  tray.setToolTip('replaydo');
   tray.on('click', () => {
     if (isLive(capture.getSnapshot().value)) overlay?.run('stop');
     else showWindow();

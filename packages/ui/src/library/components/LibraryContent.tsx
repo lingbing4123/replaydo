@@ -12,6 +12,7 @@ import {
   softDeleteGuide,
   toggleStar,
 } from '@mimik/core/guides/service';
+import { deriveGuideTags } from '@mimik/core/guides/tag';
 import type { Guide } from '@mimik/core/guides/types';
 import { logger } from '@mimik/core/logger';
 import { ChevronLeft, ChevronRight, Download, Loader2, Trash2, Upload, X } from 'lucide-react';
@@ -59,6 +60,8 @@ export function LibraryContent({ category }: LibraryContentProps) {
     setPage,
     pageSize,
     query,
+    primaryTagFilter,
+    secondaryTagFilter,
     importFiles,
     setImportFiles,
     setCounts,
@@ -80,6 +83,8 @@ export function LibraryContent({ category }: LibraryContentProps) {
     setPage: s.setPage,
     pageSize: s.pageSize,
     query: s.query,
+    primaryTagFilter: s.primaryTagFilter,
+    secondaryTagFilter: s.secondaryTagFilter,
     importFiles: s.importFiles,
     setImportFiles: s.setImportFiles,
     setCounts: s.setCounts,
@@ -100,7 +105,7 @@ export function LibraryContent({ category }: LibraryContentProps) {
   const allGuidesRef = useRef<Guide[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
   const { columns, thumbHeight } = usePageFit(rootRef, display);
-  const key = `${category}:${sort}:${query.trim().toLowerCase()}`;
+  const key = `${category}:${sort}:${query.trim().toLowerCase()}:${primaryTagFilter ?? ''}:${secondaryTagFilter ?? ''}`;
   const shownRef = useRef({ page, pageKey });
   shownRef.current = { page, pageKey };
 
@@ -115,7 +120,14 @@ export function LibraryContent({ category }: LibraryContentProps) {
 
     const source = category === 'starred' ? starred : category === 'trash' ? trashed : all;
     const needle = query.trim().toLowerCase();
-    const matched = needle ? source.filter((guide) => guide.title.toLowerCase().includes(needle)) : source;
+    const searched = needle ? source.filter((guide) => guide.title.toLowerCase().includes(needle)) : source;
+    const matched = searched.filter((guide) => {
+      if (!primaryTagFilter && !secondaryTagFilter) return true;
+      const tags = guide.tags ?? deriveGuideTags(guide.title);
+      if (primaryTagFilter && tags[0] !== primaryTagFilter) return false;
+      if (secondaryTagFilter && tags[1] !== secondaryTagFilter) return false;
+      return true;
+    });
     const current = category === 'recent' ? matched.slice(0, RECENT_LIMIT) : matched;
     allGuidesRef.current = current;
     setTotal(current.length);
@@ -129,7 +141,21 @@ export function LibraryContent({ category }: LibraryContentProps) {
     const cards = await loadCardData(paged);
     setThumbnails(cards.thumbnails);
     setPlaces(cards.places);
-  }, [category, sort, key, pageSize, query, setTotal, setPage, setCounts, setGuides, setThumbnails, setPlaces]);
+  }, [
+    category,
+    sort,
+    key,
+    pageSize,
+    query,
+    primaryTagFilter,
+    secondaryTagFilter,
+    setTotal,
+    setPage,
+    setCounts,
+    setGuides,
+    setThumbnails,
+    setPlaces,
+  ]);
 
   useEffect(() => {
     loadGuides();
@@ -329,7 +355,7 @@ export function LibraryContent({ category }: LibraryContentProps) {
       )}
       {total === null ? (
         <p className="text-sm py-12 text-center text-purple">{i18n.t('common.loading')}</p>
-      ) : total === 0 && query.trim() ? (
+      ) : total === 0 && (query.trim() || primaryTagFilter || secondaryTagFilter) ? (
         <div className="py-12 text-center">
           <p className="text-sm text-purple">{i18n.t('library.noMatchingGuides')}</p>
         </div>

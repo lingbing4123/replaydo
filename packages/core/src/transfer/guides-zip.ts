@@ -2,14 +2,14 @@ import { zipSync } from 'fflate';
 import { safeFilename } from '@/core/export/download';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
 import { exportGuideAsBundle } from './bundle';
-import { BUNDLE_EXTENSION } from './schema';
+import { REPLAYDO_EXTENSION } from './schema';
 
 function uniqueName(name: string, used: Set<string>): string {
   if (!used.has(name)) {
     used.add(name);
     return name;
   }
-  const suffix = `.${BUNDLE_EXTENSION}`;
+  const suffix = `.${REPLAYDO_EXTENSION}`;
   const base = name.endsWith(suffix) ? name.slice(0, -suffix.length) : name;
   let index = 2;
   let next = `${base} (${index})${suffix}`;
@@ -29,7 +29,7 @@ export async function exportGuidesAsZip(
 
   for (const { guide, steps, screenshots } of inputs) {
     const bundle = await exportGuideAsBundle(guide, steps, screenshots);
-    const name = uniqueName(safeFilename(guide.title, BUNDLE_EXTENSION), used);
+    const name = uniqueName(safeFilename(guide.title, REPLAYDO_EXTENSION), used);
     files[name] = [new Uint8Array(await bundle.arrayBuffer()), { level: 0 }];
   }
 

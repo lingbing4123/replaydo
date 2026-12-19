@@ -2,8 +2,8 @@ meta:
   locale: pt-BR
 
 app:
-  name: kikimo
-  store_title: "kikimo: guias passo a passo e tutoriais"
+  name: replaydo
+  store_title: "replaydo: guias passo a passo e tutoriais"
   description: "Grave qualquer tarefa do navegador como um guia passo a passo. Edite, narre com voz e exporte em vídeo, PDF ou DOCX. Código aberto."
 
 common:
@@ -42,6 +42,11 @@ library:
   trashEmptyTitle: Lixeira vazia
   trashEmptySub: "Tudo limpo por aqui!"
   noMatchingGuides: Nenhum guia encontrado
+  untagged: Sem etiqueta
+  primaryTag: Etiqueta principal
+  secondaryTag: Etiqueta secundária
+  allPrimaryTags: Todas as etiquetas principais
+  allSecondaryTags: Todas as etiquetas secundárias
   moveToTrash: "Mover para a lixeira"
   deletePermanently: "Excluir permanentemente"
   openInFullView: "Abrir no painel"
@@ -60,10 +65,10 @@ library:
   sortLabel: "Ordenar guias"
   select: Selecionar
   selectAll: Selecionar tudo
-  exportSelected: Exportar selecionados
+  exportSelected: Exportar para compartilhar
   exportFailed: Não foi possível exportar os guias selecionados
   perPage: "Por página: $1"
-  bundleArchiveName: guias kikimo
+  bundleArchiveName: guias replaydo
   emptyTrash: "Esvaziar lixeira"
   emptyTrashHeading: "Esvaziar a lixeira?"
   emptyTrashMessage: "Os $1 guias da lixeira serão excluídos para sempre. Não dá para desfazer."
@@ -92,6 +97,9 @@ guidemeCompletion:
   title: "Arrasou, campeão!"
   stepsCompleted: "$1 passo concluído."
   stepsCompletedPlural: "Todos os $1 passos concluídos."
+  reportAllSucceeded: "Todos os passos foram reproduzidos com sucesso"
+  reportSummary: "$1 concluídos · $2 falharam"
+  reportScreenshot: "Captura da falha"
   allDone: Pronto
   runAgain: Repetir
 
@@ -104,14 +112,30 @@ recording:
   recordingPlural: "Gravando \xB7 $1 passos"
   readyTitle: "Pronto para gravar"
   readySub: "Clique na página para começar"
+  referenceTitle: "Etapas de referência"
+  cannotStart: "Não foi possível iniciar a gravação"
   finishRecording: Terminar gravação
   finish: Concluir
   smartBlur: Desfoque inteligente
   discard: Descartar
   deleteStep: Excluir passo
+  editStep: "Editar passo"
+  undoLastStep: "Desfazer último passo"
   justNow: Agora
   secondsAgo: "$1s atrás"
   minutesAgo: "$1min atrás"
+  inputValue: "Valor digitado"
+  inputValuePlaceholder: "Valor digitado neste passo"
+  moveUp: "Mover para cima"
+  moveDown: "Mover para baixo"
+  mergeWithNext: "Mesclar com o próximo passo"
+  splitStep: "Dividir passo"
+  referenceProgress: "$1 / $2 concluídos"
+  referenceImages: "Imagens de referência"
+  referenceNoImages: "Sem imagens"
+  referenceWithImages: "Com imagens"
+  showImage: "Mostrar imagem"
+  hideImage: "Ocultar imagem"
 
 settings:
   cardKeyboard: "Digitação e teclas"
@@ -131,11 +155,11 @@ settings:
   fullWindowCapture: "Modo de janela inteira"
   fullWindowCaptureHint: "Captura a janela inteira do navegador em cada passo, em vez de cortar para o elemento clicado."
   microphoneAccess: "Acesso ao microfone"
-  microphoneAccessAsk: "Seu navegador pergunta uma vez antes que o kikimo possa ouvir você."
+  microphoneAccessAsk: "Seu navegador pergunta uma vez antes que o replaydo possa ouvir você."
   microphoneAccessAllow: "Permitir"
   title: Ajustes
   aiDescriptions: "Descrições das etapas"
-  aiDescriptionsHint: "O kikimo escreve o texto de cada etapa e dá nome ao seu guia com o seu provedor de IA."
+  aiDescriptionsHint: "O replaydo escreve o texto de cada etapa e dá nome ao seu guia com o seu provedor de IA."
   aiUseFor: "Usar IA para"
   aiForSteps: "Descrições dos passos"
   aiForStepsHint: "O texto abaixo de cada captura."
@@ -154,10 +178,10 @@ settings:
   clearKey: Limpar chave
   aiLanguage: "Idioma das descrições"
   aiAdvanced: "Avançado"
-  aiAdvancedHint: "Veja e altere os prompts que o kikimo envia."
+  aiAdvancedHint: "Veja e altere os prompts que o replaydo envia."
   aiPromptsTitle: "Prompts de IA"
-  aiPromptsHint: "Altere o que o kikimo pede ao seu provedor de IA ou adicione suas próprias regras abaixo."
-  aiPromptLabel: "Prompt do kikimo"
+  aiPromptsHint: "Altere o que o replaydo pede ao seu provedor de IA ou adicione suas próprias regras abaixo."
+  aiPromptLabel: "Prompt do replaydo"
   aiPromptDefault: "Padrão"
   aiPromptEdited: "Editado"
   aiPromptReset: "Redefinir prompt"
@@ -188,17 +212,17 @@ settings:
   addKey: "Adicionar chave"
   noKey: "Sem chave"
   voiceover: "Narração do vídeo"
-  voiceoverHint: "O kikimo lê o texto de cada passo sobre o vídeo exportado."
+  voiceoverHint: "O replaydo lê o texto de cada passo sobre o vídeo exportado."
   voiceoverServerNeedsOpenai: "A narração do vídeo precisa de um servidor compatível com OpenAI."
   voiceSample: "Testar a voz"
   voiceSampleStop: "Parar"
   voiceSampleLoading: "Gerando o teste…"
   voiceSampleText: "É assim que a narração dos seus guias vai soar."
   voiceSampleFailed: "O teste falhou: $1"
-  voiceSampleUnreadable: "A resposta não é um áudio que o kikimo consiga reproduzir."
+  voiceSampleUnreadable: "A resposta não é um áudio que o replaydo consiga reproduzir."
   voiceSampleCheckVoice: "O servidor não deu nenhum motivo. Verifique se este modelo oferece uma voz com esse nome."
   voice: "Voz"
-  voiceNarrationHint: "Explique o fluxo em voz alta e o kikimo escreve cada passo com o que você disse."
+  voiceNarrationHint: "Explique o fluxo em voz alta e o replaydo escreve cada passo com o que você disse."
   voiceNarration: "Narração por voz"
   aiNoKey: "Sem chave de API, os passos recebem descrições simples baseadas em regras."
   microphone: Microfone
@@ -231,7 +255,7 @@ settings:
   footerLinePlaceholder: "ex.: Confidencial · Uso interno"
   footerPresetConfidential: "Confidencial · Uso interno"
   footerPresetNoDistribute: "Não distribuir"
-  attribution: 'Mostrar "Made with kikimo"'
+  attribution: 'Mostrar "Made with replaydo"'
   saveSettings: Salvar ajustes
   saved: Salvo
   validatingKey: "Verificando chave\u2026"
@@ -256,6 +280,7 @@ settings:
   languageBeta: "Beta"
   aboutSection: "Sobre"
   appearance: "Aparência"
+  storageSection: "Armazenamento"
   appearanceHint: "Claro, escuro ou igual ao seu sistema."
   recordingControls: "Controles de gravação"
   recordingControlsHint: "Onde Concluir, Pausar e sua última etapa aparecem enquanto você grava. Com o cartão, a página mantém a largura total."
@@ -264,8 +289,8 @@ settings:
   themeSystem: "Sistema"
   themeLight: "Claro"
   themeDark: "Escuro"
-  starCtaTitle: "Gostou do kikimo?"
-  starCtaMessage: "Uma estrela no GitHub ajuda outras pessoas a encontrar o kikimo."
+  starCtaTitle: "Gostou do replaydo?"
+  starCtaMessage: "Uma estrela no GitHub ajuda outras pessoas a encontrar o replaydo."
   starOnGithub: "Deixar uma estrela no GitHub"
 
 blurPresets:
@@ -287,8 +312,8 @@ desktop:
   tipLabel: "Dica:"
   hintStartStop: "pressione $1 para iniciar e parar."
   hintCapture: "pressione $1 para capturar sem clicar."
-  micAccessAsk: "O macOS pergunta uma vez antes que o kikimo possa ouvir você."
-  micAccessRefused: "Recusado. Ative o kikimo em Privacidade e Segurança."
+  micAccessAsk: "O macOS pergunta uma vez antes que o replaydo possa ouvir você."
+  micAccessRefused: "Recusado. Ative o replaydo em Privacidade e Segurança."
   armed: "Pronto"
   screenshotDelay: "Atraso da captura"
   keepClicksBeyondArea: "Capturar cliques fora da área"
@@ -302,30 +327,30 @@ desktop:
   modeArea: Área
   drawArea: "Arraste para desenhar a área de captura"
   startSheetTitle: Iniciar uma captura
-  permissionsTitle: "Permita que o kikimo grave"
-  permissionsIntro: "O kikimo precisa de duas permissões antes de gravar."
+  permissionsTitle: "Permita que o replaydo grave"
+  permissionsIntro: "O replaydo precisa de duas permissões antes de gravar."
   permissionAccessibility: "Acessibilidade"
-  permissionAccessibilityHint: "Permite que o kikimo veja onde você clica e o que digita."
+  permissionAccessibilityHint: "Permite que o replaydo veja onde você clica e o que digita."
   permissionScreen: "Gravação de tela"
-  permissionScreenHint: "Permite que o kikimo tire a captura de cada passo."
-  permissionScreenRestart: "Reinicie o kikimo para terminar de ativar."
-  permissionRestart: "Reiniciar o kikimo"
+  permissionScreenHint: "Permite que o replaydo tire a captura de cada passo."
+  permissionScreenRestart: "Reinicie o replaydo para terminar de ativar."
+  permissionRestart: "Reiniciar o replaydo"
   moreStepsAfter: "As novas etapas entram depois da etapa $1."
   moreStepsFirst: "As novas etapas entram antes da etapa 1."
   startButton: Iniciar
   shortcutsSection: "Atalhos"
   generalSection: "Geral"
   appLanguage: "Idioma do app"
-  appLanguageHint: "O idioma das telas do kikimo. As descrições das etapas têm sua própria configuração de idioma."
+  appLanguageHint: "O idioma das telas do replaydo. As descrições das etapas têm sua própria configuração de idioma."
   languageSystem: "Igual ao sistema"
   cardLanguage: "Idioma"
   cardStartup: "Inicialização"
   cardUpdates: "Atualizações"
   startAtLogin: "Abrir ao iniciar a sessão"
-  startAtLoginHint: "O kikimo abre na bandeja, sem janela."
-  startAtLoginHintMac: "O kikimo abre quando você inicia a sessão."
+  startAtLoginHint: "O replaydo abre na bandeja, sem janela."
+  startAtLoginHintMac: "O replaydo abre quando você inicia a sessão."
   version: "Versão $1"
-  versionHint: "O kikimo procura atualizações enquanto está aberto."
+  versionHint: "O replaydo procura atualizações enquanto está aberto."
   checkUpdates: "Procurar atualizações"
   lastChecked: "Última verificação: $1"
   checking: "Verificando…"
@@ -338,19 +363,19 @@ desktop:
   restart: "Reiniciar"
   trayChecking: "Procurando atualizações…"
   trayDownloading: "Baixando atualização $1%"
-  trayQuit: "Sair do kikimo"
-  trayRecording: "O kikimo está gravando. Clique para terminar."
-  cannotRecord: "O kikimo não consegue gravar"
-  needsX11: "Para gravar outros apps é preciso uma sessão X11. Saia da sessão, escolha uma sessão Xorg ou X11 na tela de login e abra o kikimo de novo. Para gravar no navegador, use a extensão do kikimo."
+  trayQuit: "Sair do replaydo"
+  trayRecording: "O replaydo está gravando. Clique para terminar."
+  cannotRecord: "O replaydo não consegue gravar"
+  needsX11: "Para gravar outros apps é preciso uma sessão X11. Saia da sessão, escolha uma sessão Xorg ou X11 na tela de login e abra o replaydo de novo. Para gravar no navegador, use a extensão do replaydo."
   getExtension: "Obter a extensão"
   updateReady: "Atualização pronta"
-  updateReadyMessage: "Reinicie o kikimo para instalar a versão $1."
+  updateReadyMessage: "Reinicie o replaydo para instalar a versão $1."
   later: "Mais tarde"
   updateFailed: "Não foi possível acessar o servidor de atualizações"
   upToDate: "Você está com a versão mais recente"
   cardScreenshots: "Capturas de tela"
   cardGlobalKeys: "Teclas globais"
-  cardGlobalKeysHint: "Retiradas de todos os aplicativos enquanto o kikimo estiver em execução."
+  cardGlobalKeysHint: "Retiradas de todos os aplicativos enquanto o replaydo estiver em execução."
   zoomLevel: "Aproximar no clique"
   zoomLevelHint: "Novas gravações começam aqui. Automático mantém todas as etapas do mesmo tamanho."
   zoomAuto: "Automático"
@@ -370,6 +395,10 @@ desktop:
 guide:
   guideMe: "Me guie"
   untitled: Guia sem título
+  caseMeta: Dados do caso
+  caseId: Número do caso
+  casePrecondition: Pré-condição
+  caseExpected: Resultado esperado
   writingTitle: Escrevendo um título com os passos capturados...
   writingDescription: "Escrevendo uma descri\xE7\xE3o\u2026"
   notFound: "Guia não encontrado."
@@ -408,6 +437,8 @@ editor:
   openInDashboardHint: "Abra no painel para editar ou exportar"
   guideMe: "Me guie"
   guideMeUnavailable: "Este guia não tem passos para repetir"
+  referenceRecord: "Gravação de referência"
+  referenceRecordHint: "Mostra as etapas deste guia como referência enquanto você grava um novo guia"
   deleteThisStep: "Excluir este passo?"
   selectStep: Selecionar passo
   selectedCount: "$1 selecionados"
@@ -431,6 +462,13 @@ editor:
   stepsCopied: "$1 passos copiados de “$2”"
   newStep: Novo
   replayUnconfirmed: "Talvez este clique não tenha chegado à página durante a gravação."
+  assertion: "Verificação"
+  assertionNone: "Sem verificação"
+  assertionExists: "O elemento existe"
+  assertionTextEquals: "O texto é igual a"
+  assertionTextContains: "O texto contém"
+  assertionValueEquals: "O valor digitado é igual a"
+  assertionValuePlaceholder: "Valor esperado"
   copyScreenshot: Copiar captura
   screenshotCopied: Copiada
   copyScreenshotFailed: Não foi possível copiar a captura. Tente novamente.
@@ -662,6 +700,8 @@ exportPreview:
   stepUrlsHint: "Mostrar o endereço da página em que cada passo aconteceu"
   firstLineLink: "Link na primeira linha"
   firstLineLinkHint: "Coloca o link do primeiro passo na primeira linha, acima do título"
+  playwrightScreenshots: "Capturas e marcas automáticas"
+  playwrightScreenshotsHint: "Tira uma captura após cada passo ao executar o script e desenha um círculo ao redor do alvo"
   imageScale: "Tamanho da captura"
   scale_small: "Pequeno"
   scale_medium: "Médio"
@@ -675,8 +715,8 @@ exportPreview:
   modeVideo: "Vídeo"
   encodingVideo: "Codificando a prévia do vídeo"
   videoFailed: "Não foi possível criar a prévia do vídeo"
-  bundle: "Arquivo kikimo"
-  bundleHint: "Um arquivo .mimik que outra pessoa pode importar e editar"
+  bundle: "Arquivo replaydo"
+  bundleHint: "Um arquivo .replaydo que outra pessoa pode importar e editar"
   bundleStripInputs: "Remover texto digitado"
   bundleStripInputsHint: "Remove esse texto dos passos e dos links. As capturas continuam mostrando o que estava na tela."
   bundleUrls: "Detalhe dos links"
@@ -708,49 +748,53 @@ exportMenu:
   docx: DOCX
   html: HTML
   markdown: Markdown
+  csv: "Excel / CSV"
   pdf: PDF
   gif: GIF
   video: Vídeo
+  playwrightTs: "Playwright (TypeScript)"
+  playwrightPython: "Playwright (Python)"
+  replaydo: "Arquivo replaydo"
   cancelProgress: "Cancelar · $1%"
-  bundle: "Arquivo kikimo"
+  bundle: "Arquivo replaydo"
 
 onboarding:
   getStarted: "Começar"
   blurTitle: Desfoque inteligente
-  openkikimo: "Abrir o kikimo"
+  openreplaydo: "Abrir o replaydo"
   letterHello: "Mais uma coisa 👋"
   letterNote: "Um recado do time 👋"
-  letterThanks: "A gente precisa dizer: $1 Nas últimas semanas, as estrelas do kikimo no GitHub explodiram, e é tudo graças a vocês. Vocês compartilharam o kikimo com amigos, colegas e comunidades, e a gente ficou de queixo caído."
+  letterThanks: "A gente precisa dizer: $1 Nas últimas semanas, as estrelas do replaydo no GitHub explodiram, e é tudo graças a vocês. Vocês compartilharam o replaydo com amigos, colegas e comunidades, e a gente ficou de queixo caído."
   letterThankYou: "obrigado."
-  letterWorld: "A melhor parte de criar o kikimo tem sido ver como pessoas do mundo todo usam ele. Esperamos que ele continue economizando tempo e dinheiro para vocês e mantendo seus dados onde eles devem ficar: com vocês. Tem uma ideia, um pedido de recurso ou feedback? $1. A gente lê cada mensagem."
+  letterWorld: "A melhor parte de criar o replaydo tem sido ver como pessoas do mundo todo usam ele. Esperamos que ele continue economizando tempo e dinheiro para vocês e mantendo seus dados onde eles devem ficar: com vocês. Tem uma ideia, um pedido de recurso ou feedback? $1. A gente lê cada mensagem."
   letterSayHi: "Venham dar um oi no GitHub"
-  letterNewsTitle: "🚀 Novidade: o kikimo Desktop chegou!"
-  letterNewsBody: "Tudo o que vocês amam na extensão do kikimo, agora direto no computador."
-  letterNewsAction: "Baixar o kikimo Desktop"
+  letterNewsTitle: "🚀 Novidade: o replaydo Desktop chegou!"
+  letterNewsBody: "Tudo o que vocês amam na extensão do replaydo, agora direto no computador."
+  letterNewsAction: "Baixar o replaydo Desktop"
   letterNewsBeta: "Beta"
   letterPromiseTitle: "Primeiro, uma promessa"
-  letterPromise: "O kikimo sempre vai ser gratuito e com licença MIT. Sem pegadinhas nem paywalls no futuro. Essa é a nossa promessa para vocês e para a comunidade incrível que está crescendo em volta dele."
+  letterPromise: "O replaydo sempre vai ser gratuito e com licença MIT. Sem pegadinhas nem paywalls no futuro. Essa é a nossa promessa para vocês e para a comunidade incrível que está crescendo em volta dele."
   letterAskTitle: "E um pequeno pedido 🙏"
-  letterAskIntro: "Vocês são o motivo de o kikimo estar crescendo, então continuem assim:"
+  letterAskIntro: "Vocês são o motivo de o replaydo estar crescendo, então continuem assim:"
   letterAskWrite: "Escrevam sobre ele no blog, na newsletter ou nas redes (principalmente no Reddit, a gente ama o Reddit!)"
   letterAskVideo: "Façam um tutorial ou uma demonstração no YouTube"
   letterAskFriend: "Contem para um amigo ou colega que vai adorar"
-  letterSponsor: "Cada artigo, vídeo e menção ajuda mais pessoas a encontrar o kikimo, e a gente vê e ama cada um. Querem ir além? Vocês podem $1. Todo apoio, grande ou pequeno, ajuda o projeto a continuar crescendo."
-  letterSponsorLink: "patrocinar o kikimo no GitHub"
+  letterSponsor: "Cada artigo, vídeo e menção ajuda mais pessoas a encontrar o replaydo, e a gente vê e ama cada um. Querem ir além? Vocês podem $1. Todo apoio, grande ou pequeno, ajuda o projeto a continuar crescendo."
+  letterSponsorLink: "patrocinar o replaydo no GitHub"
   letterSignoff: "Com muito carinho,"
   letterTeam: "Equipe Westpoint ❤️"
-  helloTitle: "Obrigado por instalar o kikimo!"
-  helloMessage: "Faça uma tarefa uma vez, do jeito de sempre, e o kikimo transforma cada clique em um passo com captura de tela. Vamos configurar, leva só um minuto."
+  helloTitle: "Obrigado por instalar o replaydo!"
+  helloMessage: "Faça uma tarefa uma vez, do jeito de sempre, e o replaydo transforma cada clique em um passo com captura de tela. Vamos configurar, leva só um minuto."
   chipDevice: "Roda no seu dispositivo"
   chipAccount: "Sem conta"
   chipFree: "Grátis e MIT"
   loginWelcome: "Bem-vindo de volta"
-  loginReady: "kikimo está pronto"
-  writeTitle: "Como o kikimo deve escrever seus passos?"
+  loginReady: "replaydo está pronto"
+  writeTitle: "Como o replaydo deve escrever seus passos?"
   writeMessage: "Cada clique vira um passo com uma captura de tela. Escolha como o texto é escrito. Dá para mudar isso quando quiser em Ajustes."
   basicTitle: "Títulos básicos"
   basicMessage: "Títulos claros a partir do que você clicou. Funciona na hora, sem configurar nada."
-  basicBest: "Melhor para testar o kikimo agora"
+  basicBest: "Melhor para testar o replaydo agora"
   basicExample: "Clicar em \"Cobrança\""
   aiChoiceTitle: "Descrições com IA"
   aiChoiceMessage: "Frases completas do seu provedor de IA, com sua própria chave. Também libera a narração por voz."
@@ -760,13 +804,13 @@ onboarding:
   exampleMeta: "Passo 2 · Cobrança"
   recordTitle: "Onde devem ficar os controles de gravação?"
   recordMessage: "Concluir, Pausar e sua última etapa ficam à mão enquanto você grava. Você pode mudar isso quando quiser nas Configurações."
-  panelMessage: "Um painel ao lado da página com seus controles e etapas. Ele abre quando você clica no ícone do kikimo."
+  panelMessage: "Um painel ao lado da página com seus controles e etapas. Ele abre quando você clica no ícone do replaydo."
   panelBest: "Melhor em telas largas"
-  cardMessage: "Um pequeno cartão flutua sobre a página, que mantém a largura total. Clique no ícone do kikimo para abri-lo."
+  cardMessage: "Um pequeno cartão flutua sobre a página, que mantém a largura total. Clique no ícone do replaydo para abri-lo."
   cardBest: "Melhor em notebooks"
   keyPrivacy: "Sua chave fica neste dispositivo e só vai para o provedor que você escolher."
   voiceToggleTitle: "Narração por voz"
-  voiceToggleHint: "Diga o que está fazendo e o kikimo junta isso ao próximo passo."
+  voiceToggleHint: "Diga o que está fazendo e o replaydo junta isso ao próximo passo."
   voiceNeedsKey: "A narração usa OpenAI ou Groq para converter fala em texto. Adicione uma chave de um deles."
   makeTitle: "Deixe com a sua cara"
   makeMessage: "Tudo opcional. Dá para mudar qualquer coisa depois em Ajustes."
@@ -774,20 +818,20 @@ onboarding:
   brandHint: "Seu logotipo e sua cor em todo guia PDF e HTML que você exportar."
   blurHint: "Desfoque dados sensíveis nas capturas antes que qualquer coisa saia do seu dispositivo."
   readyTitle: "Tudo pronto para capturar"
-  readyStepOpen: "Abra o kikimo"
+  readyStepOpen: "Abra o replaydo"
   readyStepStart: "Clique em \"Começar a capturar\""
   readyStepClick: "Faça sua tarefa clicando normalmente"
   readyStepGuide: "Receba um guia passo a passo"
   pinHere: "Fixe aqui"
-  pinCardTitle: "Fixe o kikimo para acesso rápido"
-  pinCardMessage: "Clique no ícone de quebra-cabeça ao lado da barra de endereço e fixe o kikimo na barra de ferramentas."
+  pinCardTitle: "Fixe o replaydo para acesso rápido"
+  pinCardMessage: "Clique no ícone de quebra-cabeça ao lado da barra de endereço e fixe o replaydo na barra de ferramentas."
   pinMenuTitle: "Extensões"
-  trayTitle: "O kikimo fica na sua bandeja"
-  trayMessage: "Comece uma captura pelo ícone do kikimo ao lado do relógio ou pressione $1 em qualquer app."
-  menuBarTitle: "O kikimo fica na sua barra de menus"
-  menuBarMessage: "Comece uma captura pelo ícone do kikimo no topo da tela ou pressione $1 em qualquer app."
+  trayTitle: "O replaydo fica na sua bandeja"
+  trayMessage: "Comece uma captura pelo ícone do replaydo ao lado do relógio ou pressione $1 em qualquer app."
+  menuBarTitle: "O replaydo fica na sua barra de menus"
+  menuBarMessage: "Comece uma captura pelo ícone do replaydo no topo da tela ou pressione $1 em qualquer app."
   starCardTitle: "Gratuito e MIT, para sempre"
-  starCardMessage: "Sem conta, sem paywall. Uma estrela no GitHub ajuda outras pessoas a encontrar o kikimo."
+  starCardMessage: "Sem conta, sem paywall. Uma estrela no GitHub ajuda outras pessoas a encontrar o replaydo."
   demoApp: "Acme Admin"
   demoTitle: "Convidar um colega"
   demoField: "E-mail"
@@ -834,7 +878,7 @@ export:
   endLabel: "GUIA CONCLUÍDO"
   stepsRange: "Passos $1–$2 de $3"
   stepOf: "Passo $1 de $2"
-  madeWith: "Made with kikimo"
+  madeWith: "Made with replaydo"
   created: Criado
   source: Origem
   step: Passo
@@ -843,6 +887,11 @@ export:
   stepsCount: "$1 passos"
   createdLabel: "Criado em $1"
   sourceLabel: "Origem: $1"
+  csvCaseId: "ID do caso"
+  csvTitle: "Título"
+  csvPrecondition: "Pré-condição"
+  csvSteps: "Passos"
+  csvExpected: "Resultado esperado"
 
 voice:
   turnOn: "Ligar narração por voz"
@@ -882,12 +931,12 @@ micPermission:
   deniedTitle: O acesso ao microfone está bloqueado
   deniedMessage: "Clique no ícone à esquerda da barra de endereço, defina Microfone como Permitir e tente de novo."
   retry: Tentar de novo
-  privacy: "O áudio vai para o seu provedor de transcrição. O kikimo nunca o armazena."
+  privacy: "O áudio vai para o seu provedor de transcrição. O replaydo nunca o armazena."
 
 aiStatus:
   rejected: "$1 rejeitou sua chave de API."
   noCredits: "Sua conta $1 não tem créditos."
-  rateLimited: "$1 está limitando as requisições do kikimo."
+  rateLimited: "$1 está limitando as requisições do replaydo."
   modelInvalid: "$1 não oferece esse modelo para sua conta."
   quota: "Essa requisição foi grande demais para este modelo."
   network: "Não foi possível contatar $1."
@@ -909,7 +958,7 @@ import:
   title: "Importar guia"
   dialogDescription: "Revise um arquivo de guia antes de adicioná-lo à sua biblioteca"
   button: "Importar"
-  dropHere: "Solte arquivos .mimik ou .zip para importar"
+  dropHere: "Solte arquivos .replaydo, .mimik ou .zip para importar"
   reading: "Lendo o arquivo"
   confirm: "Adicionar à biblioteca"
   confirmMany: Adicionar $1 guias à biblioteca
@@ -921,8 +970,8 @@ import:
   noteUrls: "Os links foram encurtados para o endereço da página."
   noteUrlsOrigin: "Os links foram encurtados para o endereço do site."
   errorUnreadable: "Não foi possível abrir este arquivo. Ele pode estar danificado ou incompleto."
-  errorNotABundle: "Este não é um arquivo kikimo. Escolha um arquivo exportado do kikimo."
-  errorVersion: "Este arquivo foi criado em uma versão mais nova do kikimo. Atualize o kikimo e tente de novo."
+  errorNotABundle: "Este não é um arquivo replaydo. Escolha um arquivo exportado do replaydo."
+  errorVersion: "Este arquivo foi criado em uma versão mais nova do replaydo. Atualize o replaydo e tente de novo."
   errorEmpty: "Este arquivo não tem nenhum passo."
   errorFailed: "Não foi possível salvar o guia na sua biblioteca. Tente importar de novo."
   noteAllReplayable: "Todos os $1 passos podem ser reproduzidos aqui."
@@ -1004,3 +1053,39 @@ replay:
   paramsRestore: "Restaurar"
   paramsStart: "Iniciar reprodução"
   reasonNoValueProvided: "Nenhum valor foi informado para este passo"
+  reasonAssertionFailed: "A verificação do passo não foi atendida"
+  presetSelect: "Predefinição de reprodução"
+  presetNone: "Sem predefinição"
+  presetSave: "Salvar predefinição"
+  presetDelete: "Excluir predefinição"
+  presetNamePlaceholder: "Nome da predefinição"
+  presetSaveConfirm: "Salvar"
+
+storage:
+  title: "Armazenamento"
+  hint: "O que o replaydo guarda neste dispositivo e como liberar espaço."
+  total: "Usado"
+  guides: "Guias"
+  steps: "Passos"
+  screenshots: "Capturas"
+  snapshots: "Instantâneos de versão"
+  transcripts: "Transcrições de voz"
+  voiceClips: "Clipes de voz"
+  other: "Outros dados"
+  clearTrash: "Esvaziar lixeira"
+  clearSnapshots: "Excluir instantâneos"
+  clearTranscripts: "Excluir transcrições"
+  clearVoiceClips: "Excluir clipes de voz"
+  confirmClearTrash: "Excluir todos os guias da lixeira?"
+  confirmClearSnapshots: "Excluir todos os instantâneos de versão? Os guias permanecem iguais."
+  confirmClearTranscripts: "Excluir todas as transcrições de voz?"
+  confirmClearVoiceClips: "Excluir todos os clipes de voz salvos?"
+  backup: "Exportar backup completo"
+  restore: "Restaurar backup"
+  backupHint: "Um arquivo compactado com todos os guias (incluindo a lixeira), capturas e versões. As transcrições de voz ficam de fora."
+  backupFileName: "backup replaydo"
+  exportDone: "Backup baixado"
+  exportFailed: "Não foi possível criar o backup"
+  restoreDone: "$1 guias restaurados"
+  restoreFailed: "Não foi possível restaurar este arquivo de backup"
+  cleared: "Limpo"

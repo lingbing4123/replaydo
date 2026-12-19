@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ImportGuideButton } from '../ImportGuideButton';
 
 describe('the import button in the side panel', () => {
-  it('asks for mimik and zip files when pressed', () => {
+  it('asks for replaydo, mimik and zip files when pressed', () => {
     render(<ImportGuideButton onFiles={vi.fn()} />);
     const input = document.querySelector('input[type="file"]') as HTMLInputElement;
     const picker = vi.spyOn(input, 'click').mockImplementation(() => {});
@@ -12,7 +12,7 @@ describe('the import button in the side panel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'import.button' }));
 
     expect(picker).toHaveBeenCalledTimes(1);
-    expect(input.accept).toBe('.mimik,.zip');
+    expect(input.accept).toBe('.replaydo,.mimik,.zip');
     expect(input.multiple).toBe(true);
   });
 
@@ -20,12 +20,13 @@ describe('the import button in the side panel', () => {
     const onFiles = vi.fn();
     render(<ImportGuideButton onFiles={onFiles} />);
     const input = document.querySelector('input[type="file"]') as HTMLInputElement;
-    const first = new File(['zip'], 'weekly report.mimik', { type: 'application/zip' });
-    const second = new File(['zip'], 'batch.zip', { type: 'application/zip' });
+    const first = new File(['zip'], 'weekly report.replaydo', { type: 'application/zip' });
+    const second = new File(['zip'], 'legacy.mimik', { type: 'application/zip' });
+    const third = new File(['zip'], 'batch.zip', { type: 'application/zip' });
 
-    fireEvent.change(input, { target: { files: [first, second] } });
+    fireEvent.change(input, { target: { files: [first, second, third] } });
 
-    expect(onFiles).toHaveBeenCalledWith([first, second]);
+    expect(onFiles).toHaveBeenCalledWith([first, second, third]);
     expect(onFiles).toHaveBeenCalledTimes(1);
   });
 

@@ -1,4 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie';
+import { deriveGuideTags } from './tag';
 import type { Guide, GuideMerge, GuideTranscript, Snapshot, Step, StoredScreenshot, VoiceClip } from './types';
 
 export class MimikDB extends Dexie {
@@ -29,6 +30,18 @@ export class MimikDB extends Dexie {
     this.version(5).stores({
       guideMerges: 'id, targetGuideId, mergedAt',
     });
+    this.version(6)
+      .stores({
+        guides: 'id, createdAt, updatedAt, starred, deletedAt, *tags',
+      })
+      .upgrade((tx) =>
+        tx
+          .table('guides')
+          .toCollection()
+          .modify((guide: { title: string; tags?: string[] }) => {
+            guide.tags = deriveGuideTags(guide.title);
+          }),
+      );
   }
 }
 

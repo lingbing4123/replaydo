@@ -6,6 +6,7 @@ describe('replayReasonLabel', () => {
     expect(replayReasonLabel('locator-miss')).toBe('replay.reasonLocatorMiss');
     expect(replayReasonLabel('typed-text-missing')).toBe('replay.reasonTypedTextMissing');
     expect(replayReasonLabel('secret-field')).toBe('replay.reasonSecretField');
+    expect(replayReasonLabel('assertion-failed')).toBe('replay.reasonAssertionFailed');
   });
 
   it('falls back to a generic reason for one it does not know', () => {

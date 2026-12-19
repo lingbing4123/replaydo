@@ -9,6 +9,7 @@ import { Input } from '../../components/ui/input';
 import { ExportPreviewModal } from '../../export/components/ExportPreviewModal';
 import { useWideLayout } from '../../guide/hooks/use-wide-layout';
 import { LibraryTools } from '../../library/components/LibraryTools';
+import { TagFilter } from '../../library/components/TagFilter';
 import { useFullview } from '../../stores/use-fullview';
 import { useElementWidth } from '../hooks/use-element-width';
 import { navigate } from '../lib/navigate';
@@ -136,36 +137,39 @@ export function TopBar({ route, guideActions }: TopBarProps) {
           />
         )}
         {route.page === 'library' ? (
-          <div className={`relative ${barWidth < COMPACT_SEARCH_PX ? 'w-44' : 'w-72'}`}>
-            <Search
-              size={14}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-            />
-            <Input
-              id="library-search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={i18n.t('library.searchPlaceholder')}
-              aria-label={i18n.t('library.searchPlaceholder')}
-              className={`h-8 pl-9 ${query ? 'pr-16' : 'pr-12'} ${NAV_CONTROL}`}
-            />
-            {query ? (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label={i18n.t('common.clear')}
-                className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground"
-              >
-                <X size={13} />
-              </button>
-            ) : (
-              barWidth >= COMPACT_SEARCH_PX && (
-                <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground">
-                  {SEARCH_KEY}
-                </span>
-              )
-            )}
-          </div>
+          <>
+            <div className={`relative ${barWidth < COMPACT_SEARCH_PX ? 'w-44' : 'w-72'}`}>
+              <Search
+                size={14}
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+              />
+              <Input
+                id="library-search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={i18n.t('library.searchPlaceholder')}
+                aria-label={i18n.t('library.searchPlaceholder')}
+                className={`h-8 pl-9 ${query ? 'pr-16' : 'pr-12'} ${NAV_CONTROL}`}
+              />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label={i18n.t('common.clear')}
+                  className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground"
+                >
+                  <X size={13} />
+                </button>
+              ) : (
+                barWidth >= COMPACT_SEARCH_PX && (
+                  <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground">
+                    {SEARCH_KEY}
+                  </span>
+                )
+              )}
+            </div>
+            <TagFilter />
+          </>
         ) : (
           <Button
             size="sm"

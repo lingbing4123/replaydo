@@ -230,6 +230,22 @@ export function RecordingCard({
         onGrab={onGrab}
       />
       <div id="body" hidden={collapsed} className="px-3.5 pt-3">
+        {view.referenceStep && (
+          <div className="mb-2 rounded-md bg-secondary px-2 py-1">
+            <p className="flex items-center gap-1.5 text-[11px] leading-snug text-foreground">
+              <span className="shrink-0 text-[10px] font-semibold text-muted-foreground">
+                {i18n.t('recording.referenceTitle')}
+              </span>
+              <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-accent text-[9px] font-bold text-on-solid">
+                {view.referenceStep.number}
+              </span>
+              <span className="min-w-0 truncate">{view.referenceStep.title}</span>
+            </p>
+            {view.referenceStep.src && (
+              <img src={view.referenceStep.src} alt="" className="mt-1 max-h-20 w-full rounded object-contain" />
+            )}
+          </div>
+        )}
         <CardStage
           stageRef={stage}
           previewRef={preview}

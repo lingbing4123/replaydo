@@ -29,15 +29,15 @@ describe('exporting several guides at once', () => {
     const blob = await exportGuidesAsZip([input('one', 'Weekly report'), input('two', 'Daily report')]);
 
     const entries = unzipSync(new Uint8Array(await blob.arrayBuffer()));
-    expect(Object.keys(entries).sort()).toEqual(['Daily report.mimik', 'Weekly report.mimik']);
-    expect(new TextDecoder().decode(entries['Weekly report.mimik'] as Uint8Array)).toBe('Weekly report');
+    expect(Object.keys(entries).sort()).toEqual(['Daily report.replaydo', 'Weekly report.replaydo']);
+    expect(new TextDecoder().decode(entries['Weekly report.replaydo'] as Uint8Array)).toBe('Weekly report');
   });
 
   it('keeps duplicate titles apart', async () => {
     const blob = await exportGuidesAsZip([input('one', 'Report'), input('two', 'Report'), input('three', 'Report')]);
 
     const entries = unzipSync(new Uint8Array(await blob.arrayBuffer()));
-    expect(Object.keys(entries).sort()).toEqual(['Report (2).mimik', 'Report (3).mimik', 'Report.mimik']);
+    expect(Object.keys(entries).sort()).toEqual(['Report (2).replaydo', 'Report (3).replaydo', 'Report.replaydo']);
   });
 
   it('produces an empty archive when nothing was selected', async () => {

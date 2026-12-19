@@ -7,7 +7,7 @@ export { useApiKeys } from './ai/hooks/use-api-keys';
 export { useKeyCheck } from './ai/hooks/use-key-check';
 export { BrandingSettings } from './branding/components/BrandingSettings';
 export { AppearanceSettings } from './common/components/AppearanceSettings';
-export { CameraMascot } from './common/components/CameraMascot';
+export { BrandMark } from './common/components/BrandMark';
 export { ConfirmDialog } from './common/components/ConfirmDialog';
 export { FaviconImg } from './common/components/FaviconImg';
 export { GitHubCard } from './common/components/GitHubCard';

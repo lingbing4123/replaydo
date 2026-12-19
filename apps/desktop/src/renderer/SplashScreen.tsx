@@ -11,7 +11,7 @@ export function SplashScreen() {
         <MascotIcon size={116} />
       </div>
       <p id="wordmark" className="text-[22px] font-bold tracking-[-0.01em] text-foreground">
-        kikimo
+        replaydo
       </p>
       <div
         id="meter"

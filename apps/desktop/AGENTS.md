@@ -63,7 +63,7 @@ exactly as the extension does. The preload exposes `window.mimik` with context i
   `check:overlay` asserts the hint stays static.
 - Anything hidden on the card uses `hidden`, which `body.controls [hidden]` forces to
   `display: none`.
-- Icons come from `lucide` (vanilla) and the mascot from `mascot-shapes`. Never copy path data.
+- Icons come from `lucide` (vanilla) and the brand mark from `@mimik/ui`'s `BrandMark`. Never copy path data.
 
 ## macOS
 

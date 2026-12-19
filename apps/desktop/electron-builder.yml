@@ -1,10 +1,10 @@
-appId: io.github.lingbing4123.kikimo
-productName: kikimo
-executableName: kikimo
+appId: io.github.lingbing4123.replaydo
+productName: replaydo
+executableName: replaydo
 extraMetadata:
-  name: kikimo
-  productName: kikimo
-  homepage: https://github.com/lingbing4123/kikimo
+  name: replaydo
+  productName: replaydo
+  homepage: https://github.com/lingbing4123/replaydo
 npmRebuild: false
 beforePack: scripts/stage-addon.cjs
 afterPack: scripts/after-pack.cjs
@@ -33,15 +33,15 @@ extraResources:
   - from: ../../LICENSE
     to: LICENSE.txt
 fileAssociations:
-  - ext: mimik
-    name: kikimo guide
-    description: kikimo guide
+  - ext: replaydo
+    name: replaydo guide
+    description: replaydo guide
     role: Editor
-    mimeType: application/x-mimik
+    mimeType: application/x-replaydo
 publish:
   provider: github
   owner: lingbing4123
-  repo: mimikplus
+  repo: replaydo
 mac:
   category: public.app-category.productivity
   artifactName: ${productName}-${version}-${arch}.${ext}
@@ -51,7 +51,7 @@ mac:
   entitlements: resources/entitlements.mac.plist
   entitlementsInherit: resources/entitlements.mac.plist
   extendInfo:
-    NSMicrophoneUsageDescription: kikimo listens while you narrate a recording, when you turn narration on.
+    NSMicrophoneUsageDescription: replaydo listens while you narrate a recording, when you turn narration on.
     LSMinimumSystemVersion: "11.0"
 win:
   target:
@@ -65,7 +65,7 @@ nsis:
   createStartMenuShortcut: true
   runAfterFinish: true
 linux:
-  executableName: kikimo
+  executableName: replaydo
   category: Utility
   synopsis: Step-by-step guides from your clicks
   artifactName: ${productName}-${version}-${arch}.${ext}

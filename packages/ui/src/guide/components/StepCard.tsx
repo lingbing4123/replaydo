@@ -11,9 +11,11 @@ import { useAskAi } from '../../ai/hooks/use-ask-ai';
 import { ConfirmDialog } from '../../common/components/ConfirmDialog';
 import { Toast } from '../../common/components/Toast';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
+import { assertionLabel } from '../lib/assertion-label';
 import { DuplicateMenu } from './DuplicateMenu';
 import { ImagePlaceholder } from './ImagePlaceholder';
 import { ScreenshotView } from './ScreenshotView';
+import { StepAssertionEditor } from './StepAssertionEditor';
 import { StepCardMeta } from './StepCardMeta';
 
 interface StepCardProps {
@@ -175,6 +177,12 @@ export function StepCard({
             {i18n.t('editor.replayUnconfirmed')}
           </p>
         )}
+        {readOnly && step.assertion && (
+          <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
+            {i18n.t('editor.assertion')}: {assertionLabel(step.assertion)}
+          </p>
+        )}
+        {!readOnly && !step.aiPending && <StepAssertionEditor step={step} onChanged={onChanged} />}
         <div className="flex items-center justify-between gap-2 mt-1">
           {step.aiPending ? <span /> : <StepCardMeta step={step} readOnly={readOnly} onChanged={onChanged} />}
           <div className="flex items-center gap-0.5">

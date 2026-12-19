@@ -16,6 +16,7 @@ interface StartRecordingData {
   url: string;
   insertTargetGuideId?: string;
   insertAtIndex?: number;
+  referenceGuideId?: string;
 }
 
 interface StartRecordingResponse {

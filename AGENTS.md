@@ -65,9 +65,8 @@ capture code in core, also run the desktop checks (under `xvfb-run` on Linux).
   hook or a `lib/` function may keep one private helper. There are no default exports except where
   a framework reads them, and no re-exports outside `packages/ui/src/index.ts`. The second half of
   `pnpm lint` checks all of this.
-- **Imports from `@mimik/ui`:** apps import from its entry only, plus `@mimik/ui/env`,
-  `@mimik/ui/global.css` and `@mimik/ui/common/lib/mascot-shapes`. Inside the package, imports are
-  relative.
+- **Imports from `@mimik/ui`:** apps import from its entry only, plus `@mimik/ui/env` and
+  `@mimik/ui/global.css`. Inside the package, imports are relative.
 - **No comments in source**, except pragmas and directives the toolchain reads.
 - **Every user-facing string goes through i18n** and gets a translation in every file under
   `packages/locales/`.

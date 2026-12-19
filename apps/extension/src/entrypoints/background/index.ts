@@ -79,7 +79,12 @@ async function startNarrationIfPossible(): Promise<boolean> {
   return getVoiceUpdate().phase === 'recording';
 }
 
-async function startRecording(data: { url: string; insertTargetGuideId?: string; insertAtIndex?: number }) {
+async function startRecording(data: {
+  url: string;
+  insertTargetGuideId?: string;
+  insertAtIndex?: number;
+  referenceGuideId?: string;
+}) {
   await waitUntilReady();
   const actor = getActor();
   actor.send({
@@ -87,12 +92,14 @@ async function startRecording(data: { url: string; insertTargetGuideId?: string;
     url: data.url,
     insertTargetGuideId: data.insertTargetGuideId,
     insertAtIndex: data.insertAtIndex,
+    referenceGuideId: data.referenceGuideId,
   });
   const guideId = actor.getSnapshot().context.currentGuideId!;
 
   await createGuide(guideId, data.insertTargetGuideId !== undefined);
 
   const activeTab = await getActiveTab();
+  if (activeTab?.id && isInjectableTab(activeTab)) await injectContentScript(activeTab.id);
   if (activeTab?.id) await showNotificationOnTab(activeTab.id);
 
   await startVoiceNarration(activeTab?.id);

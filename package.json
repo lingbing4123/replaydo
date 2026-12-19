@@ -1,30 +1,30 @@
 {
-  "name": "kikimo-monorepo",
+  "name": "replaydo-monorepo",
   "version": "2.0.0",
   "private": true,
   "packageManager": "pnpm@10.32.1",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingbing4123/kikimo.git"
+    "url": "git+https://github.com/lingbing4123/replaydo.git"
   },
-  "homepage": "https://github.com/lingbing4123/kikimo",
+  "homepage": "https://github.com/lingbing4123/replaydo",
   "bugs": {
-    "url": "https://github.com/lingbing4123/kikimo/issues"
+    "url": "https://github.com/lingbing4123/replaydo/issues"
   },
   "scripts": {
-    "dev": "pnpm --filter kikimo dev",
-    "dev:firefox": "pnpm --filter kikimo dev:firefox",
-    "build": "pnpm --filter kikimo build",
-    "build:firefox": "pnpm --filter kikimo build:firefox",
-    "zip": "pnpm --filter kikimo zip",
-    "zip:firefox": "pnpm --filter kikimo zip:firefox",
-    "zip:all": "pnpm --filter kikimo zip:all",
-    "size": "pnpm --filter kikimo size",
+    "dev": "pnpm --filter replaydo dev",
+    "dev:firefox": "pnpm --filter replaydo dev:firefox",
+    "build": "pnpm --filter replaydo build",
+    "build:firefox": "pnpm --filter replaydo build:firefox",
+    "zip": "pnpm --filter replaydo zip",
+    "zip:firefox": "pnpm --filter replaydo zip:firefox",
+    "zip:all": "pnpm --filter replaydo zip:all",
+    "size": "pnpm --filter replaydo size",
     "dev:desktop": "pnpm --filter @mimik/desktop dev",
     "build:desktop": "pnpm --filter @mimik/desktop build",
     "pack:desktop": "pnpm --filter @mimik/desktop run pack",
-    "typecheck": "pnpm --filter kikimo typecheck && pnpm --filter @mimik/desktop typecheck",
+    "typecheck": "pnpm --filter replaydo typecheck && pnpm --filter @mimik/desktop typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",

@@ -2,8 +2,8 @@ meta:
   locale: ru
 
 app:
-  name: kikimo
-  store_title: "kikimo: пошаговые гайды и инструкции"
+  name: replaydo
+  store_title: "replaydo: пошаговые гайды и инструкции"
   description: "Записывайте любой сценарий в браузере как пошаговый гайд. Правка, озвучка, экспорт в видео, PDF или DOCX. Локально, открытый код."
 
 common:
@@ -42,6 +42,11 @@ library:
   trashEmptyTitle: Корзина пуста
   trashEmptySub: "Совсем пусто!"
   noMatchingGuides: Нет подходящих гайдов
+  untagged: Без тега
+  primaryTag: Основной тег
+  secondaryTag: Дополнительный тег
+  allPrimaryTags: Все основные теги
+  allSecondaryTags: Все дополнительные теги
   moveToTrash: Переместить в корзину
   deletePermanently: Удалить безвозвратно
   openInFullView: Открыть на весь экран
@@ -60,10 +65,10 @@ library:
   sortLabel: "Сортировка руководств"
   select: Выбрать
   selectAll: Выбрать все
-  exportSelected: Экспортировать выбранные
+  exportSelected: Экспортировать для обмена
   exportFailed: Не удалось экспортировать выбранные руководства
   perPage: "На странице: $1"
-  bundleArchiveName: руководства kikimo
+  bundleArchiveName: руководства replaydo
   emptyTrash: "Очистить корзину"
   emptyTrashHeading: "Очистить корзину?"
   emptyTrashMessage: "Все руководства в корзине ($1) будут удалены навсегда. Это нельзя отменить."
@@ -92,6 +97,9 @@ guidemeCompletion:
   title: "Всё выполнено!"
   stepsCompleted: Все $1 шаг выполнен.
   stepsCompletedPlural: Все $1 шагов выполнены.
+  reportAllSucceeded: "Все шаги успешно воспроизведены"
+  reportSummary: "Успешно: $1 · Ошибок: $2"
+  reportScreenshot: "Снимок ошибки"
   allDone: Всё готово
   runAgain: Запустить снова
 
@@ -104,14 +112,30 @@ recording:
   recordingPlural: Запись · $1 шагов
   readyTitle: "Готовы к записи!"
   readySub: "Кликните по странице, чтобы начать"
+  referenceTitle: "Шаги образца"
+  cannotStart: "Не удалось начать запись"
   finishRecording: Завершить запись
   finish: Готово
   smartBlur: Умное размытие
   discard: Отклонить
   deleteStep: Удалить шаг
+  editStep: "Редактировать шаг"
+  undoLastStep: "Отменить последний шаг"
   justNow: Только что
   secondsAgo: $1 с назад
   minutesAgo: $1 мин назад
+  inputValue: "Введённое значение"
+  inputValuePlaceholder: "Значение, введённое на этом шаге"
+  moveUp: "Переместить вверх"
+  moveDown: "Переместить вниз"
+  mergeWithNext: "Объединить со следующим шагом"
+  splitStep: "Разделить шаг"
+  referenceProgress: "Готово $1 / $2"
+  referenceImages: "Изображения образца"
+  referenceNoImages: "Без изображений"
+  referenceWithImages: "С изображениями"
+  showImage: "Показать изображение"
+  hideImage: "Скрыть изображение"
 
 settings:
   cardKeyboard: Ввод и клавиши
@@ -131,11 +155,11 @@ settings:
   fullWindowCapture: "Режим полного окна"
   fullWindowCaptureHint: "Для каждого шага снимается всё окно браузера, а не только выбранный элемент."
   microphoneAccess: Доступ к микрофону
-  microphoneAccessAsk: "Браузер один раз спросит разрешение, прежде чем kikimo сможет вас слышать."
+  microphoneAccessAsk: "Браузер один раз спросит разрешение, прежде чем replaydo сможет вас слышать."
   microphoneAccessAllow: Разрешить
   title: Настройки
   aiDescriptions: Описания шагов
-  aiDescriptionsHint: kikimo пишет текст каждого шага и название гайда с помощью вашего AI-провайдера.
+  aiDescriptionsHint: replaydo пишет текст каждого шага и название гайда с помощью вашего AI-провайдера.
   aiUseFor: "Использовать AI для"
   aiForSteps: "Описания шагов"
   aiForStepsHint: "Текст под каждым скриншотом."
@@ -154,10 +178,10 @@ settings:
   clearKey: Удалить ключ
   aiLanguage: Язык описаний
   aiAdvanced: "Дополнительно"
-  aiAdvancedHint: "Просмотр и изменение промптов, которые отправляет kikimo."
+  aiAdvancedHint: "Просмотр и изменение промптов, которые отправляет replaydo."
   aiPromptsTitle: "AI-промпты"
-  aiPromptsHint: "Измените то, о чём kikimo просит вашего AI-провайдера, или добавьте свои правила ниже."
-  aiPromptLabel: "Промпт kikimo"
+  aiPromptsHint: "Измените то, о чём replaydo просит вашего AI-провайдера, или добавьте свои правила ниже."
+  aiPromptLabel: "Промпт replaydo"
   aiPromptDefault: "По умолчанию"
   aiPromptEdited: "Изменён"
   aiPromptReset: "Сбросить промпт"
@@ -188,17 +212,17 @@ settings:
   addKey: Добавить ключ
   noKey: Нет ключа
   voiceover: Закадровый голос для видео
-  voiceoverHint: kikimo зачитывает текст каждого шага поверх экспортированного видео.
+  voiceoverHint: replaydo зачитывает текст каждого шага поверх экспортированного видео.
   voiceoverServerNeedsOpenai: "Для закадрового голоса нужен сервер, совместимый с OpenAI."
   voiceSample: "Проверить голос"
   voiceSampleStop: "Остановить"
   voiceSampleLoading: "Создаём пробу…"
   voiceSampleText: "Так будет звучать закадровый голос ваших руководств."
   voiceSampleFailed: "Проверка не удалась: $1"
-  voiceSampleUnreadable: "Ответ не является звуком, который kikimo может воспроизвести."
+  voiceSampleUnreadable: "Ответ не является звуком, который replaydo может воспроизвести."
   voiceSampleCheckVoice: "Сервер не указал причину. Проверьте, что у этой модели есть голос с таким именем."
   voice: Голос
-  voiceNarrationHint: "Проговаривайте свои действия, и kikimo напишет каждый шаг по вашим словам."
+  voiceNarrationHint: "Проговаривайте свои действия, и replaydo напишет каждый шаг по вашим словам."
   voiceNarration: Озвучка
   aiNoKey: "API-ключ не задан, поэтому для шагов будут использоваться простые описания по правилам."
   microphone: Микрофон
@@ -207,12 +231,12 @@ settings:
   microphoneGrantAccess: Разрешить доступ к микрофону
   microphoneNone: Микрофон не найден. Подключите его — он появится здесь.
   microphoneUnavailable: Микрофон недоступен
-  microphoneMissing: "Выбранный микрофон сейчас недоступен, поэтому kikimo использует системный по умолчанию."
+  microphoneMissing: "Выбранный микрофон сейчас недоступен, поэтому replaydo использует системный по умолчанию."
   microphoneTest: Проверить микрофон
   microphoneStatusAllowed: Разрешён
   microphoneStatusBlocked: Заблокирован
   microphoneStatusPending: Ещё не разрешён
-  microphoneBlocked: Браузер блокирует микрофон для kikimo. Откройте настройки сайта по значку слева от адресной строки и выберите «Разрешить» для микрофона.
+  microphoneBlocked: Браузер блокирует микрофон для replaydo. Откройте настройки сайта по значку слева от адресной строки и выберите «Разрешить» для микрофона.
   microphoneUnblockHow: Как снять блокировку?
   microphoneTestStop: Остановить проверку
   microphoneTestFailed: Не удалось открыть этот микрофон. Выберите другой и попробуйте снова.
@@ -231,7 +255,7 @@ settings:
   footerLinePlaceholder: "Например: Конфиденциально — только для внутреннего использования"
   footerPresetConfidential: Конфиденциально — только для внутреннего использования
   footerPresetNoDistribute: Не распространять
-  attribution: "Показывать \"Made with kikimo\""
+  attribution: "Показывать \"Made with replaydo\""
   saveSettings: Сохранить настройки
   saved: Сохранено
   validatingKey: Проверка ключа…
@@ -254,8 +278,9 @@ settings:
   machineTranslated: "Этот язык переведён с помощью ИИ, поэтому некоторые фразы могут звучать неточно. Нашли ошибку? Откройте pull request на GitHub."
   fixTranslation: "Исправить перевод"
   languageBeta: "Бета"
-  aboutSection: "О kikimo"
+  aboutSection: "О replaydo"
   appearance: "Оформление"
+  storageSection: "Хранилище"
   appearanceHint: "Светлое, тёмное или как в системе."
   recordingControls: "Управление записью"
   recordingControlsHint: "Где во время записи показываются «Готово», пауза и последний шаг. С карточкой страница сохраняет всю ширину."
@@ -265,7 +290,7 @@ settings:
   themeLight: "Светлое"
   themeDark: "Тёмное"
   starCtaTitle: "Нравится то, что вы видите?"
-  starCtaMessage: "Звезда на GitHub помогает другим находить kikimo и поддерживает нас!"
+  starCtaMessage: "Звезда на GitHub помогает другим находить replaydo и поддерживает нас!"
   starOnGithub: Поставить звезду на GitHub
 
 blurPresets:
@@ -287,8 +312,8 @@ desktop:
   tipLabel: "Совет:"
   hintStartStop: "нажмите $1, чтобы начать или закончить запись."
   hintCapture: "нажмите $1, чтобы записать шаг без клика."
-  micAccessAsk: "macOS один раз спросит разрешение, прежде чем kikimo сможет вас слышать."
-  micAccessRefused: Доступ запрещён. Включите kikimo в разделе «Конфиденциальность и безопасность».
+  micAccessAsk: "macOS один раз спросит разрешение, прежде чем replaydo сможет вас слышать."
+  micAccessRefused: Доступ запрещён. Включите replaydo в разделе «Конфиденциальность и безопасность».
   armed: Готово
   screenshotDelay: Задержка скриншота
   keepClicksBeyondArea: Записывать клики вне области
@@ -302,30 +327,30 @@ desktop:
   modeArea: Область
   drawArea: "Потяните, чтобы выделить область записи"
   startSheetTitle: Начать запись
-  permissionsTitle: Разрешите kikimo записывать
-  permissionsIntro: "kikimo нужны два разрешения, прежде чем начать запись."
+  permissionsTitle: Разрешите replaydo записывать
+  permissionsIntro: "replaydo нужны два разрешения, прежде чем начать запись."
   permissionAccessibility: Универсальный доступ
-  permissionAccessibilityHint: "Позволяет kikimo видеть, что вы нажимаете и вводите."
+  permissionAccessibilityHint: "Позволяет replaydo видеть, что вы нажимаете и вводите."
   permissionScreen: Запись экрана
-  permissionScreenHint: Позволяет kikimo делать скриншот для каждого шага.
-  permissionScreenRestart: "Перезапустите kikimo, чтобы закончить включение."
-  permissionRestart: Перезапустить kikimo
+  permissionScreenHint: Позволяет replaydo делать скриншот для каждого шага.
+  permissionScreenRestart: "Перезапустите replaydo, чтобы закончить включение."
+  permissionRestart: Перезапустить replaydo
   moreStepsAfter: Новые шаги будут вставлены после шага $1.
   moreStepsFirst: Новые шаги будут вставлены перед шагом 1.
   startButton: Начать
   shortcutsSection: Сочетания клавиш
   generalSection: Общие
   appLanguage: Язык приложения
-  appLanguageHint: Язык экранов самого kikimo. У описаний шагов своя настройка языка.
+  appLanguageHint: Язык экранов самого replaydo. У описаний шагов своя настройка языка.
   languageSystem: Как в системе
   cardLanguage: Язык
   cardStartup: Запуск
   cardUpdates: Обновления
   startAtLogin: Запускать при входе в систему
-  startAtLoginHint: "kikimo открывается в трее, без окна."
-  startAtLoginHintMac: kikimo открывается при входе в систему.
+  startAtLoginHint: "replaydo открывается в трее, без окна."
+  startAtLoginHintMac: replaydo открывается при входе в систему.
   version: Версия $1
-  versionHint: "kikimo проверяет обновления, пока работает."
+  versionHint: "replaydo проверяет обновления, пока работает."
   checkUpdates: Проверить обновления
   lastChecked: "Последняя проверка: $1"
   checking: "Проверка…"
@@ -338,19 +363,19 @@ desktop:
   restart: "Перезапустить"
   trayChecking: "Проверка обновлений…"
   trayDownloading: "Загрузка обновления $1%"
-  trayQuit: Выйти из kikimo
-  trayRecording: "kikimo записывает. Нажмите, чтобы закончить."
-  cannotRecord: kikimo не может записывать
-  needsX11: "Для записи других приложений нужен сеанс X11. Выйдите из системы, выберите на экране входа сеанс Xorg или X11 и снова запустите kikimo. Для записи в браузере используйте расширение kikimo."
+  trayQuit: Выйти из replaydo
+  trayRecording: "replaydo записывает. Нажмите, чтобы закончить."
+  cannotRecord: replaydo не может записывать
+  needsX11: "Для записи других приложений нужен сеанс X11. Выйдите из системы, выберите на экране входа сеанс Xorg или X11 и снова запустите replaydo. Для записи в браузере используйте расширение replaydo."
   getExtension: "Установить расширение"
   updateReady: Обновление готово
-  updateReadyMessage: "Перезапустите kikimo, чтобы установить версию $1."
+  updateReadyMessage: "Перезапустите replaydo, чтобы установить версию $1."
   later: Позже
   updateFailed: "Сервер обновлений недоступен"
   upToDate: "У вас последняя версия"
   cardScreenshots: Скриншоты
   cardGlobalKeys: Глобальные клавиши
-  cardGlobalKeysHint: "Работают в любом приложении, пока kikimo запущен."
+  cardGlobalKeysHint: "Работают в любом приложении, пока replaydo запущен."
   zoomLevel: Приближение к клику
   zoomLevelHint: С этого начинаются новые записи. «Авто» сохраняет одинаковый размер всех шагов.
   zoomAuto: Авто
@@ -370,6 +395,10 @@ desktop:
 guide:
   guideMe: "Покажи, как"
   untitled: Гайд без названия
+  caseMeta: Данные кейса
+  caseId: Номер кейса
+  casePrecondition: Предусловие
+  caseExpected: Ожидаемый результат
   writingTitle: Придумываю название по вашим записанным шагам...
   writingDescription: Пишу описание…
   notFound: Гайд не найден.
@@ -408,6 +437,8 @@ editor:
   openInDashboardHint: "Откройте в дашборде, чтобы редактировать или экспортировать"
   guideMe: "Покажи, как"
   guideMeUnavailable: В этом гайде нет шагов для воспроизведения
+  referenceRecord: "Запись по образцу"
+  referenceRecordHint: "Показывать шаги этого руководства как образец во время записи нового руководства"
   deleteThisStep: Удалить этот шаг?
   selectStep: Выбрать шаг
   selectedCount: "Выбрано: $1"
@@ -431,6 +462,13 @@ editor:
   stepsCopied: "Шаги ($1) скопированы из «$2»"
   newStep: Новый
   replayUnconfirmed: "Возможно, этот клик не дошёл до страницы во время записи."
+  assertion: "Проверка"
+  assertionNone: "Без проверки"
+  assertionExists: "Элемент существует"
+  assertionTextEquals: "Текст равен"
+  assertionTextContains: "Текст содержит"
+  assertionValueEquals: "Введённое значение равно"
+  assertionValuePlaceholder: "Ожидаемое значение"
   copyScreenshot: Копировать скриншот
   screenshotCopied: Скопировано
   copyScreenshotFailed: Не удалось скопировать скриншот. Попробуйте ещё раз.
@@ -662,6 +700,8 @@ exportPreview:
   stepUrlsHint: "Показывать адрес страницы, на которой выполнялся шаг"
   firstLineLink: "Ссылка в первой строке"
   firstLineLinkHint: "Помещает ссылку первого шага в первую строку над заголовком"
+  playwrightScreenshots: "Автоскриншоты и метки"
+  playwrightScreenshotsHint: "Делает скриншот после каждого шага при запуске скрипта и рисует круг вокруг цели"
   imageScale: Размер скриншотов
   scale_small: Маленький
   scale_medium: Средний
@@ -675,8 +715,8 @@ exportPreview:
   modeVideo: Видео
   encodingVideo: Кодирование предпросмотра видео
   videoFailed: Не удалось создать предпросмотр видео
-  bundle: Файл kikimo
-  bundleHint: "Файл .mimik, который можно импортировать и редактировать"
+  bundle: Файл replaydo
+  bundleHint: "Файл .replaydo, который можно импортировать и редактировать"
   bundleStripInputs: Удалить введённый текст
   bundleStripInputsHint: "Удаляет его из текста шагов и ссылок. На скриншотах останется то, что было на экране."
   bundleUrls: Детализация ссылок
@@ -708,49 +748,53 @@ exportMenu:
   docx: DOCX
   html: HTML
   markdown: Markdown
+  csv: "Excel / CSV"
   pdf: PDF
   gif: GIF
   video: Видео
+  playwrightTs: "Playwright (TypeScript)"
+  playwrightPython: "Playwright (Python)"
+  replaydo: Файл replaydo
   cancelProgress: "Отмена · $1%"
-  bundle: Файл kikimo
+  bundle: Файл replaydo
 
 onboarding:
   getStarted: Начать
   blurTitle: Умное размытие
-  openkikimo: Открыть kikimo
+  openreplaydo: Открыть replaydo
   letterHello: "И ещё кое-что 👋"
   letterNote: "Пара слов от команды 👋"
-  letterThanks: "Не можем не сказать: $1 За последние пару недель число звёзд kikimo на GitHub просто взлетело, и всё это благодаря вам. Вы делились им с друзьями, коллегами и сообществами, и мы в полном восторге."
+  letterThanks: "Не можем не сказать: $1 За последние пару недель число звёзд replaydo на GitHub просто взлетело, и всё это благодаря вам. Вы делились им с друзьями, коллегами и сообществами, и мы в полном восторге."
   letterThankYou: "спасибо."
-  letterWorld: "Больше всего в работе над kikimo нас радует то, как им пользуются люди по всему миру. Надеемся, он и дальше будет экономить вам время и деньги, а ваши данные останутся там, где им место: у вас. Есть идея, пожелание или отзыв? $1. Мы читаем каждое сообщение."
+  letterWorld: "Больше всего в работе над replaydo нас радует то, как им пользуются люди по всему миру. Надеемся, он и дальше будет экономить вам время и деньги, а ваши данные останутся там, где им место: у вас. Есть идея, пожелание или отзыв? $1. Мы читаем каждое сообщение."
   letterSayHi: "Заходите поздороваться на GitHub"
-  letterNewsTitle: "🚀 Большая новость: вышел kikimo Desktop!"
-  letterNewsBody: "Всё, что вы любите в расширении kikimo, теперь прямо на вашем компьютере."
-  letterNewsAction: "Скачать kikimo Desktop"
+  letterNewsTitle: "🚀 Большая новость: вышел replaydo Desktop!"
+  letterNewsBody: "Всё, что вы любите в расширении replaydo, теперь прямо на вашем компьютере."
+  letterNewsAction: "Скачать replaydo Desktop"
   letterNewsBeta: "Бета"
   letterPromiseTitle: "Сначала обещание"
-  letterPromise: "kikimo всегда будет бесплатным и под лицензией MIT. Никаких подвохов и платного доступа в будущем. Это наше обещание вам и замечательному сообществу, которое растёт вокруг проекта."
+  letterPromise: "replaydo всегда будет бесплатным и под лицензией MIT. Никаких подвохов и платного доступа в будущем. Это наше обещание вам и замечательному сообществу, которое растёт вокруг проекта."
   letterAskTitle: "И небольшая просьба 🙏"
-  letterAskIntro: "kikimo растёт благодаря вам, так что, пожалуйста, продолжайте:"
+  letterAskIntro: "replaydo растёт благодаря вам, так что, пожалуйста, продолжайте:"
   letterAskWrite: "Напишите о нём в блоге, рассылке или соцсетях (особенно на Reddit, мы обожаем Reddit!)"
   letterAskVideo: "Снимите туториал или обзор на YouTube"
   letterAskFriend: "Расскажите другу или коллеге, которому он понравится"
-  letterSponsor: "Каждая статья, видео и упоминание помогают новым людям найти kikimo, и мы замечаем и ценим каждое. Хотите сделать ещё больше? Вы можете $1. Любая поддержка, большая или маленькая, помогает проекту развиваться."
-  letterSponsorLink: "стать спонсором kikimo на GitHub"
+  letterSponsor: "Каждая статья, видео и упоминание помогают новым людям найти replaydo, и мы замечаем и ценим каждое. Хотите сделать ещё больше? Вы можете $1. Любая поддержка, большая или маленькая, помогает проекту развиваться."
+  letterSponsorLink: "стать спонсором replaydo на GitHub"
   letterSignoff: "С любовью,"
   letterTeam: "Команда Westpoint ❤️"
-  helloTitle: "Спасибо, что установили kikimo!"
-  helloMessage: "Выполните задачу один раз, как обычно, и kikimo превратит каждый клик в шаг со скриншотом. Давайте всё настроим, это займёт минуту."
+  helloTitle: "Спасибо, что установили replaydo!"
+  helloMessage: "Выполните задачу один раз, как обычно, и replaydo превратит каждый клик в шаг со скриншотом. Давайте всё настроим, это займёт минуту."
   chipDevice: "Работает на вашем устройстве"
   chipAccount: "Без аккаунта"
   chipFree: "Бесплатно и MIT"
   loginWelcome: "С возвращением"
-  loginReady: "kikimo готов"
-  writeTitle: "Как kikimo будет описывать ваши шаги?"
+  loginReady: "replaydo готов"
+  writeTitle: "Как replaydo будет описывать ваши шаги?"
   writeMessage: "Каждый клик становится шагом со скриншотом. Выберите, как будет написан его текст. Это можно изменить в любой момент в настройках."
   basicTitle: "Простые заголовки"
   basicMessage: "Понятные заголовки по тому, на что вы кликнули. Работает сразу, ничего настраивать не нужно."
-  basicBest: "Чтобы сразу попробовать kikimo"
+  basicBest: "Чтобы сразу попробовать replaydo"
   basicExample: "Кликните \"Биллинг\""
   aiChoiceTitle: "AI-описания"
   aiChoiceMessage: "Полные предложения от вашего AI-провайдера, с вашим собственным ключом. Также включает озвучку."
@@ -760,13 +804,13 @@ onboarding:
   exampleMeta: "Шаг 2 · Биллинг"
   recordTitle: "Где показывать управление записью?"
   recordMessage: "Кнопки «Готово», «Пауза» и последний шаг всегда под рукой во время записи. Это можно изменить в любой момент в настройках."
-  panelMessage: "Панель рядом со страницей с кнопками управления и шагами. Открывается по нажатию на значок kikimo."
+  panelMessage: "Панель рядом со страницей с кнопками управления и шагами. Открывается по нажатию на значок replaydo."
   panelBest: "Удобно на широком экране"
-  cardMessage: "Небольшая карточка поверх страницы, поэтому страница сохраняет полную ширину. Нажмите на значок kikimo, чтобы открыть её."
+  cardMessage: "Небольшая карточка поверх страницы, поэтому страница сохраняет полную ширину. Нажмите на значок replaydo, чтобы открыть её."
   cardBest: "Удобно на ноутбуке"
   keyPrivacy: "Ваш ключ хранится на этом устройстве и отправляется только выбранному вами провайдеру."
   voiceToggleTitle: "Озвучка"
-  voiceToggleHint: "Говорите, что делаете, и kikimo добавит это к следующему шагу."
+  voiceToggleHint: "Говорите, что делаете, и replaydo добавит это к следующему шагу."
   voiceNeedsKey: "Для распознавания речи озвучка использует OpenAI или Groq. Добавьте ключ одного из них."
   makeTitle: "Настройте под себя"
   makeMessage: "Всё необязательно. Любой пункт можно изменить позже в настройках."
@@ -774,20 +818,20 @@ onboarding:
   brandHint: "Ваш логотип и цвет в каждом гайде PDF и HTML, который вы экспортируете."
   blurHint: "Размывайте конфиденциальные данные на скриншотах, прежде чем что-либо покинет ваше устройство."
   readyTitle: "Всё готово к записи"
-  readyStepOpen: "Откройте kikimo"
+  readyStepOpen: "Откройте replaydo"
   readyStepStart: "Нажмите «Начать запись»"
   readyStepClick: "Выполните задачу, кликая как обычно"
   readyStepGuide: "Получите пошаговый гайд"
   pinHere: "Закрепите здесь"
-  pinCardTitle: "Закрепите kikimo, чтобы он был под рукой"
-  pinCardMessage: "Нажмите на значок пазла рядом с адресной строкой и закрепите kikimo на панели инструментов."
+  pinCardTitle: "Закрепите replaydo, чтобы он был под рукой"
+  pinCardMessage: "Нажмите на значок пазла рядом с адресной строкой и закрепите replaydo на панели инструментов."
   pinMenuTitle: "Расширения"
-  trayTitle: "kikimo живёт в трее"
-  trayMessage: "Начните запись через значок kikimo рядом с часами или нажмите $1 в любом приложении."
-  menuBarTitle: "kikimo живёт в строке меню"
-  menuBarMessage: "Начните запись через значок kikimo в верхней части экрана или нажмите $1 в любом приложении."
+  trayTitle: "replaydo живёт в трее"
+  trayMessage: "Начните запись через значок replaydo рядом с часами или нажмите $1 в любом приложении."
+  menuBarTitle: "replaydo живёт в строке меню"
+  menuBarMessage: "Начните запись через значок replaydo в верхней части экрана или нажмите $1 в любом приложении."
   starCardTitle: "Бесплатно и MIT, навсегда"
-  starCardMessage: "Без аккаунта и платного доступа. Звезда на GitHub помогает другим находить kikimo."
+  starCardMessage: "Без аккаунта и платного доступа. Звезда на GitHub помогает другим находить replaydo."
   demoApp: "Acme Admin"
   demoTitle: "Пригласить коллегу"
   demoField: "Email"
@@ -834,7 +878,7 @@ export:
   endLabel: ГАЙД ЗАВЕРШЁН
   stepsRange: Шаги $1–$2 из $3
   stepOf: Шаг $1 из $2
-  madeWith: Made with kikimo
+  madeWith: Made with replaydo
   created: Создан
   source: Источник
   step: Шаг
@@ -843,6 +887,11 @@ export:
   stepsCount: $1 шагов
   createdLabel: "Создан: $1"
   sourceLabel: "Источник: $1"
+  csvCaseId: "ID теста"
+  csvTitle: "Название"
+  csvPrecondition: "Предусловие"
+  csvSteps: "Шаги"
+  csvExpected: "Ожидаемый результат"
 
 voice:
   turnOn: Включить озвучку
@@ -875,22 +924,22 @@ voice:
 
 micPermission:
   title: Разрешить доступ к микрофону
-  checkingMessage: "Проверяем, есть ли у kikimo уже доступ к микрофону..."
-  promptingMessage: "Браузер запрашивает разрешение. Выберите «Разрешить», чтобы kikimo мог записывать вашу озвучку во время записи гайда. Эта вкладка закроется сама."
+  checkingMessage: "Проверяем, есть ли у replaydo уже доступ к микрофону..."
+  promptingMessage: "Браузер запрашивает разрешение. Выберите «Разрешить», чтобы replaydo мог записывать вашу озвучку во время записи гайда. Эта вкладка закроется сама."
   grantedTitle: Микрофон готов
   grantedMessage: "Возвращаем вас к тому, что вы делали."
   deniedTitle: Доступ к микрофону заблокирован
-  deniedMessage: "Браузер блокирует микрофон для kikimo, поэтому озвучка не может записывать. Откройте настройки сайта по значку слева от адресной строки, выберите «Разрешить» для микрофона и попробуйте снова. Запись гайдов работает и без этого."
+  deniedMessage: "Браузер блокирует микрофон для replaydo, поэтому озвучка не может записывать. Откройте настройки сайта по значку слева от адресной строки, выберите «Разрешить» для микрофона и попробуйте снова. Запись гайдов работает и без этого."
   retry: Попробовать снова
-  privacy: Аудио хранится в памяти только во время записи и отправляется настроенному вами провайдеру транскрипции. kikimo никогда его не сохраняет.
+  privacy: Аудио хранится в памяти только во время записи и отправляется настроенному вами провайдеру транскрипции. replaydo никогда его не сохраняет.
 
 aiStatus:
   rejected: $1 отклонил ваш API-ключ.
   noCredits: На вашем аккаунте $1 нет кредитов.
-  rateLimited: $1 ограничивает частоту запросов от kikimo.
+  rateLimited: $1 ограничивает частоту запросов от replaydo.
   modelInvalid: $1 не предоставляет эту модель вашему аккаунту.
   quota: Этот запрос слишком большой для этой модели.
-  network: kikimo не может подключиться к $1.
+  network: replaydo не может подключиться к $1.
   unknown: $1 отклонил запрос.
   actionCheckKey: Проверьте ключ в настройках.
   actionAddCredits: Пополните баланс и проверьте ключ снова.
@@ -909,7 +958,7 @@ import:
   title: Импорт гайда
   dialogDescription: Осмотрите файл гайда перед добавлением в библиотеку
   button: Импортировать
-  dropHere: "Перетащите файлы .mimik или .zip для импорта"
+  dropHere: "Перетащите файлы .replaydo, .mimik или .zip для импорта"
   reading: Читаю файл
   confirm: Добавить в библиотеку
   confirmMany: Добавить руководства ($1) в библиотеку
@@ -921,8 +970,8 @@ import:
   noteUrls: Ссылки сокращены до адреса страницы.
   noteUrlsOrigin: Ссылки сокращены до адреса сайта.
   errorUnreadable: "Этот файл не открывается. Возможно, он повреждён или неполный."
-  errorNotABundle: "Это не файл kikimo. Выберите файл, экспортированный из kikimo."
-  errorVersion: Этот файл создан в более новой версии kikimo. Обновите kikimo и попробуйте снова.
+  errorNotABundle: "Это не файл replaydo. Выберите файл, экспортированный из replaydo."
+  errorVersion: Этот файл создан в более новой версии replaydo. Обновите replaydo и попробуйте снова.
   errorEmpty: В этом файле нет шагов.
   errorFailed: Не удалось сохранить гайд в вашу библиотеку. Попробуйте импортировать его снова.
   noteAllReplayable: "Все шаги ($1) можно воспроизвести здесь."
@@ -1004,3 +1053,39 @@ replay:
   paramsRestore: "Вернуть"
   paramsStart: "Начать воспроизведение"
   reasonNoValueProvided: "Для этого шага значение не задано"
+  reasonAssertionFailed: "Проверка шага не пройдена"
+  presetSelect: "Набор параметров"
+  presetNone: "Без набора"
+  presetSave: "Сохранить набор"
+  presetDelete: "Удалить набор"
+  presetNamePlaceholder: "Название набора"
+  presetSaveConfirm: "Сохранить"
+
+storage:
+  title: "Хранилище"
+  hint: "Что replaydo хранит на этом устройстве и как освободить место."
+  total: "Занято"
+  guides: "Руководства"
+  steps: "Шаги"
+  screenshots: "Снимки экрана"
+  snapshots: "Снимки версий"
+  transcripts: "Расшифровки речи"
+  voiceClips: "Голосовые фрагменты"
+  other: "Другие данные"
+  clearTrash: "Очистить корзину"
+  clearSnapshots: "Удалить снимки версий"
+  clearTranscripts: "Удалить расшифровки"
+  clearVoiceClips: "Удалить голосовые фрагменты"
+  confirmClearTrash: "Удалить все руководства из корзины?"
+  confirmClearSnapshots: "Удалить все снимки версий? Сами руководства останутся."
+  confirmClearTranscripts: "Удалить все расшифровки речи?"
+  confirmClearVoiceClips: "Удалить все сохранённые голосовые фрагменты?"
+  backup: "Экспортировать полную резервную копию"
+  restore: "Восстановить копию"
+  backupHint: "Сжатый архив со всеми руководствами (включая корзину), снимками экрана и версиями. Расшифровки речи не включаются."
+  backupFileName: "резервная копия replaydo"
+  exportDone: "Копия скачана"
+  exportFailed: "Не удалось создать копию"
+  restoreDone: "Восстановлено руководств: $1"
+  restoreFailed: "Не удалось восстановить этот файл копии"
+  cleared: "Очищено"

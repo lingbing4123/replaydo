@@ -7,7 +7,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@mimik/ui';
-import { Check, Download, LayoutDashboard, ListChecks, Loader2, Play, Star, Trash2, X } from 'lucide-react';
+import { BookOpen, Check, Download, LayoutDashboard, ListChecks, Loader2, Play, Star, Trash2, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { i18n } from '#imports';
 import {
@@ -30,17 +30,25 @@ interface LibraryViewProps {
   searchQuery?: string;
   sort?: 'recent' | 'alpha';
   onAutoReplay?: (guideId: string, overrides?: Record<string, string>) => void;
+  onReferenceRecord?: (guideId: string) => Promise<boolean>;
 }
 
 interface GuideWithMeta extends Guide {
   domain: string;
 }
 
-export function LibraryView({ onOpen, searchQuery = '', sort = 'recent', onAutoReplay }: LibraryViewProps) {
+export function LibraryView({
+  onOpen,
+  searchQuery = '',
+  sort = 'recent',
+  onAutoReplay,
+  onReferenceRecord,
+}: LibraryViewProps) {
   const [guides, setGuides] = useState<GuideWithMeta[]>([]);
   const [loading, setLoading] = useState(true);
   const [confirmTrashId, setConfirmTrashId] = useState<string | null>(null);
   const [replayGuideId, setReplayGuideId] = useState<string | null>(null);
+  const [referenceFailed, setReferenceFailed] = useState(false);
   const [selecting, setSelecting] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [exporting, setExporting] = useState(false);
@@ -196,8 +204,15 @@ export function LibraryView({ onOpen, searchQuery = '', sort = 'recent', onAutoR
     );
   }
 
+  const startReferenceRecording = async (guideId: string) => {
+    setReferenceFailed(false);
+    const started = await onReferenceRecord?.(guideId);
+    if (started === false) setReferenceFailed(true);
+  };
+
   return (
     <div className="flex flex-col gap-2 px-1 pb-4">
+      {referenceFailed && <p className="px-1 text-[11px] text-destructive">{i18n.t('recording.cannotStart')}</p>}
       <div className="flex items-center gap-2 px-1">
         <button
           type="button"
@@ -304,6 +319,23 @@ export function LibraryView({ onOpen, searchQuery = '', sort = 'recent', onAutoR
                       </button>
                     </TooltipTrigger>
                     <TooltipContent>{i18n.t('replay.auto')}</TooltipContent>
+                  </Tooltip>
+                )}
+                {onReferenceRecord && !isEmpty && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          void startReferenceRecording(guide.id);
+                        }}
+                        aria-label={i18n.t('editor.referenceRecord')}
+                        className="p-1.5 rounded-lg transition-all text-border hover:text-accent"
+                      >
+                        <BookOpen size={13} />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent>{i18n.t('editor.referenceRecordHint')}</TooltipContent>
                   </Tooltip>
                 )}
                 <Tooltip>

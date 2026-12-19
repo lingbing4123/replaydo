@@ -5,11 +5,22 @@ import { exportGuideAsPDF } from '@mimik/core/export/pdf-export';
 import { withPreviewStyles } from '@mimik/core/export/preview';
 import type { VoiceoverSkip } from '@mimik/core/export/video-export';
 import type { Guide, Screenshot, Step } from '@mimik/core/guides/types';
-import { BUNDLE_EXTENSION } from '@mimik/core/transfer/schema';
+import { BUNDLE_EXTENSION, REPLAYDO_EXTENSION } from '@mimik/core/transfer/schema';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { exportProgress, MUX_PROGRESS_SHARE, VOICE_PROGRESS_SHARE } from '../lib/export-progress';
 
-export type ExportFormat = 'bundle' | 'docx' | 'gif' | 'html' | 'markdown' | 'pdf' | 'video';
+export type ExportFormat =
+  | 'bundle'
+  | 'csv'
+  | 'docx'
+  | 'gif'
+  | 'html'
+  | 'replaydo'
+  | 'markdown'
+  | 'pdf'
+  | 'playwright-python'
+  | 'playwright-ts'
+  | 'video';
 
 export interface GuideExport {
   html: string;
@@ -106,13 +117,21 @@ export function useGuideExport({ active, guide, steps, screenshots, options, voi
         const { exportGuideAsMarkdown } = await import('@mimik/core/export/markdown-export');
         const md = await exportGuideAsMarkdown(guide, steps, screenshots, options);
         downloadText(md, safeFilename(guide.title, 'md'), 'text/markdown');
-      } else if (format === 'bundle') {
+      } else if (format === 'playwright-ts' || format === 'playwright-python') {
+        const { exportGuideAsPlaywright } = await import('@mimik/core/export/playwright-export');
+        const language = format === 'playwright-ts' ? 'ts' : 'python';
+        const script = exportGuideAsPlaywright(guide, steps, options, language);
+        downloadText(script, safeFilename(guide.title, language === 'ts' ? 'spec.ts' : 'py'), 'text/plain');
+      } else if (format === 'csv') {
+        const { exportGuideAsCSV } = await import('@mimik/core/export/csv-export');
+        downloadText(exportGuideAsCSV(guide, steps), safeFilename(guide.title, 'csv'), 'text/csv;charset=utf-8');
+      } else if (format === 'bundle' || format === 'replaydo') {
         const { exportGuideAsBundle } = await import('@mimik/core/transfer/bundle');
         const blob = await exportGuideAsBundle(guide, steps, screenshots, {
           stripInputValues: options.bundleStripInputs,
           urls: options.bundleUrls,
         });
-        downloadBlob(blob, safeFilename(guide.title, BUNDLE_EXTENSION));
+        downloadBlob(blob, safeFilename(guide.title, format === 'replaydo' ? REPLAYDO_EXTENSION : BUNDLE_EXTENSION));
       } else if (format === 'gif') {
         const controller = new AbortController();
         abort.current = controller;

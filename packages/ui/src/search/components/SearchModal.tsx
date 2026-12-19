@@ -152,7 +152,7 @@ export function SearchModal() {
             )}
             {guides && shown.length === 0 && (
               <div className="flex flex-col items-center gap-2 px-6 pt-7 pb-8 text-center">
-                <MascotIcon size={52} pose="lookaway" />
+                <MascotIcon size={52} />
                 <p className="text-sm font-semibold text-foreground">
                   {typed ? i18n.t('search.noMatch', [typed]) : i18n.t('search.noGuidesYet')}
                 </p>

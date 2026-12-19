@@ -4,8 +4,22 @@ import type { Guide } from '@mimik/core/guides/types';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const guide = { id: 'g1', title: 'Export a budget to PDF', stepIds: ['s1'], starred: false, updatedAt: 1 } as Guide;
-const other = { id: 'g2', title: 'Invite a teammate', stepIds: ['s2'], starred: false, updatedAt: 2 } as Guide;
+const guide = {
+  id: 'g1',
+  title: 'Export a budget to PDF',
+  tags: ['Export', 'Budget'],
+  stepIds: ['s1'],
+  starred: false,
+  updatedAt: 1,
+} as Guide;
+const other = {
+  id: 'g2',
+  title: 'Invite a teammate',
+  tags: ['Invite', 'Team'],
+  stepIds: ['s2'],
+  starred: false,
+  updatedAt: 2,
+} as Guide;
 
 vi.mock('@mimik/core/guides/service', () => ({
   getGuides: async () => [guide, other],
@@ -32,6 +46,8 @@ import { LibraryContent } from '../LibraryContent';
 afterEach(() => {
   useFullviewStore.getState().setSelecting(false);
   useFullviewStore.getState().setQuery('');
+  useFullviewStore.getState().setPrimaryTagFilter(null);
+  useFullviewStore.getState().setSecondaryTagFilter(null);
 });
 
 describe('LibraryContent', () => {
@@ -64,5 +80,27 @@ describe('LibraryContent', () => {
 
     await waitFor(() => expect(screen.queryByText('Invite a teammate')).toBeNull());
     expect(screen.getByText('Export a budget to PDF')).toBeTruthy();
+  });
+
+  it('filters the guides by the selected primary tag', async () => {
+    render(<LibraryContent category="all" />);
+    await screen.findByText('Export a budget to PDF');
+    expect(screen.getByText('Invite a teammate')).toBeTruthy();
+
+    act(() => useFullviewStore.getState().setPrimaryTagFilter('Export'));
+
+    await waitFor(() => expect(screen.queryByText('Invite a teammate')).toBeNull());
+    expect(screen.getByText('Export a budget to PDF')).toBeTruthy();
+  });
+
+  it('filters the guides by the selected secondary tag', async () => {
+    render(<LibraryContent category="all" />);
+    await screen.findByText('Export a budget to PDF');
+    expect(screen.getByText('Invite a teammate')).toBeTruthy();
+
+    act(() => useFullviewStore.getState().setSecondaryTagFilter('Team'));
+
+    await waitFor(() => expect(screen.queryByText('Export a budget to PDF')).toBeNull());
+    expect(screen.getByText('Invite a teammate')).toBeTruthy();
   });
 });

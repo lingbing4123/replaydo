@@ -2,8 +2,8 @@ meta:
   locale: de
 
 app:
-  name: kikimo
-  store_title: "kikimo: Schritt-für-Schritt-Anleitungen"
+  name: replaydo
+  store_title: "replaydo: Schritt-für-Schritt-Anleitungen"
   description: "Nimm jeden Browser-Workflow als Schritt-für-Schritt-Anleitung auf. Bearbeiten, vertonen, als Video, PDF oder DOCX exportieren."
 
 common:
@@ -42,6 +42,11 @@ library:
   trashEmptyTitle: Papierkorb ist leer
   trashEmptySub: Blitzsauber!
   noMatchingGuides: Keine passenden Anleitungen
+  untagged: Ohne Tag
+  primaryTag: Haupt-Tag
+  secondaryTag: Unter-Tag
+  allPrimaryTags: Alle Haupt-Tags
+  allSecondaryTags: Alle Unter-Tags
   moveToTrash: In den Papierkorb verschieben
   deletePermanently: Endgültig löschen
   openInFullView: In der Vollansicht öffnen
@@ -60,10 +65,10 @@ library:
   sortLabel: "Guides sortieren"
   select: Auswählen
   selectAll: Alle auswählen
-  exportSelected: Ausgewählte exportieren
+  exportSelected: Zum Teilen exportieren
   exportFailed: Die ausgewählten Anleitungen konnten nicht exportiert werden
   perPage: "Pro Seite: $1"
-  bundleArchiveName: kikimo Anleitungen
+  bundleArchiveName: replaydo Anleitungen
   emptyTrash: "Papierkorb leeren"
   emptyTrashHeading: "Papierkorb leeren?"
   emptyTrashMessage: "Alle $1 Anleitungen im Papierkorb werden endgültig gelöscht. Das lässt sich nicht rückgängig machen."
@@ -92,6 +97,9 @@ guidemeCompletion:
   title: "Alles erledigt, super!"
   stepsCompleted: "$1 Schritt abgeschlossen."
   stepsCompletedPlural: "Alle $1 Schritte abgeschlossen."
+  reportAllSucceeded: "Alle Schritte erfolgreich abgespielt"
+  reportSummary: "$1 erfolgreich · $2 fehlgeschlagen"
+  reportScreenshot: "Screenshot des Fehlers"
   allDone: Fertig
   runAgain: Erneut ausführen
 
@@ -104,14 +112,30 @@ recording:
   recordingPlural: "Aufnahme \xB7 $1 Schritte"
   readyTitle: "Bereit zur Aufnahme"
   readySub: Klicke auf die Seite, um zu starten
+  referenceTitle: "Referenzschritte"
+  cannotStart: "Aufnahme kann nicht gestartet werden"
   finishRecording: Aufnahme beenden
   finish: Fertig
   smartBlur: Smart Blur
   discard: Verwerfen
   deleteStep: Schritt löschen
+  editStep: "Schritt bearbeiten"
+  undoLastStep: "Letzten Schritt rückgängig machen"
   justNow: Gerade eben
   secondsAgo: "vor $1 Sek."
   minutesAgo: "vor $1 Min."
+  inputValue: "Eingabewert"
+  inputValuePlaceholder: "In diesem Schritt eingegebener Wert"
+  moveUp: "Nach oben"
+  moveDown: "Nach unten"
+  mergeWithNext: "Mit nächstem Schritt zusammenführen"
+  splitStep: "Schritt teilen"
+  referenceProgress: "$1 / $2 erledigt"
+  referenceImages: "Referenzbilder"
+  referenceNoImages: "Keine Bilder"
+  referenceWithImages: "Mit Bildern"
+  showImage: "Bild anzeigen"
+  hideImage: "Bild ausblenden"
 
 settings:
   cardKeyboard: "Tippen und Tasten"
@@ -131,7 +155,7 @@ settings:
   fullWindowCapture: "Vollfenster-Modus"
   fullWindowCaptureHint: "Nimmt für jeden Schritt das ganze Browserfenster auf, statt auf das angeklickte Element zuzuschneiden."
   microphoneAccess: "Mikrofonzugriff"
-  microphoneAccessAsk: "Dein Browser fragt einmal, bevor kikimo dich hören kann."
+  microphoneAccessAsk: "Dein Browser fragt einmal, bevor replaydo dich hören kann."
   microphoneAccessAllow: "Erlauben"
   targetColorHint: "Der Rahmen um das, was du angeklickt hast."
   brandColorHint: "Akzente in exportierten Anleitungen."
@@ -146,12 +170,12 @@ settings:
   footerLinePlaceholder: "z. B. Vertraulich · Nur intern"
   footerPresetConfidential: "Vertraulich · Nur intern"
   footerPresetNoDistribute: "Nicht weitergeben"
-  attribution: "„Made with kikimo“ anzeigen"
+  attribution: "„Made with replaydo“ anzeigen"
   targetColor: "Klickmarkierung"
   brandColor: "Markenfarbe"
   title: Einstellungen
   aiDescriptions: "Schrittbeschreibungen"
-  aiDescriptionsHint: "kikimo schreibt den Text jedes Schritts und benennt deine Anleitung mit deinem KI-Anbieter."
+  aiDescriptionsHint: "replaydo schreibt den Text jedes Schritts und benennt deine Anleitung mit deinem KI-Anbieter."
   aiUseFor: "KI verwenden für"
   aiForSteps: "Schrittbeschreibungen"
   aiForStepsHint: "Der Text unter jedem Screenshot."
@@ -170,10 +194,10 @@ settings:
   clearKey: Schlüssel löschen
   aiLanguage: Sprache der Beschreibungen
   aiAdvanced: "Erweitert"
-  aiAdvancedHint: "Sieh dir an, welche Prompts kikimo sendet, und ändere sie."
+  aiAdvancedHint: "Sieh dir an, welche Prompts replaydo sendet, und ändere sie."
   aiPromptsTitle: "KI-Prompts"
-  aiPromptsHint: "Ändere, worum kikimo deinen KI-Anbieter bittet, oder füge darunter eigene Regeln hinzu."
-  aiPromptLabel: "Prompt von kikimo"
+  aiPromptsHint: "Ändere, worum replaydo deinen KI-Anbieter bittet, oder füge darunter eigene Regeln hinzu."
+  aiPromptLabel: "Prompt von replaydo"
   aiPromptDefault: "Standard"
   aiPromptEdited: "Bearbeitet"
   aiPromptReset: "Prompt zurücksetzen"
@@ -204,17 +228,17 @@ settings:
   addKey: "Schlüssel hinzufügen"
   noKey: "Kein Schlüssel"
   voiceover: "Video-Voiceover"
-  voiceoverHint: "kikimo spricht den Text jedes Schritts über das exportierte Video."
+  voiceoverHint: "replaydo spricht den Text jedes Schritts über das exportierte Video."
   voiceoverServerNeedsOpenai: "Das Voice-over braucht einen OpenAI-kompatiblen Server."
   voiceSample: "Stimme testen"
   voiceSampleStop: "Stoppen"
   voiceSampleLoading: "Test wird erzeugt…"
   voiceSampleText: "So klingt das Voiceover deiner Anleitungen."
   voiceSampleFailed: "Der Test ist fehlgeschlagen: $1"
-  voiceSampleUnreadable: "Die Antwort ist kein Audio, das kikimo abspielen kann."
+  voiceSampleUnreadable: "Die Antwort ist kein Audio, das replaydo abspielen kann."
   voiceSampleCheckVoice: "Der Server hat keinen Grund genannt. Prüfe, ob dieses Modell eine Stimme mit diesem Namen anbietet."
   voice: "Stimme"
-  voiceNarrationHint: "Erkläre den Ablauf laut, und kikimo formuliert jeden Schritt aus deinen Worten."
+  voiceNarrationHint: "Erkläre den Ablauf laut, und replaydo formuliert jeden Schritt aus deinen Worten."
   voiceNarration: Sprachkommentar
   aiNoKey: "Ohne API-Schlüssel erhalten Schritte einfache regelbasierte Beschreibungen."
   microphone: Mikrofon
@@ -240,8 +264,9 @@ settings:
   machineTranslated: "Diese Sprache wurde mit KI übersetzt, daher kann manches holprig klingen. Fehler entdeckt? Öffne einen Pull Request auf GitHub."
   fixTranslation: "Übersetzung korrigieren"
   languageBeta: "Beta"
-  aboutSection: "Über kikimo"
+  aboutSection: "Über replaydo"
   appearance: "Darstellung"
+  storageSection: "Speicher"
   appearanceHint: "Hell, dunkel oder wie dein System."
   recordingControls: "Aufnahme-Steuerung"
   recordingControlsHint: "Wo Fertig, Pause und dein letzter Schritt während der Aufnahme erscheinen. Mit der Karte behält die Seite ihre volle Breite."
@@ -251,7 +276,7 @@ settings:
   themeLight: "Hell"
   themeDark: "Dunkel"
   starCtaTitle: "Gefällt dir, was du siehst?"
-  starCtaMessage: "Ein Stern auf GitHub hilft anderen, kikimo zu finden."
+  starCtaMessage: "Ein Stern auf GitHub hilft anderen, replaydo zu finden."
   starOnGithub: "Auf GitHub mit Stern markieren"
   validatingKey: "Schlüssel wird geprüft…"
   keyValid: API-Schlüssel bestätigt.
@@ -287,8 +312,8 @@ desktop:
   tipLabel: "Tipp:"
   hintStartStop: "mit $1 startest und beendest du die Aufnahme."
   hintCapture: "mit $1 nimmst du einen Schritt ohne Klick auf."
-  micAccessAsk: "macOS fragt einmal, bevor kikimo dich hören kann."
-  micAccessRefused: "Abgelehnt. Aktiviere kikimo unter Datenschutz & Sicherheit."
+  micAccessAsk: "macOS fragt einmal, bevor replaydo dich hören kann."
+  micAccessRefused: "Abgelehnt. Aktiviere replaydo unter Datenschutz & Sicherheit."
   armed: "Bereit"
   screenshotDelay: "Screenshot-Verzögerung"
   keepClicksBeyondArea: "Klicks außerhalb des Bereichs aufnehmen"
@@ -302,30 +327,30 @@ desktop:
   modeArea: Bereich
   drawArea: "Ziehen, um den Aufnahmebereich zu zeichnen"
   startSheetTitle: Aufnahme starten
-  permissionsTitle: "kikimo das Aufnehmen erlauben"
-  permissionsIntro: "kikimo braucht zwei Berechtigungen, bevor es aufnehmen kann."
+  permissionsTitle: "replaydo das Aufnehmen erlauben"
+  permissionsIntro: "replaydo braucht zwei Berechtigungen, bevor es aufnehmen kann."
   permissionAccessibility: "Bedienungshilfen"
-  permissionAccessibilityHint: "Damit kikimo sieht, was du anklickst und tippst."
+  permissionAccessibilityHint: "Damit replaydo sieht, was du anklickst und tippst."
   permissionScreen: "Bildschirmaufnahme"
-  permissionScreenHint: "Damit kikimo für jeden Schritt einen Screenshot aufnehmen kann."
-  permissionScreenRestart: "Starte kikimo neu, um das Einschalten abzuschließen."
-  permissionRestart: "kikimo neu starten"
+  permissionScreenHint: "Damit replaydo für jeden Schritt einen Screenshot aufnehmen kann."
+  permissionScreenRestart: "Starte replaydo neu, um das Einschalten abzuschließen."
+  permissionRestart: "replaydo neu starten"
   moreStepsAfter: "Neue Schritte werden nach Schritt $1 eingefügt."
   moreStepsFirst: "Neue Schritte werden vor Schritt 1 eingefügt."
   startButton: Starten
   shortcutsSection: "Tastenkürzel"
   generalSection: "Allgemein"
   appLanguage: "App-Sprache"
-  appLanguageHint: "Die Sprache der kikimo-Oberfläche. Schrittbeschreibungen haben eine eigene Spracheinstellung."
+  appLanguageHint: "Die Sprache der replaydo-Oberfläche. Schrittbeschreibungen haben eine eigene Spracheinstellung."
   languageSystem: "Wie das System"
   cardLanguage: "Sprache"
   cardStartup: "Start"
   cardUpdates: "Updates"
   startAtLogin: "Beim Anmelden starten"
-  startAtLoginHint: "kikimo startet im Infobereich, ohne Fenster."
-  startAtLoginHintMac: "kikimo startet, wenn du dich anmeldest."
+  startAtLoginHint: "replaydo startet im Infobereich, ohne Fenster."
+  startAtLoginHintMac: "replaydo startet, wenn du dich anmeldest."
   version: "Version $1"
-  versionHint: "kikimo sucht im laufenden Betrieb nach Updates."
+  versionHint: "replaydo sucht im laufenden Betrieb nach Updates."
   checkUpdates: "Nach Updates suchen"
   lastChecked: "Zuletzt geprüft: $1"
   checking: "Wird geprüft…"
@@ -338,19 +363,19 @@ desktop:
   restart: "Neu starten"
   trayChecking: "Suche nach Updates…"
   trayDownloading: "Update wird geladen: $1 %"
-  trayQuit: "kikimo beenden"
-  trayRecording: "kikimo nimmt auf. Zum Beenden klicken."
-  cannotRecord: "kikimo kann nicht aufnehmen"
-  needsX11: "Um andere Apps aufzunehmen, braucht kikimo eine X11-Sitzung. Melde dich ab, wähle auf dem Anmeldebildschirm eine Xorg- oder X11-Sitzung und starte kikimo neu. Für Aufnahmen im Browser nutze die kikimo-Erweiterung."
+  trayQuit: "replaydo beenden"
+  trayRecording: "replaydo nimmt auf. Zum Beenden klicken."
+  cannotRecord: "replaydo kann nicht aufnehmen"
+  needsX11: "Um andere Apps aufzunehmen, braucht replaydo eine X11-Sitzung. Melde dich ab, wähle auf dem Anmeldebildschirm eine Xorg- oder X11-Sitzung und starte replaydo neu. Für Aufnahmen im Browser nutze die replaydo-Erweiterung."
   getExtension: "Erweiterung holen"
   updateReady: "Update bereit"
-  updateReadyMessage: "Starte kikimo neu, um Version $1 zu installieren."
+  updateReadyMessage: "Starte replaydo neu, um Version $1 zu installieren."
   later: "Später"
   updateFailed: "Update-Server nicht erreichbar"
-  upToDate: "kikimo ist auf dem neuesten Stand"
+  upToDate: "replaydo ist auf dem neuesten Stand"
   cardScreenshots: "Screenshots"
   cardGlobalKeys: "Globale Tasten"
-  cardGlobalKeysHint: "Werden jeder Anwendung entzogen, solange kikimo läuft."
+  cardGlobalKeysHint: "Werden jeder Anwendung entzogen, solange replaydo läuft."
   zoomLevel: "Auf den Klick zoomen"
   zoomLevelHint: "Neue Aufzeichnungen starten hier. Automatisch hält alle Schritte gleich groß."
   zoomAuto: "Automatisch"
@@ -370,6 +395,10 @@ desktop:
 guide:
   guideMe: "Anleiten"
   untitled: Unbenannte Anleitung
+  caseMeta: Falldetails
+  caseId: Fallnummer
+  casePrecondition: Vorbedingung
+  caseExpected: Erwartetes Ergebnis
   writingTitle: Titel wird aus deinen aufgenommenen Schritten erstellt...
   notFound: "Anleitung nicht gefunden."
   stepCount: "$1 Schritt"
@@ -408,6 +437,8 @@ editor:
   openInDashboardHint: Im Dashboard öffnen, um zu bearbeiten oder zu exportieren
   guideMe: "Anleiten"
   guideMeUnavailable: Keine abspielbaren Schritte in dieser Anleitung
+  referenceRecord: "Referenzaufnahme"
+  referenceRecordHint: "Zeigt die Schritte dieser Anleitung als Referenz, während eine neue Anleitung aufgenommen wird"
   deleteThisStep: "Diesen Schritt löschen?"
   selectStep: Schritt auswählen
   selectedCount: "$1 ausgewählt"
@@ -431,6 +462,13 @@ editor:
   stepsCopied: "$1 Schritte aus „$2“ kopiert"
   newStep: Neu
   replayUnconfirmed: "Dieser Klick hat die Seite während der Aufnahme möglicherweise nicht erreicht."
+  assertion: "Prüfung"
+  assertionNone: "Keine Prüfung"
+  assertionExists: "Element vorhanden"
+  assertionTextEquals: "Text ist gleich"
+  assertionTextContains: "Text enthält"
+  assertionValueEquals: "Eingabewert ist gleich"
+  assertionValuePlaceholder: "Erwarteter Wert"
   copyScreenshot: Screenshot kopieren
   screenshotCopied: Kopiert
   copyScreenshotFailed: "Der Screenshot konnte nicht kopiert werden. Versuche es erneut."
@@ -592,6 +630,8 @@ exportPreview:
   stepUrlsHint: "Die Seitenadresse jedes Schritts anzeigen"
   firstLineLink: "Link in der ersten Zeile"
   firstLineLinkHint: "Setzt den Link des ersten Schritts in die erste Zeile über dem Titel"
+  playwrightScreenshots: "Automatische Screenshots und Markierungen"
+  playwrightScreenshotsHint: "Nimmt bei der Skriptausführung nach jedem Schritt einen Screenshot auf und zeichnet einen Kreis um das Ziel"
   imageScale: "Screenshot-Größe"
   scale_small: "Klein"
   scale_medium: "Mittel"
@@ -605,8 +645,8 @@ exportPreview:
   modeVideo: "Video"
   encodingVideo: "Videovorschau wird erstellt"
   videoFailed: "Die Videovorschau konnte nicht erstellt werden"
-  bundle: "kikimo-Datei"
-  bundleHint: "Eine .mimik-Datei, die andere importieren und bearbeiten können"
+  bundle: "replaydo-Datei"
+  bundleHint: "Eine .replaydo-Datei, die andere importieren und bearbeiten können"
   bundleStripInputs: "Eingegebenen Text entfernen"
   bundleStripInputsHint: "Entfernt ihn aus Schritttexten und Links. Screenshots zeigen weiterhin, was auf dem Bildschirm war."
   bundleUrls: "Link-Detailgrad"
@@ -638,49 +678,53 @@ exportMenu:
   docx: "DOCX"
   html: HTML
   markdown: Markdown
+  csv: "Excel / CSV"
   pdf: PDF
   gif: GIF
   video: Video
+  playwrightTs: "Playwright (TypeScript)"
+  playwrightPython: "Playwright (Python)"
+  replaydo: "replaydo-Datei"
   cancelProgress: "Abbrechen · $1 %"
-  bundle: "kikimo-Datei"
+  bundle: "replaydo-Datei"
 
 onboarding:
   getStarted: Loslegen
   blurTitle: Smart Blur
-  openkikimo: kikimo öffnen
+  openreplaydo: replaydo öffnen
   letterHello: "Noch eine Sache 👋"
   letterNote: "Ein Wort vom Team 👋"
-  letterThanks: "Das müssen wir einfach loswerden: $1 In den letzten Wochen sind die GitHub-Sterne von kikimo regelrecht explodiert, und das verdanken wir ganz allein euch. Ihr habt kikimo mit Freunden, Teams und Communitys geteilt, und wir sind überwältigt."
+  letterThanks: "Das müssen wir einfach loswerden: $1 In den letzten Wochen sind die GitHub-Sterne von replaydo regelrecht explodiert, und das verdanken wir ganz allein euch. Ihr habt replaydo mit Freunden, Teams und Communitys geteilt, und wir sind überwältigt."
   letterThankYou: "Danke."
-  letterWorld: "Das Schönste an der Arbeit an kikimo ist zu sehen, wie Menschen auf der ganzen Welt es nutzen. Wir hoffen, dass es euch weiter Zeit und Geld spart und eure Daten dort lässt, wo sie hingehören: bei euch. Ihr habt eine Idee, einen Feature-Wunsch oder Feedback? $1. Wir lesen jede einzelne Nachricht."
+  letterWorld: "Das Schönste an der Arbeit an replaydo ist zu sehen, wie Menschen auf der ganzen Welt es nutzen. Wir hoffen, dass es euch weiter Zeit und Geld spart und eure Daten dort lässt, wo sie hingehören: bei euch. Ihr habt eine Idee, einen Feature-Wunsch oder Feedback? $1. Wir lesen jede einzelne Nachricht."
   letterSayHi: "Sagt Hallo auf GitHub"
-  letterNewsTitle: "🚀 Große Neuigkeiten: kikimo Desktop ist da!"
-  letterNewsBody: "Alles, was ihr an der kikimo-Erweiterung liebt, jetzt direkt auf eurem Desktop."
-  letterNewsAction: "kikimo Desktop herunterladen"
+  letterNewsTitle: "🚀 Große Neuigkeiten: replaydo Desktop ist da!"
+  letterNewsBody: "Alles, was ihr an der replaydo-Erweiterung liebt, jetzt direkt auf eurem Desktop."
+  letterNewsAction: "replaydo Desktop herunterladen"
   letterNewsBeta: "Beta"
   letterPromiseTitle: "Zuerst ein Versprechen"
-  letterPromise: "kikimo bleibt immer kostenlos und MIT-lizenziert. Keine Haken und keine Bezahlschranken, auch nicht später. Das versprechen wir euch und der großartigen Community, die rund um kikimo wächst."
+  letterPromise: "replaydo bleibt immer kostenlos und MIT-lizenziert. Keine Haken und keine Bezahlschranken, auch nicht später. Das versprechen wir euch und der großartigen Community, die rund um replaydo wächst."
   letterAskTitle: "Und eine kleine Bitte 🙏"
-  letterAskIntro: "Ihr seid der Grund, warum kikimo wächst, also macht bitte weiter so:"
+  letterAskIntro: "Ihr seid der Grund, warum replaydo wächst, also macht bitte weiter so:"
   letterAskWrite: "Schreibt darüber in eurem Blog, Newsletter oder auf Social Media (vor allem auf Reddit, wir lieben Reddit!)"
   letterAskVideo: "Macht ein Tutorial oder einen Rundgang auf YouTube"
   letterAskFriend: "Erzählt Freunden oder Kollegen davon, denen es gefallen würde"
-  letterSponsor: "Jeder Artikel, jedes Video und jede Erwähnung hilft mehr Menschen, kikimo zu finden, und wir sehen und lieben jeden einzelnen Beitrag. Ihr wollt noch weiter gehen? Ihr könnt $1. Jede Unterstützung, ob groß oder klein, hält das Projekt lebendig."
-  letterSponsorLink: "kikimo auf GitHub sponsern"
+  letterSponsor: "Jeder Artikel, jedes Video und jede Erwähnung hilft mehr Menschen, replaydo zu finden, und wir sehen und lieben jeden einzelnen Beitrag. Ihr wollt noch weiter gehen? Ihr könnt $1. Jede Unterstützung, ob groß oder klein, hält das Projekt lebendig."
+  letterSponsorLink: "replaydo auf GitHub sponsern"
   letterSignoff: "Mit ganz viel Liebe"
   letterTeam: "Euer Westpoint-Team ❤️"
-  helloTitle: "Danke, dass du kikimo installiert hast!"
-  helloMessage: "Erledige eine Aufgabe einmal so wie immer, und kikimo macht aus jedem Klick einen Schritt mit Screenshot. Lass uns alles einrichten, das dauert nur eine Minute."
+  helloTitle: "Danke, dass du replaydo installiert hast!"
+  helloMessage: "Erledige eine Aufgabe einmal so wie immer, und replaydo macht aus jedem Klick einen Schritt mit Screenshot. Lass uns alles einrichten, das dauert nur eine Minute."
   chipDevice: "Läuft auf deinem Gerät"
   chipAccount: "Kein Konto"
   chipFree: "Kostenlos & MIT"
   loginWelcome: "Willkommen zurück"
-  loginReady: "kikimo ist bereit"
-  writeTitle: "Wie soll kikimo deine Schritte schreiben?"
+  loginReady: "replaydo ist bereit"
+  writeTitle: "Wie soll replaydo deine Schritte schreiben?"
   writeMessage: "Jeder Klick wird zu einem Schritt mit Screenshot. Wähle, wie sein Text geschrieben wird. Du kannst das jederzeit in den Einstellungen ändern."
   basicTitle: "Einfache Titel"
   basicMessage: "Klare Titel aus dem, was du angeklickt hast. Funktioniert sofort, ganz ohne Einrichtung."
-  basicBest: "Ideal, um kikimo gleich auszuprobieren"
+  basicBest: "Ideal, um replaydo gleich auszuprobieren"
   basicExample: "\"Abrechnung\" anklicken"
   aiChoiceTitle: "KI-Beschreibungen"
   aiChoiceMessage: "Ganze Sätze von deinem KI-Anbieter, mit deinem eigenen Schlüssel. Schaltet auch den Sprachkommentar frei."
@@ -690,13 +734,13 @@ onboarding:
   exampleMeta: "Schritt 2 · Abrechnung"
   recordTitle: "Wo sollen die Aufnahme-Steuerelemente erscheinen?"
   recordMessage: "Fertig, Pause und dein letzter Schritt bleiben beim Aufnehmen in Reichweite. Du kannst das jederzeit in den Einstellungen ändern."
-  panelMessage: "Ein Bereich neben der Seite mit deinen Steuerelementen und Schritten. Er öffnet sich, wenn du auf das kikimo-Symbol klickst."
+  panelMessage: "Ein Bereich neben der Seite mit deinen Steuerelementen und Schritten. Er öffnet sich, wenn du auf das replaydo-Symbol klickst."
   panelBest: "Ideal für breite Bildschirme"
-  cardMessage: "Eine kleine Karte schwebt über der Seite, sodass die Seite ihre volle Breite behält. Klicke auf das kikimo-Symbol, um sie aufzurufen."
+  cardMessage: "Eine kleine Karte schwebt über der Seite, sodass die Seite ihre volle Breite behält. Klicke auf das replaydo-Symbol, um sie aufzurufen."
   cardBest: "Ideal für Laptops"
   keyPrivacy: "Dein Schlüssel bleibt auf diesem Gerät und geht nur an den Anbieter, den du wählst."
   voiceToggleTitle: "Sprachkommentar"
-  voiceToggleHint: "Sag, was du tust, und kikimo ordnet es dem nächsten Schritt zu."
+  voiceToggleHint: "Sag, was du tust, und replaydo ordnet es dem nächsten Schritt zu."
   voiceNeedsKey: "Der Sprachkommentar nutzt OpenAI oder Groq für die Spracherkennung. Füge einen Schlüssel für einen der beiden hinzu."
   makeTitle: "Ganz nach deinem Geschmack"
   makeMessage: "Alles optional. Du kannst alles später in den Einstellungen ändern."
@@ -704,20 +748,20 @@ onboarding:
   brandHint: "Dein Logo und deine Farbe auf jeder PDF- und HTML-Anleitung, die du exportierst."
   blurHint: "Mach sensible Details in Screenshots unkenntlich, bevor etwas dein Gerät verlässt."
   readyTitle: "Du bist bereit für die Aufnahme"
-  readyStepOpen: "kikimo öffnen"
+  readyStepOpen: "replaydo öffnen"
   readyStepStart: "Auf „Aufnahme starten“ klicken"
   readyStepClick: "Deine Aufgabe durchklicken"
   readyStepGuide: "Eine Schritt-für-Schritt-Anleitung erhalten"
   pinHere: "Hier anpinnen"
-  pinCardTitle: "Pinne kikimo für schnellen Zugriff an"
-  pinCardMessage: "Klicke auf das Puzzle-Symbol neben der Adressleiste und pinne kikimo an deine Symbolleiste."
+  pinCardTitle: "Pinne replaydo für schnellen Zugriff an"
+  pinCardMessage: "Klicke auf das Puzzle-Symbol neben der Adressleiste und pinne replaydo an deine Symbolleiste."
   pinMenuTitle: "Erweiterungen"
-  trayTitle: "kikimo wohnt in deinem Infobereich"
-  trayMessage: "Starte eine Aufnahme über das kikimo-Symbol neben der Uhr oder drücke $1 in jeder App."
-  menuBarTitle: "kikimo wohnt in deiner Menüleiste"
-  menuBarMessage: "Starte eine Aufnahme über das kikimo-Symbol oben auf deinem Bildschirm oder drücke $1 in jeder App."
+  trayTitle: "replaydo wohnt in deinem Infobereich"
+  trayMessage: "Starte eine Aufnahme über das replaydo-Symbol neben der Uhr oder drücke $1 in jeder App."
+  menuBarTitle: "replaydo wohnt in deiner Menüleiste"
+  menuBarMessage: "Starte eine Aufnahme über das replaydo-Symbol oben auf deinem Bildschirm oder drücke $1 in jeder App."
   starCardTitle: "Kostenlos & MIT, für immer"
-  starCardMessage: "Kein Konto, keine Bezahlschranken. Ein Stern auf GitHub hilft anderen, kikimo zu finden."
+  starCardMessage: "Kein Konto, keine Bezahlschranken. Ein Stern auf GitHub hilft anderen, replaydo zu finden."
   demoApp: "Acme Admin"
   demoTitle: "Teammitglied einladen"
   demoField: "E-Mail"
@@ -764,7 +808,7 @@ export:
   endLabel: "ANLEITUNG ABGESCHLOSSEN"
   stepsRange: "Schritte $1–$2 von $3"
   stepOf: "Schritt $1 von $2"
-  madeWith: "Made with kikimo"
+  madeWith: "Made with replaydo"
   created: Erstellt
   source: Quelle
   step: Schritt
@@ -773,6 +817,11 @@ export:
   stepsCount: "$1 Schritte"
   createdLabel: "Erstellt am $1"
   sourceLabel: "Quelle: $1"
+  csvCaseId: "Fall-ID"
+  csvTitle: "Titel"
+  csvPrecondition: "Vorbedingung"
+  csvSteps: "Schritte"
+  csvExpected: "Erwartetes Ergebnis"
 
 annotationEditor:
   title: "Screenshot bearbeiten"
@@ -882,15 +931,15 @@ micPermission:
   deniedTitle: Der Mikrofonzugriff ist blockiert
   deniedMessage: "Klicke auf das Symbol links in der Adressleiste, setze Mikrofon auf Zulassen und versuche es erneut."
   retry: Erneut versuchen
-  privacy: "Audio geht an deinen Transkriptionsanbieter. kikimo speichert es nie."
+  privacy: "Audio geht an deinen Transkriptionsanbieter. replaydo speichert es nie."
 
 aiStatus:
   rejected: "$1 hat deinen API-Schlüssel abgelehnt."
   noCredits: "Dein $1-Konto hat kein Guthaben."
-  rateLimited: "$1 drosselt die Anfragen von kikimo."
+  rateLimited: "$1 drosselt die Anfragen von replaydo."
   modelInvalid: "$1 bietet dieses Modell für dein Konto nicht an."
   quota: "Diese Anfrage war zu groß für dieses Modell."
-  network: "kikimo konnte $1 nicht erreichen."
+  network: "replaydo konnte $1 nicht erreichen."
   unknown: "$1 hat die Anfrage abgelehnt."
   actionCheckKey: "Prüfe deinen Schlüssel in den Einstellungen."
   actionAddCredits: "Lade Guthaben auf und prüfe den Schlüssel dann erneut."
@@ -909,7 +958,7 @@ import:
   title: "Anleitung importieren"
   dialogDescription: "Prüfe eine Anleitungsdatei, bevor du sie zur Bibliothek hinzufügst"
   button: "Importieren"
-  dropHere: ".mimik- oder .zip-Dateien zum Importieren ablegen"
+  dropHere: ".replaydo-, .mimik- oder .zip-Dateien zum Importieren ablegen"
   reading: "Datei wird gelesen"
   confirm: "Zur Bibliothek hinzufügen"
   confirmMany: Füge $1 Anleitungen zur Bibliothek hinzu
@@ -921,8 +970,8 @@ import:
   noteUrls: "Links wurden auf die Seitenadresse gekürzt."
   noteUrlsOrigin: "Links wurden auf die Website-Adresse gekürzt."
   errorUnreadable: "Diese Datei konnte nicht geöffnet werden. Sie ist möglicherweise beschädigt oder unvollständig."
-  errorNotABundle: "Das ist keine kikimo-Datei. Wähle eine aus kikimo exportierte Datei."
-  errorVersion: "Diese Datei stammt aus einer neueren kikimo-Version. Aktualisiere kikimo und versuche es erneut."
+  errorNotABundle: "Das ist keine replaydo-Datei. Wähle eine aus replaydo exportierte Datei."
+  errorVersion: "Diese Datei stammt aus einer neueren replaydo-Version. Aktualisiere replaydo und versuche es erneut."
   errorEmpty: "Diese Datei enthält keine Schritte."
   errorFailed: "Die Anleitung konnte nicht in deiner Bibliothek gespeichert werden. Versuche den Import erneut."
   noteAllReplayable: "Alle $1 Schritte lassen sich hier abspielen."
@@ -1004,3 +1053,39 @@ replay:
   paramsRestore: "Zurücksetzen"
   paramsStart: "Wiedergabe starten"
   reasonNoValueProvided: "Für diesen Schritt wurde kein Wert angegeben"
+  reasonAssertionFailed: "Die Prüfung des Schritts ist fehlgeschlagen"
+  presetSelect: "Wiedergabe-Voreinstellung"
+  presetNone: "Keine Voreinstellung"
+  presetSave: "Voreinstellung speichern"
+  presetDelete: "Voreinstellung löschen"
+  presetNamePlaceholder: "Name der Voreinstellung"
+  presetSaveConfirm: "Speichern"
+
+storage:
+  title: "Speicher"
+  hint: "Was replaydo auf diesem Gerät speichert und wie du Platz freigibst."
+  total: "Belegt"
+  guides: "Anleitungen"
+  steps: "Schritte"
+  screenshots: "Screenshots"
+  snapshots: "Versions-Snapshots"
+  transcripts: "Sprachtranskripte"
+  voiceClips: "Sprachclips"
+  other: "Sonstige Daten"
+  clearTrash: "Papierkorb leeren"
+  clearSnapshots: "Snapshots löschen"
+  clearTranscripts: "Transkripte löschen"
+  clearVoiceClips: "Sprachclips löschen"
+  confirmClearTrash: "Alle Anleitungen im Papierkorb löschen?"
+  confirmClearSnapshots: "Alle Versions-Snapshots löschen? Die Anleitungen bleiben unverändert."
+  confirmClearTranscripts: "Alle Sprachtranskripte löschen?"
+  confirmClearVoiceClips: "Alle gespeicherten Sprachclips löschen?"
+  backup: "Vollständiges Backup exportieren"
+  restore: "Backup wiederherstellen"
+  backupHint: "Ein komprimiertes Archiv aller Anleitungen (inklusive Papierkorb), Screenshots und Versions-Snapshots. Sprachtranskripte sind nicht enthalten."
+  backupFileName: "replaydo Backup"
+  exportDone: "Backup heruntergeladen"
+  exportFailed: "Backup konnte nicht erstellt werden"
+  restoreDone: "$1 Anleitungen wiederhergestellt"
+  restoreFailed: "Diese Backup-Datei konnte nicht wiederhergestellt werden"
+  cleared: "Gelöscht"

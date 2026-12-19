@@ -35,6 +35,10 @@ export interface LibrarySlice {
   setPageSize: (pageSize: PageSize) => void;
   query: string;
   setQuery: (query: string) => void;
+  primaryTagFilter: string | null;
+  setPrimaryTagFilter: (tag: string | null) => void;
+  secondaryTagFilter: string | null;
+  setSecondaryTagFilter: (tag: string | null) => void;
   importFiles: File[];
   setImportFiles: (files: File[]) => void;
   selecting: boolean;
@@ -79,6 +83,10 @@ export const createLibrarySlice: StateCreator<LibrarySlice, [], [], LibrarySlice
   },
   query: '',
   setQuery: (query) => set({ query }),
+  primaryTagFilter: null,
+  setPrimaryTagFilter: (primaryTagFilter) => set({ primaryTagFilter }),
+  secondaryTagFilter: null,
+  setSecondaryTagFilter: (secondaryTagFilter) => set({ secondaryTagFilter }),
   importFiles: [],
   setImportFiles: (importFiles) => set({ importFiles }),
   selecting: false,

@@ -14,7 +14,13 @@ export type PauseReason = 'blur' | 'manual' | 'area';
 type CaptureEvent =
   | { type: 'ARM' }
   | { type: 'DISARM' }
-  | { type: 'START_RECORDING'; url?: string; insertTargetGuideId?: string; insertAtIndex?: number }
+  | {
+      type: 'START_RECORDING';
+      url?: string;
+      insertTargetGuideId?: string;
+      insertAtIndex?: number;
+      referenceGuideId?: string;
+    }
   | { type: 'STOP_RECORDING' }
   | { type: 'PAUSE_CAPTURE'; reason: PauseReason; narrationWasLive?: boolean }
   | { type: 'RESUME_CAPTURE' }
@@ -28,6 +34,7 @@ interface CaptureContext {
   currentUrl: string;
   insertTargetGuideId: string | null;
   insertAtIndex: number | null;
+  referenceGuideId: string | null;
   pauseReason: PauseReason | null;
   narrationWasLive: boolean;
 }
@@ -38,6 +45,7 @@ const IDLE_CONTEXT: CaptureContext = {
   currentUrl: '',
   insertTargetGuideId: null,
   insertAtIndex: null,
+  referenceGuideId: null,
   pauseReason: null,
   narrationWasLive: false,
 };
@@ -56,6 +64,7 @@ export const captureMachine = setup({
             currentUrl: event.url ?? '',
             insertTargetGuideId: event.insertTargetGuideId ?? null,
             insertAtIndex: event.insertAtIndex ?? null,
+            referenceGuideId: event.referenceGuideId ?? null,
             pauseReason: null,
             narrationWasLive: false,
           }

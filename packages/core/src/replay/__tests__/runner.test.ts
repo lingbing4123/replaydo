@@ -205,6 +205,51 @@ describe('ReplayRunner key, navigation and scroll', () => {
   });
 });
 
+describe('ReplayRunner assertions', () => {
+  it('passes when the element matches the assertion', async () => {
+    const button = painted(document.createElement('button'));
+    button.setAttribute('data-testid', 'save');
+    button.textContent = 'Saved';
+
+    expect(
+      await new ReplayRunner().run('click', [save], null, undefined, { kind: 'text-contains', value: 'Sav' }),
+    ).toBe('done');
+  });
+
+  it('fails with assertion-failed when the element does not match', async () => {
+    const button = painted(document.createElement('button'));
+    button.setAttribute('data-testid', 'save');
+    button.textContent = 'Save';
+
+    expect(
+      (await failure(new ReplayRunner().run('click', [save], null, undefined, { kind: 'text-equals', value: 'Done' })))
+        .reason,
+    ).toBe('assertion-failed');
+  });
+
+  it('checks the value typed into a field', async () => {
+    const field = painted(document.createElement('input'));
+    field.setAttribute('name', 'email');
+
+    expect(
+      await new ReplayRunner().run('fill', [email], null, 'ada@example.com', {
+        kind: 'value-equals',
+        value: 'ada@example.com',
+      }),
+    ).toBe('done');
+    expect(
+      (
+        await failure(
+          new ReplayRunner().run('fill', [email], null, 'ada@example.com', {
+            kind: 'value-equals',
+            value: 'other@example.com',
+          }),
+        )
+      ).reason,
+    ).toBe('assertion-failed');
+  });
+});
+
 describe('ReplayRunner pacing and cancellation', () => {
   it('waits for the step delay before it acts', async () => {
     vi.useFakeTimers();

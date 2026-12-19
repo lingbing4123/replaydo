@@ -1,7 +1,7 @@
 import { i18n } from '@mimik/core/env';
 import { MousePointer2 } from 'lucide-react';
 import type { Ref } from 'react';
-import { CameraMascot } from '../../common/components/CameraMascot';
+import { BrandMark } from '../../common/components/BrandMark';
 
 interface CardPrinterProps {
   printerRef: Ref<HTMLDivElement>;
@@ -64,7 +64,10 @@ export function CardPrinter({
           </span>
         </span>
         <span className="absolute inset-0 flex">
-          <CameraMascot size={84} flash={fired ? 'shutter' : 'off'} />
+          <BrandMark size={84} />
+          {fired && (
+            <span className="pointer-events-none absolute inset-0 rounded-[20%] bg-white animate-[shutter_0.4s_ease-out]" />
+          )}
         </span>
         <span className="absolute top-[70px] left-1/2 -ml-8 h-[5px] w-16 rounded-[3px] bg-[#0f0d2e]" />
       </div>

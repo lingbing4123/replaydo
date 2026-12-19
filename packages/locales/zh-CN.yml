@@ -2,8 +2,8 @@ meta:
   locale: zh-CN
 
 app:
-  name: kikimo
-  store_title: "kikimo：分步指南与教程"
+  name: replaydo
+  store_title: "replaydo：分步指南与教程"
   description: "将任何浏览器工作流录制成分步指南。可编辑、添加语音讲解，并导出为视频、PDF 或 DOCX。本地优先，开源透明。"
 
 common:
@@ -42,6 +42,11 @@ library:
   trashEmptyTitle: 回收站为空
   trashEmptySub: 干干净净！
   noMatchingGuides: 没有匹配的指南
+  untagged: 未分类
+  primaryTag: 一级标签
+  secondaryTag: 二级标签
+  allPrimaryTags: 全部一级标签
+  allSecondaryTags: 全部二级标签
   moveToTrash: 移至回收站
   deletePermanently: 永久删除
   openInFullView: 在完整视图中打开
@@ -60,10 +65,10 @@ library:
   sortLabel: "排序"
   select: 选择
   selectAll: 全选
-  exportSelected: 导出所选
+  exportSelected: 导出用于分享
   exportFailed: 无法导出所选指南
   perPage: 每页：$1
-  bundleArchiveName: kikimo 指南
+  bundleArchiveName: replaydo 指南
   emptyTrash: "清空回收站"
   emptyTrashHeading: "清空回收站？"
   emptyTrashMessage: "回收站里的 $1 个指南将被永久删除，无法恢复。"
@@ -92,6 +97,9 @@ guidemeCompletion:
   title: "全部完成！"
   stepsCompleted: "已完成 $1 个步骤。"
   stepsCompletedPlural: "已完成全部 $1 个步骤。"
+  reportAllSucceeded: "全部步骤自动回放成功"
+  reportSummary: "成功 $1 步 · 失败 $2 步"
+  reportScreenshot: "失败截图"
   allDone: 完成
   runAgain: 再运行一次
 
@@ -104,14 +112,30 @@ recording:
   recordingPlural: "正在录制 · $1 个步骤"
   readyTitle: "已准备好捕获"
   readySub: 点击页面开始
+  referenceTitle: "参考步骤"
+  cannotStart: "无法开始录制"
   finishRecording: 完成录制
   finish: 完成
   smartBlur: 智能模糊
   discard: 丢弃
   deleteStep: 删除步骤
+  editStep: "编辑步骤"
+  undoLastStep: "撤销上一步"
   justNow: 刚刚
   secondsAgo: "$1 秒前"
   minutesAgo: "$1 分钟前"
+  inputValue: "输入值"
+  inputValuePlaceholder: "这一步输入的内容"
+  moveUp: "上移"
+  moveDown: "下移"
+  mergeWithNext: "与下一步合并"
+  splitStep: "拆分步骤"
+  referenceProgress: "已完成 $1 / $2"
+  referenceImages: "参考图片"
+  referenceNoImages: "无图片"
+  referenceWithImages: "有图片"
+  showImage: "显示图片"
+  hideImage: "隐藏图片"
 
 settings:
   cardKeyboard: "输入与按键"
@@ -131,11 +155,11 @@ settings:
   fullWindowCapture: "全窗口模式"
   fullWindowCaptureHint: "每步截取整个浏览器窗口，而不是裁剪到点击的元素。"
   microphoneAccess: "麦克风权限"
-  microphoneAccessAsk: "浏览器会先询问一次，kikimo 才能听到你的声音。"
+  microphoneAccessAsk: "浏览器会先询问一次，replaydo 才能听到你的声音。"
   microphoneAccessAllow: "允许"
   title: 设置
   aiDescriptions: "步骤描述"
-  aiDescriptionsHint: "kikimo 使用你的 AI 服务商撰写每个步骤的文字并为指南命名。"
+  aiDescriptionsHint: "replaydo 使用你的 AI 服务商撰写每个步骤的文字并为指南命名。"
   aiUseFor: "AI 用于"
   aiForSteps: "步骤描述"
   aiForStepsHint: "每张截图下方的文字。"
@@ -154,10 +178,10 @@ settings:
   clearKey: 清除密钥
   aiLanguage: 描述语言
   aiAdvanced: "高级"
-  aiAdvancedHint: "查看和修改 kikimo 发送的提示词。"
+  aiAdvancedHint: "查看和修改 replaydo 发送的提示词。"
   aiPromptsTitle: "AI 提示词"
-  aiPromptsHint: "修改 kikimo 要求你的 AI 提供商做的事，或在下方添加你自己的规则。"
-  aiPromptLabel: "kikimo 的提示词"
+  aiPromptsHint: "修改 replaydo 要求你的 AI 提供商做的事，或在下方添加你自己的规则。"
+  aiPromptLabel: "replaydo 的提示词"
   aiPromptDefault: "默认"
   aiPromptEdited: "已编辑"
   aiPromptReset: "重置提示词"
@@ -188,17 +212,17 @@ settings:
   addKey: "添加密钥"
   noKey: "无密钥"
   voiceover: "视频配音"
-  voiceoverHint: "kikimo 会在导出的视频中朗读每个步骤的文本。"
+  voiceoverHint: "replaydo 会在导出的视频中朗读每个步骤的文本。"
   voiceoverServerNeedsOpenai: "配音需要兼容 OpenAI 的服务器。"
   voiceSample: "试听声音"
   voiceSampleStop: "停止"
   voiceSampleLoading: "正在生成试听…"
   voiceSampleText: "这就是你的指南配音听起来的效果。"
   voiceSampleFailed: "试听失败：$1"
-  voiceSampleUnreadable: "返回的内容不是 kikimo 能播放的音频。"
+  voiceSampleUnreadable: "返回的内容不是 replaydo 能播放的音频。"
   voiceSampleCheckVoice: "服务器没有说明原因。请确认该模型提供此名称的声音。"
   voice: "语音"
-  voiceNarrationHint: "边录边讲，kikimo 会根据你说的内容写出每个步骤。"
+  voiceNarrationHint: "边录边讲，replaydo 会根据你说的内容写出每个步骤。"
   voiceNarration: 语音讲解
   aiNoKey: "没有 API 密钥时，步骤使用基于规则的简单描述。"
   microphone: 麦克风
@@ -231,7 +255,7 @@ settings:
   footerLinePlaceholder: "例如：机密 · 仅供内部使用"
   footerPresetConfidential: "机密 · 仅供内部使用"
   footerPresetNoDistribute: "请勿分发"
-  attribution: '显示“Made with kikimo”'
+  attribution: '显示“Made with replaydo”'
   saveSettings: 保存设置
   saved: 已保存
   validatingKey: "正在检查密钥…"
@@ -256,6 +280,7 @@ settings:
   languageBeta: "测试版"
   aboutSection: "关于"
   appearance: "外观"
+  storageSection: "存储"
   appearanceHint: "浅色、深色或跟随系统。"
   recordingControls: "录制控件"
   recordingControlsHint: "录制时“完成”、“暂停”和最新步骤显示的位置。使用卡片时，页面保持完整宽度。"
@@ -264,8 +289,8 @@ settings:
   themeSystem: "跟随系统"
   themeLight: "浅色"
   themeDark: "深色"
-  starCtaTitle: "喜欢 kikimo 吗？"
-  starCtaMessage: "在 GitHub 上加星能帮助更多人发现 kikimo。"
+  starCtaTitle: "喜欢 replaydo 吗？"
+  starCtaMessage: "在 GitHub 上加星能帮助更多人发现 replaydo。"
   starOnGithub: 在 GitHub 上加星
 
 blurPresets:
@@ -287,8 +312,8 @@ desktop:
   tipLabel: "提示："
   hintStartStop: "按 $1 开始或停止。"
   hintCapture: "按 $1 无需点击即可捕获。"
-  micAccessAsk: "macOS 会先询问一次，kikimo 才能听到你的声音。"
-  micAccessRefused: "已拒绝。请在“隐私与安全性”中打开 kikimo。"
+  micAccessAsk: "macOS 会先询问一次，replaydo 才能听到你的声音。"
+  micAccessRefused: "已拒绝。请在“隐私与安全性”中打开 replaydo。"
   armed: "就绪"
   screenshotDelay: "截图延迟"
   keepClicksBeyondArea: "捕获区域外的点击"
@@ -302,30 +327,30 @@ desktop:
   modeArea: 区域
   drawArea: "拖动以绘制捕获区域"
   startSheetTitle: 开始捕获
-  permissionsTitle: "允许 kikimo 录制"
-  permissionsIntro: "kikimo 需要两项权限才能开始录制。"
+  permissionsTitle: "允许 replaydo 录制"
+  permissionsIntro: "replaydo 需要两项权限才能开始录制。"
   permissionAccessibility: "辅助功能"
-  permissionAccessibilityHint: "让 kikimo 能看到你点击和输入的内容。"
+  permissionAccessibilityHint: "让 replaydo 能看到你点击和输入的内容。"
   permissionScreen: "屏幕录制"
-  permissionScreenHint: "让 kikimo 能为每一步截取屏幕。"
-  permissionScreenRestart: "重启 kikimo 以完成开启。"
-  permissionRestart: "重启 kikimo"
+  permissionScreenHint: "让 replaydo 能为每一步截取屏幕。"
+  permissionScreenRestart: "重启 replaydo 以完成开启。"
+  permissionRestart: "重启 replaydo"
   moreStepsAfter: "新步骤会插入到第 $1 步之后。"
   moreStepsFirst: "新步骤会插入到第 1 步之前。"
   startButton: 开始
   shortcutsSection: "快捷键"
   generalSection: "通用"
   appLanguage: "应用语言"
-  appLanguageHint: "kikimo 界面的语言。步骤描述有单独的语言设置。"
+  appLanguageHint: "replaydo 界面的语言。步骤描述有单独的语言设置。"
   languageSystem: "跟随系统"
   cardLanguage: "语言"
   cardStartup: "启动"
   cardUpdates: "更新"
   startAtLogin: "登录时启动"
-  startAtLoginHint: "kikimo 在托盘中打开，不显示窗口。"
-  startAtLoginHintMac: "登录时打开 kikimo。"
+  startAtLoginHint: "replaydo 在托盘中打开，不显示窗口。"
+  startAtLoginHintMac: "登录时打开 replaydo。"
   version: "版本 $1"
-  versionHint: "kikimo 运行期间会检查更新。"
+  versionHint: "replaydo 运行期间会检查更新。"
   checkUpdates: "检查更新"
   lastChecked: "上次检查：$1"
   checking: "正在检查…"
@@ -338,19 +363,19 @@ desktop:
   restart: "重启"
   trayChecking: "正在检查更新…"
   trayDownloading: "正在下载更新 $1%"
-  trayQuit: "退出 kikimo"
-  trayRecording: "kikimo 正在录制。点击即可完成。"
-  cannotRecord: "kikimo 无法录制"
-  needsX11: "录制其他应用需要 X11 会话。请注销，在登录界面选择 Xorg 或 X11 会话，然后重新打开 kikimo。如需在浏览器中录制，请使用 kikimo 扩展。"
+  trayQuit: "退出 replaydo"
+  trayRecording: "replaydo 正在录制。点击即可完成。"
+  cannotRecord: "replaydo 无法录制"
+  needsX11: "录制其他应用需要 X11 会话。请注销，在登录界面选择 Xorg 或 X11 会话，然后重新打开 replaydo。如需在浏览器中录制，请使用 replaydo 扩展。"
   getExtension: "获取扩展"
   updateReady: "更新已就绪"
-  updateReadyMessage: "重启 kikimo 以安装版本 $1。"
+  updateReadyMessage: "重启 replaydo 以安装版本 $1。"
   later: "稍后"
   updateFailed: "无法连接更新服务器"
   upToDate: "已是最新版本"
   cardScreenshots: "屏幕截图"
   cardGlobalKeys: "全局快捷键"
-  cardGlobalKeysHint: "kikimo 运行期间会从所有应用程序中接管这些按键。"
+  cardGlobalKeysHint: "replaydo 运行期间会从所有应用程序中接管这些按键。"
   zoomLevel: "向点击处缩放"
   zoomLevelHint: "新录制从这里开始。自动会让每一步保持相同大小。"
   zoomAuto: "自动"
@@ -370,6 +395,10 @@ desktop:
 guide:
   guideMe: "引导我"
   untitled: 未命名指南
+  caseMeta: 案例信息
+  caseId: 用例编号
+  casePrecondition: 前置条件
+  caseExpected: 预期结果
   writingTitle: 正在根据捕获的步骤生成标题...
   writingDescription: "正在生成描述…"
   notFound: "未找到指南。"
@@ -408,6 +437,8 @@ editor:
   openInDashboardHint: 在仪表盘中打开以编辑或导出
   guideMe: "引导我"
   guideMeUnavailable: "此指南中没有可回放的步骤"
+  referenceRecord: "参考录制"
+  referenceRecordHint: "录制新指南时显示此指南的步骤作为参考"
   deleteThisStep: "删除此步骤？"
   selectStep: 选择步骤
   selectedCount: "已选择 $1 项"
@@ -431,6 +462,13 @@ editor:
   stepsCopied: "已从“$2”复制 $1 个步骤"
   newStep: 新
   replayUnconfirmed: "录制时这次点击可能没有传到页面。"
+  assertion: "校验"
+  assertionNone: "不校验"
+  assertionExists: "元素存在"
+  assertionTextEquals: "文本等于"
+  assertionTextContains: "文本包含"
+  assertionValueEquals: "输入值等于"
+  assertionValuePlaceholder: "期望值"
   copyScreenshot: 复制截图
   screenshotCopied: 已复制
   copyScreenshotFailed: "无法复制截图，请重试。"
@@ -662,6 +700,8 @@ exportPreview:
   stepUrlsHint: "显示每个步骤发生的页面地址"
   firstLineLink: "首行链接"
   firstLineLinkHint: "在标题之前的第一行填入第一个步骤的链接"
+  playwrightScreenshots: "自动截图和标记"
+  playwrightScreenshotsHint: "脚本运行时为每个步骤截图，并用圆圈标出目标元素"
   imageScale: "截图大小"
   scale_small: "小"
   scale_medium: "中"
@@ -675,8 +715,8 @@ exportPreview:
   modeVideo: "视频"
   encodingVideo: "正在编码视频预览"
   videoFailed: "无法创建视频预览"
-  bundle: "kikimo 文件"
-  bundleHint: "可供他人导入和编辑的 .mimik 文件"
+  bundle: "replaydo 文件"
+  bundleHint: "可供他人导入和编辑的 .replaydo 文件"
   bundleStripInputs: "移除输入的文字"
   bundleStripInputsHint: "从步骤文字和链接中移除。截图仍会显示当时屏幕上的内容。"
   bundleUrls: "链接详细程度"
@@ -708,49 +748,53 @@ exportMenu:
   docx: DOCX
   html: HTML
   markdown: Markdown
+  csv: "Excel / CSV"
   pdf: PDF
   gif: GIF
   video: 视频
+  playwrightTs: "Playwright 脚本 (TypeScript)"
+  playwrightPython: "Playwright 脚本 (Python)"
+  replaydo: "replaydo 文件"
   cancelProgress: "取消 · $1%"
-  bundle: "kikimo 文件"
+  bundle: "replaydo 文件"
 
 onboarding:
   getStarted: 开始使用
   blurTitle: 智能模糊
-  openkikimo: 打开 kikimo
+  openreplaydo: 打开 replaydo
   letterHello: "还有一件事 👋"
   letterNote: "来自团队的一封信 👋"
-  letterThanks: "有句话我们一定要说：$1过去几周，kikimo 在 GitHub 上的星标数一路暴涨，这全靠你们。你们把它分享给朋友、同事和各个社区，我们真的又惊又喜。"
+  letterThanks: "有句话我们一定要说：$1过去几周，replaydo 在 GitHub 上的星标数一路暴涨，这全靠你们。你们把它分享给朋友、同事和各个社区，我们真的又惊又喜。"
   letterThankYou: "谢谢你们！"
-  letterWorld: "打造 kikimo 最开心的事，就是看到世界各地的人都在用它。希望它继续帮你们省时省钱，也让你们的数据留在该在的地方：你们自己手里。有想法、功能需求或反馈？$1，每一条我们都会认真看。"
+  letterWorld: "打造 replaydo 最开心的事，就是看到世界各地的人都在用它。希望它继续帮你们省时省钱，也让你们的数据留在该在的地方：你们自己手里。有想法、功能需求或反馈？$1，每一条我们都会认真看。"
   letterSayHi: "来 GitHub 打个招呼"
-  letterNewsTitle: "🚀 好消息：kikimo Desktop 来了！"
-  letterNewsBody: "你们喜爱的 kikimo 扩展，现在直接来到桌面。"
-  letterNewsAction: "下载 kikimo Desktop"
+  letterNewsTitle: "🚀 好消息：replaydo Desktop 来了！"
+  letterNewsBody: "你们喜爱的 replaydo 扩展，现在直接来到桌面。"
+  letterNewsAction: "下载 replaydo Desktop"
   letterNewsBeta: "测试版"
   letterPromiseTitle: "首先，一个承诺"
-  letterPromise: "kikimo 将永远免费，并采用 MIT 许可。以后也不会有任何套路或付费墙。这是我们对你们，以及围绕它成长起来的出色社区的承诺。"
+  letterPromise: "replaydo 将永远免费，并采用 MIT 许可。以后也不会有任何套路或付费墙。这是我们对你们，以及围绕它成长起来的出色社区的承诺。"
   letterAskTitle: "还有一个小请求 🙏"
-  letterAskIntro: "kikimo 的成长离不开你们，请继续支持我们："
+  letterAskIntro: "replaydo 的成长离不开你们，请继续支持我们："
   letterAskWrite: "在你的博客、邮件通讯或社交媒体上聊聊它（特别是 Reddit，我们超爱 Reddit！）"
   letterAskVideo: "在 YouTube 上做一期教程或演示"
   letterAskFriend: "推荐给会喜欢它的朋友或同事"
-  letterSponsor: "每一篇文章、每一个视频、每一次推荐，都能帮更多人发现 kikimo，我们都看在眼里，也都非常珍惜。还想多出一份力？你可以$1。无论支持大小，都能让这个项目持续成长。"
-  letterSponsorLink: "在 GitHub 上赞助 kikimo"
+  letterSponsor: "每一篇文章、每一个视频、每一次推荐，都能帮更多人发现 replaydo，我们都看在眼里，也都非常珍惜。还想多出一份力？你可以$1。无论支持大小，都能让这个项目持续成长。"
+  letterSponsorLink: "在 GitHub 上赞助 replaydo"
   letterSignoff: "满怀爱意，"
   letterTeam: "Westpoint 团队 ❤️"
-  helloTitle: "感谢安装 kikimo！"
-  helloMessage: "像平常一样完成一次任务，kikimo 会把每次点击变成带截图的步骤。我们来设置一下，只需一分钟。"
+  helloTitle: "感谢安装 replaydo！"
+  helloMessage: "像平常一样完成一次任务，replaydo 会把每次点击变成带截图的步骤。我们来设置一下，只需一分钟。"
   chipDevice: "在你的设备上运行"
   chipAccount: "无需账号"
   chipFree: "免费且 MIT 开源"
   loginWelcome: "欢迎回来"
-  loginReady: "kikimo 已就绪"
-  writeTitle: "kikimo 该如何撰写你的步骤？"
+  loginReady: "replaydo 已就绪"
+  writeTitle: "replaydo 该如何撰写你的步骤？"
   writeMessage: "每次点击都会成为一个带截图的步骤。选择步骤文字的写法。你可以随时在设置中更改。"
   basicTitle: "基础标题"
   basicMessage: "根据你点击的内容生成清晰的标题。立即可用，无需设置。"
-  basicBest: "最适合马上试用 kikimo"
+  basicBest: "最适合马上试用 replaydo"
   basicExample: "点击“账单”"
   aiChoiceTitle: "AI 描述"
   aiChoiceMessage: "由你的 AI 提供商写出完整句子，使用你自己的密钥。还能解锁语音讲解。"
@@ -760,13 +804,13 @@ onboarding:
   exampleMeta: "第 2 步 · 账单"
   recordTitle: "录制控件放在哪里？"
   recordMessage: "录制时，完成、暂停和最新步骤始终触手可及。你可以随时在设置中更改。"
-  panelMessage: "页面旁边的面板，显示控件和步骤。点击 kikimo 图标即可打开。"
+  panelMessage: "页面旁边的面板，显示控件和步骤。点击 replaydo 图标即可打开。"
   panelBest: "适合宽屏"
-  cardMessage: "一张小卡片浮在页面上，页面保持完整宽度。点击 kikimo 图标即可调出。"
+  cardMessage: "一张小卡片浮在页面上，页面保持完整宽度。点击 replaydo 图标即可调出。"
   cardBest: "适合笔记本电脑"
   keyPrivacy: "你的密钥保存在本设备上，只会发送给你选择的提供商。"
   voiceToggleTitle: "语音讲解"
-  voiceToggleHint: "说出你正在做什么，kikimo 会把它关联到下一个步骤。"
+  voiceToggleHint: "说出你正在做什么，replaydo 会把它关联到下一个步骤。"
   voiceNeedsKey: "语音讲解使用 OpenAI 或 Groq 进行语音转文字。请为其中之一添加密钥。"
   makeTitle: "打造你的专属风格"
   makeMessage: "全部可选。之后都可以在设置中更改。"
@@ -774,20 +818,20 @@ onboarding:
   brandHint: "你导出的每份 PDF 和 HTML 指南上都会显示你的 Logo 和颜色。"
   blurHint: "在任何内容离开你的设备之前，模糊截图中的敏感信息。"
   readyTitle: "一切就绪，可以开始捕获了"
-  readyStepOpen: "打开 kikimo"
+  readyStepOpen: "打开 replaydo"
   readyStepStart: "点击“开始捕获”"
   readyStepClick: "照常点击完成你的任务"
   readyStepGuide: "获得一份分步指南"
   pinHere: "固定在这里"
-  pinCardTitle: "固定 kikimo，方便随时使用"
-  pinCardMessage: "点击地址栏旁边的拼图图标，将 kikimo 固定到工具栏。"
+  pinCardTitle: "固定 replaydo，方便随时使用"
+  pinCardMessage: "点击地址栏旁边的拼图图标，将 replaydo 固定到工具栏。"
   pinMenuTitle: "扩展程序"
-  trayTitle: "kikimo 常驻在托盘中"
-  trayMessage: "点击时钟旁边的 kikimo 图标开始捕获，或在任意应用中按 $1。"
-  menuBarTitle: "kikimo 常驻在菜单栏中"
-  menuBarMessage: "点击屏幕顶部的 kikimo 图标开始捕获，或在任意应用中按 $1。"
+  trayTitle: "replaydo 常驻在托盘中"
+  trayMessage: "点击时钟旁边的 replaydo 图标开始捕获，或在任意应用中按 $1。"
+  menuBarTitle: "replaydo 常驻在菜单栏中"
+  menuBarMessage: "点击屏幕顶部的 replaydo 图标开始捕获，或在任意应用中按 $1。"
   starCardTitle: "永久免费，MIT 许可"
-  starCardMessage: "无需账号，没有付费墙。在 GitHub 上加星能帮助更多人发现 kikimo。"
+  starCardMessage: "无需账号，没有付费墙。在 GitHub 上加星能帮助更多人发现 replaydo。"
   demoApp: "Acme Admin"
   demoTitle: "邀请队友"
   demoField: "邮箱"
@@ -834,7 +878,7 @@ export:
   endLabel: "指南完成"
   stepsRange: "第 $1–$2 步，共 $3 步"
   stepOf: "第 $1 步，共 $2 步"
-  madeWith: "使用 kikimo 制作"
+  madeWith: "使用 replaydo 制作"
   created: 创建时间
   source: 来源
   step: 步骤
@@ -843,6 +887,11 @@ export:
   stepsCount: "$1 个步骤"
   createdLabel: "创建于 $1"
   sourceLabel: "来源：$1"
+  csvCaseId: "用例编号"
+  csvTitle: "用例名称"
+  csvPrecondition: "前置条件"
+  csvSteps: "操作步骤"
+  csvExpected: "预期结果"
 
 voice:
   turnOn: 开启语音讲解
@@ -882,15 +931,15 @@ micPermission:
   deniedTitle: 麦克风访问被阻止
   deniedMessage: "点击地址栏左侧的图标，将“麦克风”设为“允许”，然后重试。"
   retry: 重试
-  privacy: "音频会发送到你的转写提供商。kikimo 从不存储音频。"
+  privacy: "音频会发送到你的转写提供商。replaydo 从不存储音频。"
 
 aiStatus:
   rejected: "$1 拒绝了你的 API 密钥。"
   noCredits: "你的 $1 账户没有额度。"
-  rateLimited: "$1 正在限制 kikimo 的请求频率。"
+  rateLimited: "$1 正在限制 replaydo 的请求频率。"
   modelInvalid: "$1 未向你的账户提供该模型。"
   quota: "该请求内容超出了模型上限。"
-  network: "kikimo 无法连接到 $1。"
+  network: "replaydo 无法连接到 $1。"
   unknown: "$1 拒绝了该请求。"
   actionCheckKey: "请在设置中检查密钥。"
   actionAddCredits: "充值后再次检查密钥。"
@@ -909,7 +958,7 @@ import:
   title: "导入指南"
   dialogDescription: "将指南文件添加到资料库前，请先查看"
   button: "导入"
-  dropHere: "拖入 .mimik 或 .zip 文件即可导入"
+  dropHere: "拖入 .replaydo、.mimik 或 .zip 文件即可导入"
   reading: "正在读取文件"
   confirm: "添加到资料库"
   confirmMany: 将 $1 份指南添加到资料库
@@ -921,8 +970,8 @@ import:
   noteUrls: "链接已缩短为页面地址。"
   noteUrlsOrigin: "链接已缩短为站点地址。"
   errorUnreadable: "无法打开这个文件，它可能已损坏或不完整。"
-  errorNotABundle: "这不是 kikimo 文件。请选择从 kikimo 导出的文件。"
-  errorVersion: "这个文件来自更新版本的 kikimo。请更新 kikimo 后重试。"
+  errorNotABundle: "这不是 replaydo 文件。请选择从 replaydo 导出的文件。"
+  errorVersion: "这个文件来自更新版本的 replaydo。请更新 replaydo 后重试。"
   errorEmpty: "这个文件里没有任何步骤。"
   errorFailed: "无法将此指南保存到资料库。请重新导入。"
   noteAllReplayable: "全部 $1 步都可以在这里回放。"
@@ -1004,3 +1053,39 @@ replay:
   paramsRestore: "恢复原值"
   paramsStart: "开始回放"
   reasonNoValueProvided: "这一步没有提供要输入的内容"
+  reasonAssertionFailed: "步骤校验未通过"
+  presetSelect: "回放参数方案"
+  presetNone: "不使用方案"
+  presetSave: "保存方案"
+  presetDelete: "删除方案"
+  presetNamePlaceholder: "方案名称"
+  presetSaveConfirm: "保存"
+
+storage:
+  title: "存储空间"
+  hint: "replaydo 在本机保存的数据及清理方式。"
+  total: "已用空间"
+  guides: "指南"
+  steps: "步骤"
+  screenshots: "截图"
+  snapshots: "版本快照"
+  transcripts: "语音转写"
+  voiceClips: "语音片段"
+  other: "其他数据"
+  clearTrash: "清空回收站"
+  clearSnapshots: "删除版本快照"
+  clearTranscripts: "删除语音转写"
+  clearVoiceClips: "删除语音片段"
+  confirmClearTrash: "删除回收站中的所有指南？"
+  confirmClearSnapshots: "删除所有版本快照？指南本身不受影响。"
+  confirmClearTranscripts: "删除所有语音转写记录？"
+  confirmClearVoiceClips: "删除所有已保存的语音片段？"
+  backup: "导出完整备份"
+  restore: "恢复备份"
+  backupHint: "包含所有指南（含回收站）、截图和版本快照的压缩包，不包含语音转写。"
+  backupFileName: "replaydo 备份"
+  exportDone: "备份已下载"
+  exportFailed: "无法创建备份"
+  restoreDone: "已恢复 $1 个指南"
+  restoreFailed: "无法恢复此备份文件"
+  cleared: "已清理"

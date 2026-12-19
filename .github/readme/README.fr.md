@@ -1,8 +1,8 @@
 <div align="center"><a name="readme-top"></a>
 
-<img src="../../apps/extension/public/mascot.svg" width="140" height="140" alt="Mascotte de kikimo" />
+<img src="../../apps/extension/public/mascot.svg" width="140" height="140" alt="Mascotte de replaydo" />
 
-# kikimo
+# replaydo
 
 [English](../../README.md) · [Español](./README.es.md) · [Português (BR)](./README.pt-BR.md) · **Français** · [简体中文](./README.zh-CN.md)
 
@@ -53,9 +53,9 @@ https://github.com/user-attachments/assets/f71f5898-ee5e-4b22-b9fd-d5b45af73459
 
 ## 👋 Pour commencer
 
-kikimo transforme n'importe quelle tâche répétitive dans le navigateur en un guide documenté et partageable en quelques secondes. Tout tourne dans ton navigateur. Pas de backend, pas de compte, pas de télémétrie, et rien ne quitte ton appareil.
+replaydo transforme n'importe quelle tâche répétitive dans le navigateur en un guide documenté et partageable en quelques secondes. Tout tourne dans ton navigateur. Pas de backend, pas de compte, pas de télémétrie, et rien ne quitte ton appareil.
 
-Que tu documentes des outils internes, que tu rédiges des tutoriels, ou que tu formes un collègue, kikimo capture chaque clic, frappe et navigation pour que tu puisses te concentrer sur le reste.
+Que tu documentes des outils internes, que tu rédiges des tutoriels, ou que tu formes un collègue, replaydo capture chaque clic, frappe et navigation pour que tu puisses te concentrer sur le reste.
 
 Chaque action utile devient une étape : clics sur les boutons et les liens, champs de formulaire, raccourcis clavier, actions du presse-papiers, glisser-déposer et navigations. Les clics rapprochés sur des éléments voisins sont fusionnés pour garder les guides propres, et le clic est intercepté avant que la page ne navigue, donc rien ne se perd sur les SPA ni sur les chargements complets.
 
@@ -69,14 +69,14 @@ Besoin que l'enregistrement regarde ailleurs un instant ? **Pause** arrête la c
 | Firefox    | [![Firefox Version][firefox-version-shield]][firefox-link] | [Firefox Add-ons][firefox-link]  |
 | Edge       | [![Edge Version][edge-version-shield]][edge-link]          | [Microsoft Edge Add-ons][edge-link] |
 
-Disponible en anglais, espagnol, portugais brésilien, français, allemand et chinois simplifié. La langue des descriptions IA se règle séparément, donc tu peux lancer kikimo en anglais et générer les guides en français, ou n'importe quelle combinaison.
+Disponible en anglais, espagnol, portugais brésilien, français, allemand et chinois simplifié. La langue des descriptions IA se règle séparément, donc tu peux lancer replaydo en anglais et générer les guides en français, ou n'importe quelle combinaison.
 
 > \[!IMPORTANT]
 >
-> **⭐️ Mets une étoile au repo** si kikimo te fait gagner du temps. Ça aide les autres à le découvrir.
+> **⭐️ Mets une étoile au repo** si replaydo te fait gagner du temps. Ça aide les autres à le découvrir.
 
-<a href="https://github.com/lingbing4123/kikimo">
-  <img width="100%" alt="Mets une étoile à kikimo sur GitHub" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
+<a href="https://github.com/lingbing4123/replaydo">
+  <img width="100%" alt="Mets une étoile à replaydo sur GitHub" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
 </a>
 
 <div align="right">
@@ -89,7 +89,7 @@ Disponible en anglais, espagnol, portugais brésilien, français, allemand et ch
 
 ### 🔒 Flou intelligent
 
-Flou intelligent est un mode que tu actives pendant l'enregistrement, pas un filtre toujours actif. Clique sur **Flou intelligent** et la capture se met en pause, kikimo détecte et masque les données sensibles de la page — e-mails, numéros de téléphone, numéros de sécu, cartes bancaires, IPs, adresses MAC — et les captures de cette page les gardent masquées une fois que tu cliques sur **Terminé**. Active ou désactive chaque catégorie indépendamment.
+Flou intelligent est un mode que tu actives pendant l'enregistrement, pas un filtre toujours actif. Clique sur **Flou intelligent** et la capture se met en pause, replaydo détecte et masque les données sensibles de la page — e-mails, numéros de téléphone, numéros de sécu, cartes bancaires, IPs, adresses MAC — et les captures de cette page les gardent masquées une fois que tu cliques sur **Terminé**. Active ou désactive chaque catégorie indépendamment.
 
 Besoin de cacher quelque chose de précis ? Le sélecteur manuel te laisse choisir n'importe quel élément du DOM et le masquer sur toutes les captures où il apparaît.
 
@@ -128,7 +128,7 @@ https://github.com/user-attachments/assets/f30fbcde-a705-45aa-b7bd-374e4762e6be
 
 ### 🧠 Descriptions par IA (optionnel)
 
-Apporte ta propre clé API (OpenAI ou Anthropic) et kikimo génère des descriptions naturelles comme *« Clique sur le bouton **Envoyer** pour sauvegarder »* au lieu de `Click button "Submit"`.
+Apporte ta propre clé API (OpenAI ou Anthropic) et replaydo génère des descriptions naturelles comme *« Clique sur le bouton **Envoyer** pour sauvegarder »* au lieu de `Click button "Submit"`.
 
 Les descriptions sont générées à partir d'un contexte léger du DOM (~50-100 tokens), pas des captures. Environ 15-30x moins cher que les modèles vision. Choisis la langue des descriptions (anglais, espagnol, portugais, français, allemand, chinois).
 
@@ -142,7 +142,7 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 
 ### ▶️ Lecture avec Guidez-moi
 
-Rejoue n'importe quel guide en direct sur une vraie page. kikimo met en évidence l'élément suivant, suit ta progression étape par étape, et avance tout seul au fur et à mesure. Parfait pour former un collègue ou se guider soi-même dans un process.
+Rejoue n'importe quel guide en direct sur une vraie page. replaydo met en évidence l'élément suivant, suit ta progression étape par étape, et avance tout seul au fur et à mesure. Parfait pour former un collègue ou se guider soi-même dans un process.
 
 **Écarte les étapes inutiles.** Une lecture parcourt le guide dans l'ordre en partant du principe que tu es déjà connecté : par défaut, chaque étape est rejouée telle qu'enregistrée. Les étapes à écarter d'une lecture (par exemple celles de connexion) peuvent être exclues : active **Ignorer à la relecture** sur celles-ci dans l'éditeur de guides, et la lecture conserve leurs captures sans jamais ouvrir leurs pages.
 
@@ -160,7 +160,7 @@ https://github.com/user-attachments/assets/8df5662f-e5e1-4a79-9c84-6f38becc4d03
 
 ### 🎙️ Narration vocale (optionnel)
 
-Parle à voix haute pendant que tu enregistres et kikimo transforme ce que tu as dit en descriptions
+Parle à voix haute pendant que tu enregistres et replaydo transforme ce que tu as dit en descriptions
 d'étapes. L'audio est transcrit avec ta propre clé (OpenAI ou Groq) puis rattaché à l'étape
 correspondante, donc tu narres une fois au lieu d'écrire chaque étape à la main.
 
@@ -196,7 +196,7 @@ https://github.com/user-attachments/assets/b7eb0f6f-8957-4dbc-ab23-e23747719244
 
 Activez-la dans le panneau d'export et chaque étape de la vidéo est lue à voix haute, avec votre
 propre clé OpenAI ou ElevenLabs. Si vous avez déjà renseigné une clé OpenAI pour les descriptions IA,
-kikimo la réutilise : rien d'autre à créer, sauf si les descriptions IA passent par votre propre serveur, dont la clé reste là. Les étapes narrées restent à l'écran jusqu'à la fin de la
+replaydo la réutilise : rien d'autre à créer, sauf si les descriptions IA passent par votre propre serveur, dont la clé reste là. Les étapes narrées restent à l'écran jusqu'à la fin de la
 voix, donc rien n'est coupé, et les clips sont mis en cache localement pour que réexporter le même
 guide ne coûte rien.
 
@@ -259,7 +259,7 @@ Voir [CONTRIBUTING.md](../../CONTRIBUTING.md) pour le setup dev, la structure du
 
 ## 💛 Remerciements
 
-kikimo est un fork de [Mimik](https://github.com/westpoint-io/mimik), créé à l'origine par [Westpoint](https://github.com/westpoint-io) et ses contributeurs et publié sous licence MIT. Merci pour le code, les idées et les captures d'écran. La liste complète se trouve dans [ACKNOWLEDGEMENTS.md](../../ACKNOWLEDGEMENTS.md).
+replaydo est un fork de [Mimik](https://github.com/westpoint-io/mimik), créé à l'origine par [Westpoint](https://github.com/westpoint-io) et ses contributeurs et publié sous licence MIT. Merci pour le code, les idées et les captures d'écran. La liste complète se trouve dans [ACKNOWLEDGEMENTS.md](../../ACKNOWLEDGEMENTS.md).
 
 
 ## 📜 Licence
@@ -288,16 +288,16 @@ MIT © [Westpoint](https://github.com/westpoint-io), fork © [lingbing4123](http
 [no-account-shield]: https://img.shields.io/badge/account-not%20required-4F46E5?style=flat-square&labelColor=1E1B4B
 [no-account-link]: #-stockage-100-local
 
-[star-shield]: https://img.shields.io/github/stars/lingbing4123/kikimo?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
-[star-link]: https://github.com/lingbing4123/kikimo/stargazers
+[star-shield]: https://img.shields.io/github/stars/lingbing4123/replaydo?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
+[star-link]: https://github.com/lingbing4123/replaydo/stargazers
 
-[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/kikimo?style=flat-square&labelColor=1E1B4B
-[contributors-link]: https://github.com/lingbing4123/kikimo/graphs/contributors
+[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/replaydo?style=flat-square&labelColor=1E1B4B
+[contributors-link]: https://github.com/lingbing4123/replaydo/graphs/contributors
 
-[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/kikimo?style=flat-square&label=commit&labelColor=1E1B4B
+[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/replaydo?style=flat-square&label=commit&labelColor=1E1B4B
 
-[issues-shield]: https://img.shields.io/github/issues/lingbing4123/kikimo?style=flat-square&labelColor=1E1B4B
-[issues-link]: https://github.com/lingbing4123/kikimo/issues
+[issues-shield]: https://img.shields.io/github/issues/lingbing4123/replaydo?style=flat-square&labelColor=1E1B4B
+[issues-link]: https://github.com/lingbing4123/replaydo/issues
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

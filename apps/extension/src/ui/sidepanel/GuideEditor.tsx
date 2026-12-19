@@ -1,6 +1,6 @@
 import { getMostCommonDomain } from '@mimik/core/guides/domain';
 import { BlockCard, EmptyGuideState, FaviconImg, StepCard, Tooltip, TooltipContent, TooltipTrigger } from '@mimik/ui';
-import { ArrowLeft, Maximize2, Play } from 'lucide-react';
+import { ArrowLeft, BookOpen, Maximize2, Play } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { i18n } from '#imports';
 import { isReplayable } from '@/core/guideme/session';
@@ -19,6 +19,7 @@ interface GuideEditorProps {
   guideId: string;
   onBack: () => void;
   onGuideMe?: (guideId: string) => void;
+  onReferenceRecord?: (guideId: string) => Promise<boolean>;
 }
 
 interface OpenInFullViewOptions {
@@ -32,11 +33,12 @@ interface GuideData {
   screenshots: Map<string, Screenshot>;
 }
 
-export function GuideEditor({ guideId, onBack, onGuideMe }: GuideEditorProps) {
+export function GuideEditor({ guideId, onBack, onGuideMe, onReferenceRecord }: GuideEditorProps) {
   const [data, setData] = useState<GuideData | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [startFailed, setStartFailed] = useState(false);
+  const [recordFailed, setRecordFailed] = useState(false);
 
   const applyGuide = useCallback((result: GuideData) => {
     setData(result);
@@ -75,6 +77,12 @@ export function GuideEditor({ guideId, onBack, onGuideMe }: GuideEditorProps) {
       }
     });
   }, []);
+
+  const startReferenceRecording = useCallback(async () => {
+    setRecordFailed(false);
+    const started = await onReferenceRecord?.(guideId);
+    if (started === false) setRecordFailed(true);
+  }, [guideId, onReferenceRecord]);
 
   if (loading) return <p className="text-sm text-purple p-4">{i18n.t('common.loading')}</p>;
 
@@ -130,6 +138,21 @@ export function GuideEditor({ guideId, onBack, onGuideMe }: GuideEditorProps) {
             </div>
           </div>
 
+          {actionCount > 0 && onReferenceRecord && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  onClick={() => void startReferenceRecording()}
+                  aria-label={i18n.t('editor.referenceRecord')}
+                  className="shrink-0 p-1.5 rounded-md transition-colors text-purple hover:text-accent hover:bg-secondary"
+                >
+                  <BookOpen size={15} />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>{i18n.t('editor.referenceRecordHint')}</TooltipContent>
+            </Tooltip>
+          )}
+
           {data.steps.length > 0 &&
             (() => {
               const replayable = data.steps.some(isReplayable);
@@ -177,6 +200,7 @@ export function GuideEditor({ guideId, onBack, onGuideMe }: GuideEditorProps) {
 
       <div className="px-4 pt-1 pb-4 flex-1 flex flex-col">
         {startFailed && <p className="mb-3 text-[12px] text-destructive">{i18n.t('guideme.cannotStart')}</p>}
+        {recordFailed && <p className="mb-3 text-[12px] text-destructive">{i18n.t('recording.cannotStart')}</p>}
         {data.steps.length === 0 ? (
           <EmptyGuideState />
         ) : (

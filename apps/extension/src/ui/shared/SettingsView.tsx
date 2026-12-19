@@ -31,6 +31,7 @@ import { SETTINGS_SECTIONS, type SettingsSection, settingsSection } from '@/ui/s
 import { validateApiKey } from '@/ui/shared/lib/validate-api-key';
 import { SettingsFooter } from '@/ui/shared/SettingsFooter';
 import { ShortcutsCard } from '@/ui/shared/ShortcutsCard';
+import { StorageSettings } from '@/ui/shared/StorageSettings';
 
 interface SettingsViewProps {
   onBack?: () => void;
@@ -232,6 +233,7 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
         </SettingsCard>
       </>
     ),
+    storage: <StorageSettings />,
     about: <SettingsFooter />,
   };
 
@@ -290,6 +292,7 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
         {sections.keyboard}
         {sections.shortcuts}
         {sections.appearance}
+        {sections.storage}
         <SettingsFooter />
       </div>
     </div>

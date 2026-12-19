@@ -2,8 +2,6 @@ import { createOverlayRoot } from '@/core/capture/dom/overlay-root';
 import { svgElement } from './dom/svg-element';
 
 const ANIMATION_DURATION_MS = 4000;
-const FILL_DURATION = '2s';
-const FILL_DELAY = '0.5s';
 
 const STYLES = `
   :host {
@@ -33,7 +31,7 @@ const STYLES = `
   .mascot-wrap {
     position: relative;
     width: clamp(120px, 20vw, 250px);
-    aspect-ratio: 200 / 150;
+    aspect-ratio: 1 / 1;
     animation: bounceSquash 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
   }
 
@@ -41,11 +39,6 @@ const STYLES = `
     width: 100%;
     height: 100%;
     display: block;
-  }
-
-  .wink-eye {
-    transform-origin: 124px 117px;
-    animation: wink 0.45s ease 2.8s;
   }
 
   @keyframes bounceSquash {
@@ -56,42 +49,19 @@ const STYLES = `
     70%  { transform: translateY(-3px) scaleY(1.02) scaleX(0.99); }
     100% { transform: translateY(0) scaleY(1) scaleX(1); }
   }
-
-  @keyframes wink {
-    0%   { transform: scaleY(1); }
-    35%  { transform: scaleY(0.05); }
-    50%  { transform: scaleY(0.05); }
-    75%  { transform: scaleY(1.15); }
-    100% { transform: scaleY(1); }
-  }
 `;
 
 function buildMascotSVG(): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 50 160 120" width="200" height="150">
-    <defs>
-      <mask id="riseMask">
-        <rect x="20" y="50" width="160" height="120" fill="black"/>
-        <rect x="20" y="170" width="160" height="120" fill="white">
-          <animate attributeName="y" from="170" to="50" dur="${FILL_DURATION}" begin="${FILL_DELAY}" fill="freeze" calcMode="spline" keySplines="0.22 0.61 0.36 1"/>
-        </rect>
-      </mask>
-    </defs>
-    <g opacity="0.3">
-      <rect x="30" y="95" width="140" height="68" rx="5" fill="#0F0E2A"/>
-      <path d="M30 95 L30 80 Q30 60, 100 60 Q170 60, 170 80 L170 95 Z" fill="#0F0E2A"/>
-      <rect x="30" y="93" width="140" height="3" fill="#252360"/>
-      <path d="M68 122 Q76 112 84 122" stroke="#252360" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M116 122 Q124 112 132 122" stroke="#252360" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M84 138 Q100 148 116 138" stroke="#252360" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+    <rect width="200" height="200" rx="40" fill="#000C18"/>
+    <g stroke="#00FCFE" stroke-width="7" stroke-linejoin="round" fill="none">
+      <path d="M67 55 H133 L145 67 V133 L133 145 H67 L55 133 V67 Z"/>
+      <path d="M78 55 V28 M100 55 V22 M122 55 V28"/>
+      <path d="M78 145 V172 M100 145 V178 M122 145 V172"/>
+      <path d="M55 82 H28 M55 118 H28"/>
+      <path d="M145 82 H172 M145 118 H172"/>
     </g>
-    <g mask="url(#riseMask)">
-      <rect x="30" y="95" width="140" height="68" rx="5" fill="#1E1B4B"/>
-      <path d="M30 95 L30 80 Q30 60, 100 60 Q170 60, 170 80 L170 95 Z" fill="#3730A3"/>
-      <rect x="30" y="93" width="140" height="3" fill="#C7D2FE"/>
-      <path d="M68 122 Q76 112 84 122" stroke="#C7D2FE" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path class="wink-eye" d="M116 122 Q124 112 132 122" stroke="#C7D2FE" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M84 138 Q100 148 116 138" stroke="#C7D2FE" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    </g>
+    <circle cx="100" cy="100" r="10" fill="#B600FD"/>
   </svg>`;
 }
 

@@ -8,6 +8,8 @@ import { inputWasRedacted } from '@/core/transfer/redacted-input';
 import { db } from './db';
 import { extractOrigin, getMostCommonDomain } from './domain';
 import { hashPayload } from './snapshot-hash';
+import { splitDescription } from './split-description';
+import { deriveGuideTags } from './tag';
 import { sanitizeGuideTitle } from './title';
 import type {
   BlockType,
@@ -15,10 +17,13 @@ import type {
   DescriptionSource,
   ElementMeta,
   Guide,
+  GuideCaseMeta,
+  GuideTagPair,
   GuideTranscript,
   Screenshot,
   Snapshot,
   Step,
+  StepAssertion,
   StepSkipRule,
   StoredScreenshot,
 } from './types';
@@ -39,7 +44,7 @@ export function onGuidesChanged(callback: (event: GuideChangeEvent) => void): ()
   };
 }
 
-function notifyGuidesChanged(event: GuideChangeEvent) {
+export function notifyGuidesChanged(event: GuideChangeEvent) {
   guidesChannel.postMessage(event);
   if (client() === 'desktop') sameWindow.dispatchEvent(new CustomEvent('change', { detail: event }));
 }
@@ -59,9 +64,11 @@ async function hydrateAll(rows: StoredScreenshot[]): Promise<Screenshot[]> {
 }
 
 async function createGuide(guideId: string, staging = false): Promise<Guide> {
+  const title = i18n.t('guide.untitled');
   const guide: Guide = {
     id: guideId,
-    title: i18n.t('guide.untitled'),
+    title,
+    tags: deriveGuideTags(title),
     createdAt: Date.now(),
     updatedAt: Date.now(),
     stepIds: [],
@@ -110,8 +117,33 @@ async function getTrashedGuides(): Promise<Guide[]> {
 }
 
 async function updateGuideTitle(id: string, title: string): Promise<void> {
-  await db.guides.update(id, { title: sanitizeGuideTitle(title), updatedAt: Date.now() });
+  const next = sanitizeGuideTitle(title);
+  await db.guides.update(id, { title: next, tags: deriveGuideTags(next), updatedAt: Date.now() });
   notifyGuidesChanged({ type: 'mutated' });
+}
+
+async function updateGuideCaseMeta(id: string, caseMeta: GuideCaseMeta | undefined): Promise<void> {
+  await db.guides.update(id, { caseMeta, updatedAt: Date.now() });
+  notifyGuidesChanged({ type: 'mutated' });
+}
+
+async function getGuideTagOptions(): Promise<GuideTagPair[]> {
+  const guides = await getGuides();
+  const seen = new Set<string>();
+  const pairs: GuideTagPair[] = [];
+  for (const guide of guides) {
+    const tags = guide.tags ?? deriveGuideTags(guide.title);
+    const primary = tags[0];
+    if (!primary) continue;
+    const secondary = tags[1];
+    const key = `${primary}\u0000${secondary ?? ''}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    pairs.push(secondary ? { primary, secondary } : { primary });
+  }
+  return pairs.sort(
+    (a, b) => a.primary.localeCompare(b.primary) || (a.secondary ?? '').localeCompare(b.secondary ?? ''),
+  );
 }
 
 async function updateGuideDescription(id: string, description: string): Promise<void> {
@@ -216,10 +248,13 @@ async function importGuide(bundle: ParsedBundle): Promise<string> {
     });
   });
 
+  const guideTitle = sanitizeGuideTitle(manifest.guide.title);
   const guide: Guide = {
     id: guideId,
-    title: sanitizeGuideTitle(manifest.guide.title),
+    title: guideTitle,
+    tags: deriveGuideTags(guideTitle),
     ...(manifest.guide.description ? { description: manifest.guide.description } : {}),
+    ...(manifest.guide.caseMeta ? { caseMeta: manifest.guide.caseMeta } : {}),
     createdAt: now,
     updatedAt: now,
     stepIds: steps.map((s) => s.id),
@@ -266,10 +301,12 @@ async function duplicateGuide(guideId: string): Promise<string | null> {
     const now = Date.now();
 
     const { staging: _staging, ...rest } = guide;
+    const copyTitle = sanitizeGuideTitle(i18n.t('library.copyOfTitle', [guide.title]));
     await db.guides.add({
       ...rest,
       id: newGuideId,
-      title: sanitizeGuideTitle(i18n.t('library.copyOfTitle', [guide.title])),
+      title: copyTitle,
+      tags: deriveGuideTags(copyTitle),
       createdAt: now,
       updatedAt: now,
       stepIds: steps.map((step) => stepIdMap.get(step.id)!),
@@ -351,9 +388,11 @@ async function copySteps(
     if (target) {
       await db.guides.update(guideId, { stepIds: ordered.map((step) => step.id), updatedAt: now });
     } else {
+      const copyTitle = sanitizeGuideTitle(i18n.t('library.copyOfTitle', [source.title]));
       await db.guides.add({
         id: guideId,
-        title: sanitizeGuideTitle(i18n.t('library.copyOfTitle', [source.title])),
+        title: copyTitle,
+        tags: deriveGuideTags(copyTitle),
         createdAt: now,
         updatedAt: now,
         stepIds: newStepIds,
@@ -708,6 +747,11 @@ async function setStepSkipRule(stepId: string, rule: StepSkipRule | undefined): 
   if (updated) notifyGuidesChanged({ type: 'mutated' });
 }
 
+async function setStepAssertion(stepId: string, assertion: StepAssertion | undefined): Promise<void> {
+  const updated = await db.steps.update(stepId, { assertion });
+  if (updated) notifyGuidesChanged({ type: 'mutated' });
+}
+
 async function updateStepCapture(
   stepId: string,
   elementMeta: ElementMeta,
@@ -760,6 +804,93 @@ async function deleteSteps(guideId: string, stepIds: readonly string[]): Promise
 
 async function deleteStep(guideId: string, stepId: string): Promise<void> {
   await deleteSteps(guideId, [stepId]);
+}
+
+async function mergeSteps(guideId: string, stepId: string): Promise<void> {
+  const merged = await db.transaction('rw', db.steps, db.guides, db.screenshots, db.snapshots, async () => {
+    const steps = await db.steps.where('guideId').equals(guideId).sortBy('index');
+    const index = steps.findIndex((step) => step.id === stepId);
+    if (index === -1 || index === steps.length - 1) return false;
+    const first = steps[index]!;
+    const second = steps[index + 1]!;
+    const description = [first.description.trim(), second.description.trim()].filter(Boolean).join('\n');
+    const updatedFirst: Step = { ...first, description, descriptionSource: 'manual' };
+    const remaining = steps
+      .filter((step) => step.id !== second.id)
+      .map((step, position) => ({ ...(step.id === first.id ? updatedFirst : step), index: position }));
+    await db.steps.bulkPut(remaining);
+    await db.steps.delete(second.id);
+    await db.guides.update(guideId, { stepIds: remaining.map((step) => step.id), updatedAt: Date.now() });
+    if (second.screenshotId) {
+      const snapshotCount = await db.snapshots.where('guideId').equals(guideId).count();
+      if (snapshotCount === 0) await db.screenshots.delete(second.screenshotId);
+    }
+    return true;
+  });
+  if (merged) notifyGuidesChanged({ type: 'mutated' });
+}
+
+async function splitStep(guideId: string, stepId: string): Promise<Step | null> {
+  const created = await db.transaction('rw', db.steps, db.guides, db.screenshots, async () => {
+    const steps = await db.steps.where('guideId').equals(guideId).sortBy('index');
+    const index = steps.findIndex((step) => step.id === stepId);
+    if (index === -1) return null;
+    const original = steps[index]!;
+    const parts = splitDescription(original.description);
+    const newId = crypto.randomUUID();
+    let screenshotId: string | undefined;
+    if (original.screenshotId) {
+      const shot = await db.screenshots.get(original.screenshotId);
+      if (shot) {
+        screenshotId = crypto.randomUUID();
+        await db.screenshots.add({ ...shot, id: screenshotId, stepId: newId });
+      }
+    }
+    const copy: Step = {
+      ...original,
+      id: newId,
+      index: index + 1,
+      description: parts ? parts[1] : original.description,
+      descriptionSource: 'manual',
+      screenshotId,
+      narratedDescription: undefined,
+      aiPending: undefined,
+      replayUnconfirmed: undefined,
+    };
+    const updatedOriginal: Step = {
+      ...original,
+      description: parts ? parts[0] : original.description,
+      descriptionSource: 'manual',
+    };
+    const ordered = [...steps.slice(0, index), updatedOriginal, copy, ...steps.slice(index + 1)].map(
+      (step, position) => ({ ...step, index: position }),
+    );
+    await db.steps.bulkPut(ordered);
+    await db.guides.update(guideId, { stepIds: ordered.map((step) => step.id), updatedAt: Date.now() });
+    return copy;
+  });
+  if (created) notifyGuidesChanged({ type: 'mutated' });
+  return created;
+}
+
+async function clearSnapshots(): Promise<number> {
+  const count = await db.snapshots.count();
+  await db.snapshots.clear();
+  if (count > 0) notifyGuidesChanged({ type: 'mutated' });
+  return count;
+}
+
+async function clearTranscripts(): Promise<number> {
+  const count = await db.transcripts.count();
+  await db.transcripts.clear();
+  if (count > 0) notifyGuidesChanged({ type: 'mutated' });
+  return count;
+}
+
+async function clearVoiceClips(): Promise<number> {
+  const count = await db.voiceClips.count();
+  await db.voiceClips.clear();
+  return count;
 }
 
 function hostTarget(fromOrigin: string, host: string): URL {
@@ -926,8 +1057,10 @@ async function revertToSnapshot(snapshotId: string): Promise<Snapshot | null> {
       .map((row, i) => (live[i] ? { ...row, blob: live[i]!.blob } : null))
       .filter((r): r is Screenshot => r !== null);
     if (merged.length > 0) await db.screenshots.bulkPut(merged);
+    const snapshotTitle = sanitizeGuideTitle(snapshot.title);
     await db.guides.update(snapshot.guideId, {
-      title: sanitizeGuideTitle(snapshot.title),
+      title: snapshotTitle,
+      tags: deriveGuideTags(snapshotTitle),
       stepIds: snapshot.stepIds,
       updatedAt: Date.now(),
     });
@@ -945,6 +1078,8 @@ export const dexieStore = {
   getTrashedGuides,
   updateGuideTitle,
   updateGuideDescription,
+  updateGuideCaseMeta,
+  getGuideTagOptions,
   addStepToGuide,
   toggleStar,
   softDeleteGuide,
@@ -964,11 +1099,17 @@ export const dexieStore = {
   updateStepInputValue,
   markReplayUnconfirmed,
   setStepSkipRule,
+  setStepAssertion,
   updateStepCapture,
   getStepsForGuide,
   findExistingStepIds,
   deleteSteps,
   deleteStep,
+  mergeSteps,
+  splitStep,
+  clearSnapshots,
+  clearTranscripts,
+  clearVoiceClips,
   replaceGuideHost,
   getGuideDomain,
   allScreenshotIds,

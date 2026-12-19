@@ -1,6 +1,6 @@
 import { unzipSync } from 'fflate';
 import { type ParsedBundle, readBundle } from './parse';
-import { BUNDLE_EXTENSION } from './schema';
+import { BUNDLE_EXTENSIONS } from './schema';
 
 const ARCHIVE_EXTENSION = 'zip';
 const MAX_ENTRIES = 5_000;
@@ -18,7 +18,7 @@ export async function readBundles(files: File[]): Promise<{ bundles: ParsedBundl
       try {
         entries = unzipSync(new Uint8Array(await file.arrayBuffer()), {
           filter: (entry) => {
-            if (!entry.name.toLowerCase().endsWith(`.${BUNDLE_EXTENSION}`)) return false;
+            if (!BUNDLE_EXTENSIONS.some((ext) => entry.name.toLowerCase().endsWith(`.${ext}`))) return false;
             count += 1;
             unpacked += Math.max(entry.size, entry.originalSize);
             return count <= MAX_ENTRIES && unpacked <= MAX_UNPACKED_BYTES;

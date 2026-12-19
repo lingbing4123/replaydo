@@ -4,7 +4,7 @@ import { Languages } from 'lucide-react';
 import { Button } from '../../components/ui/button';
 import { tabs } from '../../env';
 
-const EDIT_URL = 'https://github.com/lingbing4123/kikimo/edit/dev/packages/locales';
+const EDIT_URL = 'https://github.com/lingbing4123/replaydo/edit/dev/packages/locales';
 
 export function TranslationNotice() {
   const locale = i18n.t('meta.locale');

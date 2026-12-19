@@ -122,6 +122,16 @@ export async function exportGuideAsBundle(
     guide: {
       title: scrub(guide.title),
       ...(guide.description ? { description: scrub(guide.description) } : {}),
+      ...(guide.tags ? { tags: guide.tags } : {}),
+      ...(guide.caseMeta
+        ? {
+            caseMeta: {
+              ...(guide.caseMeta.caseId ? { caseId: scrub(guide.caseMeta.caseId) } : {}),
+              ...(guide.caseMeta.precondition ? { precondition: scrub(guide.caseMeta.precondition) } : {}),
+              ...(guide.caseMeta.expected ? { expected: scrub(guide.caseMeta.expected) } : {}),
+            },
+          }
+        : {}),
       createdAt: guide.createdAt,
     },
     sourceDomain: extractDomain(steps),

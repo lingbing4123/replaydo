@@ -1,5 +1,5 @@
 import { i18n } from '@mimik/core/env';
-import { BUNDLE_EXTENSION } from '@mimik/core/transfer/schema';
+import { BUNDLE_EXTENSIONS } from '@mimik/core/transfer/schema';
 import { ArrowDownWideNarrow, ChevronDown, LayoutGrid, LayoutList, ListChecks, Rows3, Upload } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
@@ -49,7 +49,7 @@ export function LibraryTools() {
         ref={fileRef}
         type="file"
         multiple
-        accept={`.${BUNDLE_EXTENSION},.zip`}
+        accept={[...BUNDLE_EXTENSIONS.map((ext) => `.${ext}`), '.zip'].join(',')}
         className="hidden"
         onChange={(e) => {
           setImportFiles(bundlesFrom(e.target.files));

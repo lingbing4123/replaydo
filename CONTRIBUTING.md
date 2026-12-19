@@ -19,7 +19,7 @@ You represent that you have the right to submit the contribution and that it doe
 ### Install
 
 ```bash
-git clone https://github.com/lingbing4123/kikimo.git
+git clone https://github.com/lingbing4123/replaydo.git
 cd mimik
 pnpm install
 ```

@@ -8,6 +8,11 @@ const harness = vi.hoisted(() => ({
   frames: [] as { frameId: number; type: string }[],
   tabs: [] as string[],
   allFrames: [] as { frameId: number; url: string }[],
+  captureVisibleTab: vi.fn(),
+}));
+
+vi.mock('@/lib/browser-api/capture-visible-tab', () => ({
+  captureVisibleTab: (...args: unknown[]) => harness.captureVisibleTab(...args),
 }));
 
 vi.mock('@/lib/browser-api/send-message-to-frame', () => ({
@@ -263,5 +268,18 @@ describe('failReplayStep', () => {
     await failReplayStep(1, 'locator-miss');
 
     expect(await session()).toMatchObject({ replay: { status: 'paused', failures: [] } });
+  });
+
+  it('keeps a screenshot of the page when a step fails', async () => {
+    harness.captureVisibleTab.mockResolvedValueOnce('data:image/jpeg;base64,abc');
+    await play();
+
+    await failReplayStep(1, 'locator-miss');
+
+    expect(await session()).toMatchObject({
+      replay: {
+        failures: [{ stepIndex: 1, reason: 'locator-miss', screenshot: 'data:image/jpeg;base64,abc' }],
+      },
+    });
   });
 });

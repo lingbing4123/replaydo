@@ -7,6 +7,7 @@ import type { BrandLogo } from '@/core/export/branding';
 import type { ExportOptions } from '@/core/export/options';
 import type { VoiceoverApiKeys } from '@/core/export/voiceover/config';
 import type { VoiceoverProviderKey } from '@/core/export/voiceover/providers';
+import type { ReplayPreset } from '@/core/guideme/replay-preset';
 import type { GuideMeSession } from '@/core/guideme/session';
 import type { ScreenshotEdits } from '@/core/screenshot/types';
 
@@ -16,15 +17,35 @@ export interface StepSkipRule {
   reason?: string;
 }
 
+export type StepAssertionKind = 'exists' | 'text-equals' | 'text-contains' | 'value-equals';
+
+export interface StepAssertion {
+  kind: StepAssertionKind;
+  value?: string;
+}
+
 export interface StepFrame {
   id: number;
   url: string;
+}
+
+export interface GuideCaseMeta {
+  caseId?: string;
+  precondition?: string;
+  expected?: string;
+}
+
+export interface GuideTagPair {
+  primary: string;
+  secondary?: string;
 }
 
 export interface Guide {
   id: string;
   title: string;
   description?: string;
+  tags?: string[];
+  caseMeta?: GuideCaseMeta;
   createdAt: number;
   updatedAt: number;
   stepIds: string[];
@@ -61,6 +82,7 @@ export interface Step {
   calloutVariant?: CalloutVariant;
   calloutColor?: string;
   skipRule?: StepSkipRule;
+  assertion?: StepAssertion;
   frame?: StepFrame;
 }
 
@@ -129,6 +151,7 @@ export interface Settings {
   recordingCard: boolean;
   fullWindowCapture: boolean;
   replayStepDelayMs: number;
+  replayPresets: Record<string, ReplayPreset[]>;
 }
 
 export type SettingsKey = keyof Settings;

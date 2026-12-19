@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fakeBrowser } from 'wxt/testing/fake-browser';
 import type { ElementMeta, Guide, Step } from '@/core/guides/types';
 
 vi.mock('@/core/guides/service', () => ({ getGuide: vi.fn() }));
@@ -50,8 +51,9 @@ const guide: Guide = {
   deletedAt: null,
 };
 
-beforeEach(() => {
+beforeEach(async () => {
   vi.clearAllMocks();
+  await fakeBrowser.storage.local.clear();
 });
 
 describe('the replay values dialog', () => {
@@ -106,5 +108,80 @@ describe('the replay values dialog', () => {
     render(<ReplayParametersDialog guideId="g1" onCancel={vi.fn()} onStart={onStart} />);
 
     await waitFor(() => expect(onStart).toHaveBeenCalledWith(undefined));
+  });
+
+  it('saves the current values as a preset and applies it again', async () => {
+    vi.mocked(getGuide).mockResolvedValue({ guide, steps: [step('a', 0), step('b', 1)], screenshots: new Map() });
+    render(<ReplayParametersDialog guideId="g1" onCancel={vi.fn()} onStart={vi.fn()} />);
+    await screen.findByText('replay.paramsSummary[2]');
+
+    fireEvent.click(screen.getByText('replay.paramsExpandAll'));
+    const [first] = screen.getAllByRole('textbox');
+    fireEvent.change(first!, { target: { value: 'new-a' } });
+
+    fireEvent.click(screen.getByRole('button', { name: 'replay.presetSave' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'replay.presetNamePlaceholder' }), {
+      target: { value: 'Staging' },
+    });
+    fireEvent.click(screen.getByText('replay.presetSaveConfirm'));
+
+    const option = await screen.findByRole('option', { name: 'Staging' });
+    const presetId = option.getAttribute('value')!;
+    const [firstAgain] = screen.getAllByRole('textbox');
+    fireEvent.change(firstAgain!, { target: { value: 'other' } });
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'replay.presetSelect' }), { target: { value: presetId } });
+
+    expect((screen.getAllByRole('textbox')[0] as HTMLInputElement).value).toBe('new-a');
+  });
+
+  it('shows the selected preset values below every step', async () => {
+    vi.mocked(getGuide).mockResolvedValue({ guide, steps: [step('a', 0), step('b', 1)], screenshots: new Map() });
+    render(<ReplayParametersDialog guideId="g1" onCancel={vi.fn()} onStart={vi.fn()} />);
+    await screen.findByText('replay.paramsSummary[2]');
+
+    fireEvent.click(screen.getByText('replay.paramsExpandAll'));
+    const [first] = screen.getAllByRole('textbox');
+    fireEvent.change(first!, { target: { value: 'new-a' } });
+
+    fireEvent.click(screen.getByRole('button', { name: 'replay.presetSave' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'replay.presetNamePlaceholder' }), {
+      target: { value: 'Staging' },
+    });
+    fireEvent.click(screen.getByText('replay.presetSaveConfirm'));
+
+    const option = await screen.findByRole('option', { name: 'Staging' });
+    const presetId = option.getAttribute('value')!;
+
+    fireEvent.click(screen.getByText('replay.paramsCollapseAll'));
+    expect(screen.queryAllByRole('textbox')).toHaveLength(0);
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'replay.presetSelect' }), { target: { value: presetId } });
+
+    const inputs = screen.getAllByRole('textbox');
+    expect((inputs[0] as HTMLInputElement).value).toBe('new-a');
+    expect((inputs[1] as HTMLInputElement).value).toBe('old-b');
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'replay.presetSelect' }), { target: { value: '' } });
+
+    expect(screen.queryAllByRole('textbox')).toHaveLength(0);
+    expect(screen.getAllByText('replay.paramsUnchanged')).toHaveLength(2);
+  });
+
+  it('deletes the selected preset', async () => {
+    vi.mocked(getGuide).mockResolvedValue({ guide, steps: [step('a', 0)], screenshots: new Map() });
+    render(<ReplayParametersDialog guideId="g1" onCancel={vi.fn()} onStart={vi.fn()} />);
+    await screen.findByText('replay.paramsSummary[1]');
+
+    fireEvent.click(screen.getByRole('button', { name: 'replay.presetSave' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'replay.presetNamePlaceholder' }), {
+      target: { value: 'Staging' },
+    });
+    fireEvent.click(screen.getByText('replay.presetSaveConfirm'));
+    await screen.findByRole('option', { name: 'Staging' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'replay.presetDelete' }));
+
+    await waitFor(() => expect(screen.queryByRole('option', { name: 'Staging' })).toBeNull());
   });
 });

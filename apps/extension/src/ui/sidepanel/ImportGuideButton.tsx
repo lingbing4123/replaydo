@@ -1,4 +1,4 @@
-import { BUNDLE_EXTENSION } from '@mimik/core/transfer/schema';
+import { BUNDLE_EXTENSIONS } from '@mimik/core/transfer/schema';
 import { bundlesFrom } from '@mimik/ui';
 import { Upload } from 'lucide-react';
 import { useRef } from 'react';
@@ -17,7 +17,7 @@ export function ImportGuideButton({ onFiles }: ImportGuideButtonProps) {
         ref={input}
         type="file"
         multiple
-        accept={`.${BUNDLE_EXTENSION},.zip`}
+        accept={[...BUNDLE_EXTENSIONS.map((ext) => `.${ext}`), '.zip'].join(',')}
         className="hidden"
         data-testid="import-file"
         onChange={(event) => {

@@ -4,6 +4,7 @@ export interface CaptureStateUpdate {
   state: CaptureStateValue;
   stepCount: number;
   currentGuideId: string | null;
+  referenceGuideId?: string | null;
   pauseReason: PauseReason | null;
 }
 
@@ -12,6 +13,7 @@ export function captureStateUpdate(snapshot: CaptureSnapshot): CaptureStateUpdat
     state: snapshot.value,
     stepCount: snapshot.context.stepCount,
     currentGuideId: snapshot.context.currentGuideId,
+    referenceGuideId: snapshot.context.referenceGuideId ?? null,
     pauseReason: snapshot.context.pauseReason ?? null,
   };
 }

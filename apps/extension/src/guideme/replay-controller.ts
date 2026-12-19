@@ -93,7 +93,7 @@ export class ReplayController {
       locateTimeoutMs: this.options.locateTimeoutMs,
       gate: async () => !replayHolds((await getSession())?.replay, stepIndex),
     });
-    return runner.run(plan.action, plan.locators, null, supplied ? override : plan.value);
+    return runner.run(plan.action, plan.locators, null, supplied ? override : plan.value, step.assertion);
   }
 
   private async report(stepIndex: number, err: unknown): Promise<void> {

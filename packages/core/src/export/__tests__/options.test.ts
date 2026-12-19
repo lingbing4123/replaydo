@@ -38,6 +38,7 @@ describe('normaliseExportOptions', () => {
       bundleStripInputs: DEFAULT_EXPORT_OPTIONS.bundleStripInputs,
       bundleUrls: DEFAULT_EXPORT_OPTIONS.bundleUrls,
       voiceover: DEFAULT_EXPORT_OPTIONS.voiceover,
+      playwrightScreenshots: DEFAULT_EXPORT_OPTIONS.playwrightScreenshots,
     });
   });
 

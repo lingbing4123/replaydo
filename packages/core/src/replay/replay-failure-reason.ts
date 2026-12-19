@@ -9,4 +9,5 @@ export type ReplayFailureReason =
   | 'unsupported-action'
   | 'unsupported-key'
   | 'typed-text-missing'
-  | 'no-value-provided';
+  | 'no-value-provided'
+  | 'assertion-failed';

@@ -12,6 +12,7 @@ const REASON_KEYS: Record<string, string> = {
   'unsupported-key': 'replay.reasonUnsupportedKey',
   'typed-text-missing': 'replay.reasonTypedTextMissing',
   'no-value-provided': 'replay.reasonNoValueProvided',
+  'assertion-failed': 'replay.reasonAssertionFailed',
 };
 
 export function replayReasonLabel(reason: string): string {

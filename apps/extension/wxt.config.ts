@@ -97,12 +97,12 @@ export default defineConfig({
             sidebar_action: {
               default_panel: "sidepanel.html",
               default_icon: "icon32.png",
-              default_title: "mimikplus",
+              default_title: "replaydo",
               open_at_install: false,
             },
             browser_specific_settings: {
               gecko: {
-                id: "kikimo@lingbing4123.github.io",
+                id: "replaydo@lingbing4123.github.io",
                 strict_min_version: "128.0",
                 data_collection_permissions: {
                   required: ["websiteActivity"],

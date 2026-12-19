@@ -1,14 +1,14 @@
 <div align="center"><a name="readme-top"></a>
 
-<img src="../../apps/extension/public/mascot.svg" width="140" height="140" alt="kikimo 吉祥物" />
+<img src="../../apps/extension/public/mascot.svg" width="140" height="140" alt="replaydo 吉祥物" />
 
-# kikimo
+# replaydo
 
 [English](../../README.md) · [Español](./README.es.md) · [Português (BR)](./README.pt-BR.md) · [Français](./README.fr.md) · **简体中文**
 
 **自动捕获任何浏览器工作流，并生成分步指南。无需账号，没有云端，也不做追踪。**
 
-点击录制，完成你的操作，kikimo 会生成一份带标注截图的精美指南。你可以边录边讲解，录完后编辑，然后 replay 或导出。
+点击录制，完成你的操作，replaydo 会生成一份带标注截图的精美指南。你可以边录边讲解，录完后编辑，然后 replay 或导出。
 
 <!-- SHIELD GROUP -->
 
@@ -53,9 +53,9 @@ https://github.com/user-attachments/assets/f71f5898-ee5e-4b22-b9fd-d5b45af73459
 
 ## 👋 开始使用
 
-kikimo 可以在几秒内把任何重复性的浏览器任务变成一份可分享的文档化指南。它完全运行在你的浏览器里。没有后端、没有账号、没有遥测，任何内容都不会离开你的设备。
+replaydo 可以在几秒内把任何重复性的浏览器任务变成一份可分享的文档化指南。它完全运行在你的浏览器里。没有后端、没有账号、没有遥测，任何内容都不会离开你的设备。
 
-无论你是在记录内部工具流程、编写产品教程，还是帮助同事入门，kikimo 都会自动捕获每一次点击、按键和导航，让你专注于真正要完成的工作。
+无论你是在记录内部工具流程、编写产品教程，还是帮助同事入门，replaydo 都会自动捕获每一次点击、按键和导航，让你专注于真正要完成的工作。
 
 每个有意义的操作都会变成一个步骤：按钮和链接点击、表单输入、键盘快捷键、剪贴板操作、拖拽事件以及页面导航。距离很近的快速点击会被合并，让指南保持干净；点击会在页面跳转前被截获，所以 SPA 和整页加载中的操作也不会丢失。
 
@@ -69,14 +69,14 @@ kikimo 可以在几秒内把任何重复性的浏览器任务变成一份可分�
 | Firefox | [![Firefox Version][firefox-version-shield]][firefox-link] | [Firefox Add-ons][firefox-link]  |
 | Edge | [![Edge Version][edge-version-shield]][edge-link]          | [Microsoft Edge Add-ons][edge-link] |
 
-支持英语、西班牙语、巴西葡萄牙语、法语、德语和简体中文。AI 描述语言可以单独设置，所以你可以用英文界面运行 kikimo，同时生成中文指南，或使用任意组合。
+支持英语、西班牙语、巴西葡萄牙语、法语、德语和简体中文。AI 描述语言可以单独设置，所以你可以用英文界面运行 replaydo，同时生成中文指南，或使用任意组合。
 
 > \[!IMPORTANT]
 >
-> **⭐️ 如果 kikimo 帮你节省了时间，请给仓库点个 star。** 这能帮助更多人发现它！
+> **⭐️ 如果 replaydo 帮你节省了时间，请给仓库点个 star。** 这能帮助更多人发现它！
 
-<a href="https://github.com/lingbing4123/kikimo">
-  <img width="100%" alt="在 GitHub 上给 kikimo 点 star" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
+<a href="https://github.com/lingbing4123/replaydo">
+  <img width="100%" alt="在 GitHub 上给 replaydo 点 star" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
 </a>
 
 <div align="right">
@@ -89,7 +89,7 @@ kikimo 可以在几秒内把任何重复性的浏览器任务变成一份可分�
 
 ### 🔒 智能模糊
 
-智能模糊是录制过程中你主动进入的模式，而不是一直生效的过滤器。点击 **智能模糊** 后捕获会暂停，kikimo 会检测并遮盖页面上的敏感数据（邮箱、电话号码、SSN、信用卡、IP 地址、MAC 地址），点击**完成**之后，该页面的截图会保持遮盖。每个类别都可以独立开关。
+智能模糊是录制过程中你主动进入的模式，而不是一直生效的过滤器。点击 **智能模糊** 后捕获会暂停，replaydo 会检测并遮盖页面上的敏感数据（邮箱、电话号码、SSN、信用卡、IP 地址、MAC 地址），点击**完成**之后，该页面的截图会保持遮盖。每个类别都可以独立开关。
 
 需要隐藏自定义内容？手动模糊选择器可以让你选中任意 DOM 元素，并在它出现的每张截图中进行遮罩。
 
@@ -128,7 +128,7 @@ https://github.com/user-attachments/assets/f30fbcde-a705-45aa-b7bd-374e4762e6be
 
 ### 🧠 AI 描述（可选）
 
-使用你自己的 API key（OpenAI 或 Anthropic），kikimo 可以生成更自然的步骤说明，例如 *“点击 **Submit** 按钮保存更改”*，而不是基于规则的 `Click Submit`。
+使用你自己的 API key（OpenAI 或 Anthropic），replaydo 可以生成更自然的步骤说明，例如 *“点击 **Submit** 按钮保存更改”*，而不是基于规则的 `Click Submit`。
 
 描述会根据轻量 DOM 上下文生成（约 50-100 tokens），不是根据截图生成。相比视觉模型大约便宜 15-30 倍。你可以选择描述语言（英语、西班牙语、葡萄牙语、法语、德语、中文）。
 
@@ -142,7 +142,7 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 
 ### ▶️ 引导我回放
 
-在真实页面上实时回放任何指南。kikimo 会高亮下一步要点击的元素，逐步跟踪进度，并在你完成操作后自动前进。它很适合团队入门培训，也适合自己跟着流程走一遍。
+在真实页面上实时回放任何指南。replaydo 会高亮下一步要点击的元素，逐步跟踪进度，并在你完成操作后自动前进。它很适合团队入门培训，也适合自己跟着流程走一遍。
 
 **排除不需要回放的步骤。** 回放会按顺序执行指南里的每一步，默认假定你已处于登录状态，因此默认逐步原样回放、不跳过任何步骤。不想在回放中出现的步骤（例如登录步骤），可以在指南编辑器里为它们打开 **回放时跳过**：回放会保留它们的截图，但不再打开其所在页面。
 
@@ -160,7 +160,7 @@ https://github.com/user-attachments/assets/8df5662f-e5e1-4a79-9c84-6f38becc4d03
 
 ### 🎙️ 语音讲解（可选）
 
-录制时直接把流程讲出来，kikimo 会把你的语音转换成步骤描述。音频会用你自己的 key（OpenAI 或 Groq）转写，并匹配到对应步骤上，所以你只需要讲一遍，不用手动给每一步写说明。
+录制时直接把流程讲出来，replaydo 会把你的语音转换成步骤描述。音频会用你自己的 key（OpenAI 或 Groq）转写，并匹配到对应步骤上，所以你只需要讲一遍，不用手动给每一步写说明。
 
 完整的转写文本都会保留下来，而不只是进入步骤的那部分。在指南里打开 **转写文本**，就能看到你说过的全部内容，包括没有匹配到任何步骤的那些，并把其中任意一句加到某个步骤上。编辑步骤也不会毁掉原始口述内容 —— 步骤编辑器始终可以把你真正说过的话放回去。转写文本只留在你的设备上，不会出现在导出的指南里，并会随指南一起删除。
 
@@ -187,7 +187,7 @@ https://github.com/user-attachments/assets/b7eb0f6f-8957-4dbc-ab23-e23747719244
 ### 🔊 视频配音（可选）
 
 在导出面板中开启后，视频的每个步骤都会被朗读出来，使用你自己的 OpenAI 或 ElevenLabs 密钥。如果你
-已经为 AI 描述配置了 OpenAI 密钥，kikimo 会直接复用，无需再注册其他服务；但如果 AI 描述指向自定义服务器，该密钥只用于那台服务器。有配音的步骤会一直停留到
+已经为 AI 描述配置了 OpenAI 密钥，replaydo 会直接复用，无需再注册其他服务；但如果 AI 描述指向自定义服务器，该密钥只用于那台服务器。有配音的步骤会一直停留到
 语音结束，因此不会被截断；音频片段会缓存在本地，重新导出同一份指南不会产生额外费用。
 
 默认关闭：拥有密钥并不会自动开启配音，需要你手动开启。
@@ -249,7 +249,7 @@ https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
 
 ## 💛 致谢
 
-kikimo 是 [Mimik](https://github.com/westpoint-io/mimik) 的派生项目，原项目由 [Westpoint](https://github.com/westpoint-io) 及其贡献者创建，并以 MIT 许可证发布。感谢他们提供的代码、思路与截图。完整名单见 [ACKNOWLEDGEMENTS.md](../../ACKNOWLEDGEMENTS.md)。
+replaydo 是 [Mimik](https://github.com/westpoint-io/mimik) 的派生项目，原项目由 [Westpoint](https://github.com/westpoint-io) 及其贡献者创建，并以 MIT 许可证发布。感谢他们提供的代码、思路与截图。完整名单见 [ACKNOWLEDGEMENTS.md](../../ACKNOWLEDGEMENTS.md)。
 
 
 ## 📜 许可证
@@ -278,16 +278,16 @@ MIT © [Westpoint](https://github.com/westpoint-io)，本分支 © [lingbing4123
 [no-account-shield]: https://img.shields.io/badge/account-not%20required-4F46E5?style=flat-square&labelColor=1E1B4B
 [no-account-link]: #-隐私与存储
 
-[star-shield]: https://img.shields.io/github/stars/lingbing4123/kikimo?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
-[star-link]: https://github.com/lingbing4123/kikimo/stargazers
+[star-shield]: https://img.shields.io/github/stars/lingbing4123/replaydo?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
+[star-link]: https://github.com/lingbing4123/replaydo/stargazers
 
-[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/kikimo?style=flat-square&labelColor=1E1B4B
-[contributors-link]: https://github.com/lingbing4123/kikimo/graphs/contributors
+[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/replaydo?style=flat-square&labelColor=1E1B4B
+[contributors-link]: https://github.com/lingbing4123/replaydo/graphs/contributors
 
-[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/kikimo?style=flat-square&label=commit&labelColor=1E1B4B
+[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/replaydo?style=flat-square&label=commit&labelColor=1E1B4B
 
-[issues-shield]: https://img.shields.io/github/issues/lingbing4123/kikimo?style=flat-square&labelColor=1E1B4B
-[issues-link]: https://github.com/lingbing4123/kikimo/issues
+[issues-shield]: https://img.shields.io/github/issues/lingbing4123/replaydo?style=flat-square&labelColor=1E1B4B
+[issues-link]: https://github.com/lingbing4123/replaydo/issues
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

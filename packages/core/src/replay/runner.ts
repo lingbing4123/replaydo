@@ -1,4 +1,5 @@
 import { isSecretInput } from '@/core/guideme/is-secret-input';
+import type { StepAssertion } from '@/core/guides/types';
 import { abortableSleep } from './abortable-sleep';
 import { ActionFailed } from './action-failed';
 import { clickElement } from './click';
@@ -7,6 +8,7 @@ import { isPainted } from './is-painted';
 import type { Locator } from './locator';
 import { resolveFirst } from './locator';
 import { pressKey } from './press-key';
+import { verifyAssertion } from './verify-assertion';
 
 export type ReplayAction = 'click' | 'fill' | 'key' | 'nav' | 'scroll';
 
@@ -43,6 +45,7 @@ export class ReplayRunner {
     locators: readonly Locator[],
     target: HTMLElement | null = null,
     value?: string,
+    assertion?: StepAssertion,
   ): Promise<RunOutcome> {
     const { signal } = this.options;
     signal?.throwIfAborted();
@@ -75,6 +78,7 @@ export class ReplayRunner {
       case 'scroll':
         break;
     }
+    if (assertion && !verifyAssertion(el, assertion)) throw new ActionFailed('assertion-failed');
     return 'done';
   }
 

@@ -10,13 +10,14 @@ import {
   getGuide,
   hasTranscript,
   onGuidesChanged,
+  updateGuideCaseMeta,
   updateGuideDescription,
   updateGuideTitle,
   updateStepDescription,
 } from '@mimik/core/guides/service';
 import type { SnapshotLike } from '@mimik/core/guides/snapshot-diff';
 import { sanitizeGuideTitle, stripTitleLineBreaks } from '@mimik/core/guides/title';
-import type { Guide, Screenshot, Snapshot, Step } from '@mimik/core/guides/types';
+import type { Guide, GuideCaseMeta, Screenshot, Snapshot, Step } from '@mimik/core/guides/types';
 import { logger } from '@mimik/core/logger';
 import type { ScreenshotEdits } from '@mimik/core/screenshot/types';
 import { History, Loader2, Play, Sparkles } from 'lucide-react';
@@ -35,6 +36,7 @@ import { useFullview } from '../../stores/use-fullview';
 import { useWideLayout } from '../hooks/use-wide-layout';
 import { buildPreview } from '../lib/build-preview';
 import type { PreviewData } from '../types';
+import { CaseMetaFields } from './CaseMetaFields';
 import { GuideHostField } from './GuideHostField';
 import { GuideOutline } from './GuideOutline';
 import { GuideStepList } from './GuideStepList';
@@ -185,6 +187,14 @@ export function GuideContent({
     }
     editingDescriptionRef.current = false;
   }, [data, guideId, desc.text]);
+
+  const handleCaseMetaSave = useCallback(
+    async (caseMeta: GuideCaseMeta | undefined) => {
+      await updateGuideCaseMeta(guideId, caseMeta);
+      setData((prev) => (prev ? { ...prev, guide: { ...prev.guide, caseMeta } } : prev));
+    },
+    [guideId],
+  );
 
   const askAi = useAskAi(desc.text, desc.commit, desc.hasApiKey);
 
@@ -509,6 +519,10 @@ export function GuideContent({
                   </button>
                 )}
               </div>
+
+              {!preview && (
+                <CaseMetaFields caseMeta={data.guide.caseMeta} readOnly={readOnly} onSave={handleCaseMetaSave} />
+              )}
 
               <GuideStepList
                 guideId={guideId}

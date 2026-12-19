@@ -1,8 +1,8 @@
 <div align="center"><a name="readme-top"></a>
 
-<img src="apps/extension/public/mascot.svg" width="140" height="140" alt="kikimo mascot" />
+<img src="apps/extension/public/mascot.svg" width="140" height="140" alt="replaydo mascot" />
 
-# kikimo
+# replaydo
 
 **English** · [Español](.github/readme/README.es.md) · [Português (BR)](.github/readme/README.pt-BR.md) · [Français](.github/readme/README.fr.md) · [简体中文](.github/readme/README.zh-CN.md)
 
@@ -55,9 +55,9 @@ https://github.com/user-attachments/assets/f71f5898-ee5e-4b22-b9fd-d5b45af73459
 
 ## 👋 Getting Started
 
-kikimo turns any repetitive browser task into a documented, shareable guide in seconds. It runs entirely in your browser. No backend, no account, no telemetry, and nothing ever leaves your device.
+replaydo turns any repetitive browser task into a documented, shareable guide in seconds. It runs entirely in your browser. No backend, no account, no telemetry, and nothing ever leaves your device.
 
-Whether you're documenting internal tools, writing product tutorials, or onboarding a teammate, kikimo captures every click, keystroke, and navigation automatically so you can focus on the work.
+Whether you're documenting internal tools, writing product tutorials, or onboarding a teammate, replaydo captures every click, keystroke, and navigation automatically so you can focus on the work.
 
 Every meaningful action becomes a step: clicks on buttons and links, form inputs, keyboard shortcuts, clipboard actions, drag events, and page navigations. Rapid clicks on nearby elements are merged so guides stay clean, and clicks are intercepted before the page navigates away, so nothing is lost on SPAs or full page loads.
 
@@ -71,14 +71,14 @@ Need the recording to look away for a moment? **Pause** stops capture without en
 | Firefox | [![Firefox Version][firefox-version-shield]][firefox-link] | [Firefox Add-ons][firefox-link]  |
 | Edge    | [![Edge Version][edge-version-shield]][edge-link]          | [Microsoft Edge Add-ons][edge-link] |
 
-Available in English, Spanish, Brazilian Portuguese, French, German, and Simplified Chinese. The AI description language is set separately, so you can run kikimo in English and generate guides in Spanish, or any combination.
+Available in English, Spanish, Brazilian Portuguese, French, German, and Simplified Chinese. The AI description language is set separately, so you can run replaydo in English and generate guides in Spanish, or any combination.
 
 > \[!IMPORTANT]
 >
-> **⭐️ Star the repo** if kikimo saves you time. It helps other people discover it!
+> **⭐️ Star the repo** if replaydo saves you time. It helps other people discover it!
 
-<a href="https://github.com/lingbing4123/kikimo">
-  <img width="100%" alt="Star kikimo on GitHub" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
+<a href="https://github.com/lingbing4123/replaydo">
+  <img width="100%" alt="Star replaydo on GitHub" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
 </a>
 
 <div align="right">
@@ -91,7 +91,7 @@ Available in English, Spanish, Brazilian Portuguese, French, German, and Simplif
 
 ### 🔒 Smart blur
 
-Smart blur is a mode you enter while recording, not an always-on filter. Click **Smart blur** and capture pauses, kikimo detects and masks sensitive data on the page — emails, phone numbers, SSNs, credit cards, IP addresses, MAC addresses — and screenshots of that page keep it hidden once you click **Done**. Toggle each category independently.
+Smart blur is a mode you enter while recording, not an always-on filter. Click **Smart blur** and capture pauses, replaydo detects and masks sensitive data on the page — emails, phone numbers, SSNs, credit cards, IP addresses, MAC addresses — and screenshots of that page keep it hidden once you click **Done**. Toggle each category independently.
 
 Need to blur something custom? The manual blur picker lets you select any DOM element and mask it across every screenshot where it appears.
 
@@ -130,7 +130,7 @@ https://github.com/user-attachments/assets/f30fbcde-a705-45aa-b7bd-374e4762e6be
 
 ### 🧠 AI descriptions (optional)
 
-Bring your own API key (OpenAI or Anthropic) and kikimo generates human-readable step descriptions like *"Click the **Submit** button to save changes"* instead of the rule-based `Click Submit`.
+Bring your own API key (OpenAI or Anthropic) and replaydo generates human-readable step descriptions like *"Click the **Submit** button to save changes"* instead of the rule-based `Click Submit`.
 
 Descriptions are generated from a lightweight DOM context (~50-100 tokens), not screenshots. Roughly 15-30x cheaper than vision models. Choose the language you want descriptions in (English, Spanish, Portuguese, French, German, Chinese).
 
@@ -144,7 +144,7 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 
 ### ▶️ Guide Me replay
 
-Replay any guide live on a real page. kikimo highlights the next element to click, tracks your progress step by step, and advances automatically as you interact. Perfect for onboarding teammates or walking through a process yourself.
+Replay any guide live on a real page. replaydo highlights the next element to click, tracks your progress step by step, and advances automatically as you interact. Perfect for onboarding teammates or walking through a process yourself.
 
 **Leave out the steps you don't need.** A replay walks the guide in order and assumes you are signed in, so by default every step is replayed exactly as recorded. Steps you don't want in a replay — for example the sign-in ones — can be excluded: turn on **Skip on replay** for them in the guide editor, and a replay keeps their screenshots but never opens their pages.
 
@@ -162,7 +162,7 @@ https://github.com/user-attachments/assets/8df5662f-e5e1-4a79-9c84-6f38becc4d03
 
 ### 🎙️ Voice narration (optional)
 
-Talk through the workflow out loud while you record and kikimo turns what you said into the step
+Talk through the workflow out loud while you record and replaydo turns what you said into the step
 descriptions. Audio is transcribed with your own key (OpenAI or Groq) and matched to the steps it
 belongs to, so you narrate once instead of writing every step by hand.
 
@@ -197,7 +197,7 @@ https://github.com/user-attachments/assets/b7eb0f6f-8957-4dbc-ab23-e23747719244
 ### 🔊 Video voice-over (optional)
 
 Turn it on in the export panel and every step of a video export is read aloud, using your own OpenAI
-or ElevenLabs key. If you already set an OpenAI key for AI descriptions, kikimo reuses it (unless those point at a custom
+or ElevenLabs key. If you already set an OpenAI key for AI descriptions, replaydo reuses it (unless those point at a custom
 server, whose key stays there) — there is nothing else to sign up for. Narrated steps hold on screen until the voice finishes, so nothing gets
 cut off, and clips are cached locally so re-exporting the same guide costs nothing.
 
@@ -222,7 +222,7 @@ Share guides in whatever format fits your workflow:
 - **DOCX**: open and keep editing in Word
 - **HTML**: self-contained, share anywhere, base64-embedded images
 - **Markdown**: paste into Notion, GitHub, internal docs, wikis
-- **kikimo file**: the only format that imports back — see [Share a guide](#-share-a-guide) below
+- **replaydo file**: the only format that imports back — see [Share a guide](#-share-a-guide) below
 
 All exports are generated client-side. Nothing touches a server.
 
@@ -237,7 +237,7 @@ https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
 ### 📦 Share a guide
 
 Export a guide as a **`.mimik` file** and someone else can import it into their own
-kikimo — same steps, same screenshots, still editable, and still replayable with Guide
+replaydo — same steps, same screenshots, still editable, and still replayable with Guide
 Me. It's a plain zip: a manifest, the screenshots, and a `README.md` so the file still
 reads as a document to anyone without the extension.
 
@@ -298,11 +298,11 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, project layout, 
 
 ## ⭐ Star History
 
-<a href="https://www.star-history.com/#lingbing4123/kikimo&Timeline">
+<a href="https://www.star-history.com/#lingbing4123/replaydo&Timeline">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=lingbing4123/kikimo&type=Timeline&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=lingbing4123/kikimo&type=Timeline" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=lingbing4123/kikimo&type=Timeline" width="800" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=lingbing4123/replaydo&type=Timeline&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=lingbing4123/replaydo&type=Timeline" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=lingbing4123/replaydo&type=Timeline" width="800" />
   </picture>
 </a>
 
@@ -314,7 +314,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, project layout, 
 
 ## 💛 Acknowledgements
 
-kikimo is a fork of [Mimik](https://github.com/westpoint-io/mimik), originally built by [Westpoint](https://github.com/westpoint-io) and its contributors and released under the MIT License. Thank you for the code, the ideas and the screenshots. See [ACKNOWLEDGEMENTS.md](./ACKNOWLEDGEMENTS.md) for the full list.
+replaydo is a fork of [Mimik](https://github.com/westpoint-io/mimik), originally built by [Westpoint](https://github.com/westpoint-io) and its contributors and released under the MIT License. Thank you for the code, the ideas and the screenshots. See [ACKNOWLEDGEMENTS.md](./ACKNOWLEDGEMENTS.md) for the full list.
 
 
 ## 📜 License
@@ -343,16 +343,16 @@ MIT © [Westpoint](https://github.com/westpoint-io), fork © [lingbing4123](http
 [no-account-shield]: https://img.shields.io/badge/account-not%20required-4F46E5?style=flat-square&labelColor=1E1B4B
 [no-account-link]: #-100-local-storage
 
-[star-shield]: https://img.shields.io/github/stars/lingbing4123/kikimo?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
-[star-link]: https://github.com/lingbing4123/kikimo/stargazers
+[star-shield]: https://img.shields.io/github/stars/lingbing4123/replaydo?style=flat-square&label=stars&color=4F46E5&labelColor=1E1B4B
+[star-link]: https://github.com/lingbing4123/replaydo/stargazers
 
-[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/kikimo?style=flat-square&labelColor=1E1B4B
-[contributors-link]: https://github.com/lingbing4123/kikimo/graphs/contributors
+[contributors-shield]: https://img.shields.io/github/contributors/lingbing4123/replaydo?style=flat-square&labelColor=1E1B4B
+[contributors-link]: https://github.com/lingbing4123/replaydo/graphs/contributors
 
-[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/kikimo?style=flat-square&label=commit&labelColor=1E1B4B
+[last-commit-shield]: https://img.shields.io/github/last-commit/lingbing4123/replaydo?style=flat-square&label=commit&labelColor=1E1B4B
 
-[issues-shield]: https://img.shields.io/github/issues/lingbing4123/kikimo?style=flat-square&labelColor=1E1B4B
-[issues-link]: https://github.com/lingbing4123/kikimo/issues
+[issues-shield]: https://img.shields.io/github/issues/lingbing4123/replaydo?style=flat-square&labelColor=1E1B4B
+[issues-link]: https://github.com/lingbing4123/replaydo/issues
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

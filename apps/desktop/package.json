@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingbing4123/kikimo.git"
+    "url": "git+https://github.com/lingbing4123/replaydo.git"
   },
   "type": "module",
   "main": "out/main/index.js",
