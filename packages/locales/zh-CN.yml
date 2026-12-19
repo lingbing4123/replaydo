@@ -782,7 +782,7 @@ onboarding:
   letterSponsor: "每一篇文章、每一个视频、每一次推荐，都能帮更多人发现 replaydo，我们都看在眼里，也都非常珍惜。还想多出一份力？你可以$1。无论支持大小，都能让这个项目持续成长。"
   letterSponsorLink: "在 GitHub 上赞助 replaydo"
   letterSignoff: "满怀爱意，"
-  letterTeam: "Westpoint 团队 ❤️"
+  letterTeam: "replaydo 团队 ❤️"
   helloTitle: "感谢安装 replaydo！"
   helloMessage: "像平常一样完成一次任务，replaydo 会把每次点击变成带截图的步骤。我们来设置一下，只需一分钟。"
   chipDevice: "在你的设备上运行"
